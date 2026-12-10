@@ -1,0 +1,26 @@
+Package: dsbook
+Title: Data Science Course Book Build Dependencies
+Version: 0.1.0
+Description: Dependencies for rendering the Data Science course notes.
+License: GPL (>= 3)
+Imports:
+    babynames,
+    conflicted,
+    devtools,
+    dslabs,
+    DT,
+    gapminder,
+    geodist,
+    htmltools,
+    jsonlite,
+    kableExtra,
+    knitr,
+    nycflights13,
+    openxlsx,
+    patchwork,
+    quarto,
+    readxl,
+    renv,
+    rmarkdown,
+    skimr,
+    tidyverse

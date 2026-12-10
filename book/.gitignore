@@ -1,2 +1,7 @@
 /.quarto/
 **/*.quarto_ipynb
+
+# knitr caches and files created by the importing-data exercises
+*_cache/
+ex1.log
+ex2.log

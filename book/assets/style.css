@@ -1,0 +1,7 @@
+/* Task panels from the imported installation instructions. */
+.boxTask {
+  border-left: 4px solid var(--bs-warning);
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  background: var(--bs-tertiary-bg);
+}

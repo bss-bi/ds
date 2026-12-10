@@ -1,0 +1,2511 @@
+# Transforming data {#sec-mod-r-transform}
+
+```{r}
+#| include: false
+source("setup.R")
+```
+
+{{< include _links.md >}}
+
+```{r, include=FALSE}
+module_number_prefix <- "13"
+module_number <- as.numeric(module_number_prefix)
+module_name <- "r-transform"
+project_name_prefix <- str_c("TM", module_number)
+```
+
+
+
+In this module, we consider transformation of data. In general raw data may be messy and need to be structured in a __tidy__ way. Tidying your data means storing it in a structured form suitable for analysis. This is done using a tibble (data frame) where each column is a variable, and each row is an observation. Tidy data is important because the consistent structure lets you focus your struggle on questions about the data.
+
+Given a raw dataset the first step is to clean it and and transform it to a tidy format. Given tidy data, you next often need to __transform__ it. Transformation includes narrowing in on observations of interest (e.g. only observations from a specific year or warehouse), creating new variables based on existing variables (like the cost of using the machine that day given idle time). Together, tidying and transforming are called __wrangling__, because it can be a hard process to get your data in the right form.
+
+In this chapter, you will learn how to work with tibbles using the [dplyr package][tidyverse-dplyr] which is a part of the [tidyverse][tidyverse-main-page].
+
+`r link_rcloud_text(module_number)`
+
+## Learning outcomes {#sec-lo-r-transform}
+
+By the end of this module, you are expected to be able to:
+
+* Describe what tidy and wangling is.
+* Apply the most common string functions.
+* Apply tidy operations to data.
+* Transform data.
+* Clean data.
+
+The learning outcomes relate to the [overall learning goals](https://bss-osca.github.io/tfa/lg-course.html#lg-course) number 7, 11-14 and 18 of the course.
+
+<!-- SOLO increasing: identify · memorise · name · do simple procedure · collect data · -->
+<!-- enumerate · describe · interpret · formulate · list · paraphrase · combine · do -->
+<!-- algorithms · compare · contrast · explain causes · analyse · relate · derive · -->
+<!-- evaluate · apply · argue · theorise · generalise · hypothesise · solve · reflect -->
+
+
+## Working with data in the tidyverse {#sec-r-transform-tidyverse}
+
+An excellent introduction on how to transform data using the tidyverse is given in the interactive DataCamp course [Data Manipulation with dplyr][datacamp-r-dplyr]. Please complete the course before continuing.
+
+<!-- ## Tidy  -->
+
+
+<!-- ## Wangling -->
+
+
+<!-- https://learn.datacamp.com/projects/758 -->
+<!-- https://learn.datacamp.com/courses/dealing-with-missing-data-in-r -->
+<!-- https://learn.datacamp.com/courses/introduction-to-the-tidyverse -->
+
+
+## Mutating joins {#sec-r-transform-joins}
+
+Mutating joins allow you to combine variables from multiple tables. There are four types of mutating join, which differ in their behavior when a match is not found. We'll illustrate each with a simple example:
+
+```{r}
+df1 <- tibble(x = c(1, 2), y = 2:1)
+df2 <- tibble(x = c(3, 1), a = 10, b = "a")
+df1
+df2
+```
+
+Note that column `x` is present in both tables and used when joining them.
+
+  * `inner_join(df1, df2)` only includes observations that match in both `df1` and `df2`.
+
+    ```{r}
+    df1 |>
+      inner_join(df2)
+    ```
+
+  * `left_join(df1, df2)` includes all observations in `df1`, regardless of whether
+    they match or not. This is the most commonly used join because it ensures
+    that you don't lose observations from your primary table.
+
+    ```{r}
+    df1 |>
+      left_join(df2)
+    ```
+
+  * `right_join(df1, df2)` includes all observations in `df2`. It's equivalent to
+    `left_join(df2, df1)`, but the columns and rows will be ordered differently.
+
+    ```{r}
+    df1 |>
+      right_join(df2)
+    df2 |>
+      left_join(df1)
+    ```
+
+  * `full_join()` includes all observations from `df1` and `df2`.
+
+    ```{r}
+    df1 |>
+      full_join(df2)
+    ```
+
+The left, right and full joins are collectively know as __outer joins__. When a row doesn't match in an outer join, the new variables are filled in with missing values.
+
+While mutating joins are primarily used to add new variables, they can also generate new observations. If a match is not unique, a join will add all possible combinations (the Cartesian product) of the matching observations:
+
+```{r}
+df1 <- tibble(x = c(1, 1, 2), y = 1:3)
+df2 <- tibble(x = c(1, 1, 2), z = c("a", "b", "a"))
+df1 |>
+  left_join(df2, relationship = "many-to-many")
+```
+
+Filtering joins match observations in the same way as mutating joins, but affect the observations, not the variables. There are two types:
+
+* `semi_join(df1, df2)` __keeps__ all observations in `df1` that have a match in `df2`.
+* `anti_join(df1, df2)` __drops__ all observations in `df1` that have a match in `df2`.
+
+These are most useful for diagnosing join mismatches. If you're worried about what observations your joins will match, start with a `semi_join()` or `anti_join()`. `semi_join()` and `anti_join()` never duplicate; they only remove observations.
+
+```{r}
+df1 <- tibble(x = c(1, 1, 3, 4), y = 1:4)
+df2 <- tibble(x = c(1, 1, 2), z = c("a", "b", "a"))
+
+# Four rows to start with:
+df1 |> nrow()
+# And we get four rows after the join
+df1 |> inner_join(df2, by = "x", relationship = "many-to-many") |> nrow()
+# But only two rows actually match
+df1 |> semi_join(df2, by = "x") |> nrow()
+```
+
+
+## Recap {#sec-rc-r-transform}
+
+* We consider transformation of tidy data where data are stored using a tibble (data frame) where each column is a variable, and each row is an observation/case.
+
+* Tidy data is important because the consistent structure lets you focus your struggle on questions about the data.
+
+* Transformation includes narrowing in on observations of interest (e.g. only observations from a specific year or warehouse), creating new variables based on existing variables (like the cost of using the machine that day given idle time).
+
+* Tidying and transforming are called wrangling, because it can be a hard process to get your data in the right form.
+
+* The package dplyr provides a consistent set of verbs that helps you solve the most common data manipulation challenges:
+   - The `filter` function chooses rows (cases/observations) that meet a specific criteria.
+   - The `select` function chooses columns (variables) based on their names.
+   - The `arrange` function reorders the rows.
+   - The `transmute` function adds/modifies columns (variables) and drops existing ones.
+   - The `mutate` function adds/modifies columns (variables).
+   - The `group_by` function groups variables for groupwise operations.
+   - The `ungroup` function removes the current grouping.
+   - The `count` function counts rows based on a grouping.
+   - The `summarise` function reduces multiple values down to a single summary.
+   - The `distinct` function selects unique/distinct rows.
+   - The `pull` function can be used to extract columns as vectors (it is similar to $).
+
+* Some nice to know functions to use inside e.g. `summarise` or `mutate` are
+   - The `n()` function counts the number of rows in a group.
+   - The `n_distinct` counts the number of unique rows in a group.
+   - The `first` function considers the first row in a group (remember to order it as needed).
+   - The `slice_min` and `slice_max` functions select rows with highest or lowest values of a variable.
+   - The `across` function makes it easy to apply the same transformation to multiple columns.
+
+* Use `print(n = Inf)` in a pipe to print all rows.
+
+* Use the pipe operator `|>` to connect operations.
+
+* Use functions `glimpse`, `tail`, `head`, `View` to have a look at the data.
+
+* The `skim` function in the skimr package provides an approach to summary statistics.
+
+* Use `as.character`, `as.numeric`, etc. to convert data to a different type.
+
+* Use `nrow` and `ncol` functions to get the number of rows and columns of the data.
+
+* The 'Data transformation with dplyr' cheatsheet is very useful. Find the newest version in RStudio **Help > Cheatsheets**.
+
+```{r, echo=FALSE}
+link_slide_file_text(module_number_prefix, module_name)
+```
+
+## Exercises {#sec-ex-r-transform}
+
+`r exercises_r_text(project_name_prefix)`
+
+### Exercise (gapminder) {#sec-ex-gapminder1}
+
+Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+The gapminder data set provides values for life expectancy, GDP per capita, and population, every five years, from 1952 to 2007 for 142 countries. The data can be loaded using the gapminder package:
+
+```{r message = FALSE, warning = FALSE}
+library(gapminder)
+data(gapminder, package = "gapminder")
+gapminder
+```
+
+Let us try to examine the dataset (use pipes `|>` as much as possible).
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |> glimpse()
+gapminder |> summary()
+gapminder |> tail()
+```
+:::
+
+   (@) Use `glimpse`, `summary` and `tail` to examine the data.
+
+   (@) Use `count` to count the number of
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  count(country) |>
+  nrow()
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a) countries,
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  count(continent) |>
+  nrow()
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b) continents,
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  count(continent, country) |>
+  count(continent)     # or
+gapminder |>
+  distinct(continent, country) |>
+  count(continent)
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c) countries per continent.
+
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  distinct(continent) |>
+  pull(continent) |>
+  as.character()
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+gapminder |>
+  distinct(___) |>
+  pull(___) |>
+  as.character()
+```
+:::
+
+   (@) Retrieve a vector with all distinct continent values.
+
+
+
+   (@) Subset rows to find:
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  filter(lifeExp < 29)
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a) all rows with life expectancy less that 29 years,
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  filter(country == "Rwanda", year > 1979)
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b) all rows for Rwanda after year 1979,
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  filter(country %in% c("Rwanda", "Afghanistan", "France"))
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c) all rows for Rwanda, Afghanistan or France.
+
+
+   (@) Select columns
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  select(year, lifeExp)
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a) year and life expectancy,
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  select(country, gdpPercap)
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b) country and GDP per capita.
+
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+   filter((gdpPercap > 40000 & continent == "Europe") | (gdpPercap < 500 & continent == "Africa")) |>
+   # print(n=Inf) |>   # if want to see the intermediate results
+   select(continent, country, gdpPercap) # |> print(n=Inf)
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+gapminder |>
+   filter((gdpPercap > ___ & continent == ___) | (___)) |>
+   # print(n=Inf) |>   # if want to see the intermediate results
+   select(continent, ___, ___) # |> print(n=Inf)
+```
+:::
+
+   (@) Subset your data set to find all rows with GDP per capita greater than 40000 in Europe or with GDP per capita less than 500 in Africa.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  mutate(gdp = pop * gdpPercap)
+```
+:::
+
+   (@) Use `mutate` to calculate each country's GDP (population times GDP per capita).
+
+
+In general GDP numbers are large and abstract. Let us try to calculate relative numbers.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+mean_dk <- gapminder |>
+  filter(country == "Denmark") |>
+  pull(gdpPercap) |>
+  mean()
+dat <- gapminder |>
+  mutate(gdpPercapRel = gdpPercap/mean_dk)
+```
+
+The relative GDP per capita numbers are, in general, well below 1. We see that most of the countries covered by this dataset have substantially lower GDP per capita, relative to Denmark, across the entire time period.
+:::
+::: {.callout-warning collapse="true" title="Hint 2"}
+```{r, eval=FALSE}
+dat <- gapminder |>
+  mutate(gdpPercapRel = ___)
+```
+:::
+::: {.callout-warning collapse="true" title="Hint 1"}
+```{r, eval=FALSE}
+mean_dk <- gapminder |>
+  filter(country == "Denmark") |>
+  pull(___) |>
+  mean()
+```
+
+First you must calculate the mean of Danish `gdpPercap` and next use that to add a new column `gdpPercapRel`.
+:::
+
+   (@) Use `mutate` to calculate GDP per capita relative to mean GDP per capita in Denmark over the whole period (`gdpPercap` divided by the mean of Danish `gdpPercap`). Have a look at the calculated data. Does the numbers seem reasonable? I perceive Denmark to be a "high GDP" country, so I predict that the distribution of `gdpPercapRel` is located below 1, possibly even well below.
+
+
+   (@) Use `arrange` to order
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  arrange(year, country)
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a) data by year then country, as opposed to current by country then year,
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  filter(year == 2007) |>
+  arrange(lifeExp)
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b) data from 2007, sorted on life expectancy,
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  filter(year == 2007) |>
+  arrange(desc(lifeExp))
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c) data from 2007, sorted on life expectancy in **desc**ending order. Hint: use `desc()` inside `arrange`.
+
+
+
+   (@) Use `select` to
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  select(yr = year, everything())
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a) rename `year` to `yr` and keep all other columns (the select helper `everything` may be used),
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  select(-pop)
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b) remove `pop`,
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  select(year, pop, everything())
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c) reorder columns in order `year`, `pop`, ... (remaining).
+
+
+  (@) Use `group_by` and `summarize` to find the
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  group_by(continent) |>
+  summarize(n = n())
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a) number of observations per continent,
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  group_by(continent) |>
+  summarize(n = n(), n_countries = n_distinct(country))
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b) number of countries per continent (use `n_distinct` inside `summarize` to count the number of distinct observations),
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  group_by(continent) |>
+  summarize(avg_lifeExp = mean(lifeExp))
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c) average life expectancy by continent,
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  filter(continent == "Asia") |>
+  group_by(year) |>
+  summarize(min_lifeExp = min(lifeExp), max_lifeExp = max(lifeExp))
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d) minimum and maximum life expectancies seen by year in Asia.
+
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  group_by(country) |>                 # group by country
+  select(country, year, lifeExp) |>    # select relevant columns
+  arrange(year, .by_group = TRUE) |>   # make sure that data is sorted correct
+  mutate(lifeExp_gain = lifeExp - first(lifeExp)) |>
+  filter(year < 1963)                   # just for nice printing
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+gapminder |>
+  group_by(country) |>                 # group by country
+  select(country, year, lifeExp) |>    # select relevant columns
+  arrange(year, .by_group = TRUE) |>   # make sure that data is sorted correct
+  mutate(lifeExp_gain = ___) |>        # define new variable
+  filter(year < 1963)                   # just for nice printing
+```
+
+The `first` function may be helpful to extract the first value from a vector in each group.
+:::
+
+  (@) Sometimes you do not want to collapse the $n$ rows for each group into one row. That is, you do not want to use `summarize` but `mutate` within your groups. Try to make a new variable that is the years of life expectancy gained (lost) relative to 1952, for each individual country.
+
+
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  select(country, year, continent, lifeExp) |>
+  group_by(continent, country) |>
+  mutate(le_delta = lifeExp - lag(lifeExp)) |>
+  summarize(worst_le_delta = min(le_delta, na.rm = TRUE)) |>
+  slice_min(worst_le_delta) |>
+  arrange(worst_le_delta)
+```
+
+Mostly you are seeing what genocide looks like in dry statistics on average life expectancy.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+gapminder |>
+  select(country, year, continent, lifeExp) |>             # select relevant columns
+  group_by(continent, country) |>                          # group
+  mutate(le_delta = ___) |>                                # within country, take (lifeExp in year i) - (lifeExp in year i - 1)
+  summarize(worst_le_delta = min(___, na.rm = TRUE)) |>    # find lowest value
+  slice_min(worst_le_delta) |>                             # find min in each continent
+  arrange(worst_le_delta)                                   # arrange
+```
+
+The `lag` function is useful to select the value in the previous row. Positive values of `le_delta` means lifeExp went up, negative means it went down. Break the code into pieces, starting at the top, and inspect the intermediate results. These commands are built up gradually, with lots of errors and refinements along the way.
+:::
+
+  (@) Which country experienced the sharpest 5-year drop in life expectancy in each continent? Recall that the Gapminder data only has data every five years, e.g. for 1952, 1957, etc. So this really means looking at life expectancy changes between adjacent timepoints.
+
+
+
+
+
+### Exercise (babynames) {#sec-ex-babynames1}
+
+Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+The package babynames contains the dataset `babynames` provided by the U.S. Social Security Administration. For each year from 1880 to 2017, the number of children of each sex given each name. All names with more than 5 uses are given (source: http://www.ssa.gov/oact/babynames/limits.html).
+
+Install it using
+
+```r
+install.packages("babynames")
+```
+
+We will use the skimr package to get an overview over `babynames`:
+
+```{r}
+library(babynames)
+library(skimr)
+skim(babynames)
+```
+
+::: {.callout-warning collapse="true" title="Solution"}
+
+The last line only selects the `n` column.
+:::
+
+  1) Which of these is NOT a way to select the `name` and `n` columns together?
+
+      ```r
+      select(babynames, -c(year, sex, prop))
+      select(babynames, name:n)
+      select(babynames, starts_with("n"))
+      select(babynames, ends_with("n"))
+      ```
+
+  2) Use `filter` and the logical operators to find:
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+babynames |>
+  filter(prop >= 0.08)
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a) all of the names where prop is greater than or equal to 0.08,
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+babynames |>
+  filter(name == "Sea")
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b) all of the children named "Sea".
+
+
+  3) Use Boolean operators to return only the rows that contain:
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+babynames |>
+  filter(name == "Sue", sex == "M")
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a) _boys_ named Sue,
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+babynames |>
+  filter(year == 1880, n == 5 | n == 6)
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b) names that were used by exactly 5 or 6 children in 1880,
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+babynames |>
+  filter(name %in% c("Acura", "Lexus", "Yugo"))
+```
+:::
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c) names that are one of Acura, Lexus, or Yugo.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+min(babynames$n)
+max(babynames$n)
+```
+:::
+
+  4) What is the smallest value of n? What is the largest?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+babynames |>
+  filter(sex == "F", year == 2017) |>
+  select(name, n) |>
+  arrange(desc(n))
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+babynames |>
+  filter(___) |>
+  select(name, n) |>
+  arrange(desc(___))
+```
+:::
+
+  5) Write a sequence of functions that filters babynames to just the girls that were born in 2017, then select the `name` and `n` columns, then arrange the results so that the most popular names are near the top.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+# for instance
+babynames |>
+  filter(sex == "M", name == "Lars")
+```
+:::
+
+  6) Trim `babynames` to just the rows that contain your `name` and your `sex`.
+
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+babynames |>
+  filter(name == "Khaleesi") |>
+  summarise(total = sum(n), first = min(year))
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+babynames ___
+  filter(____) ___
+  ____(total = ___, first = ___)
+```
+:::
+
+  7) Extract the rows where `name == "Khaleesi"`. Then use `summarise()` to find the total number of children named Khaleesi and the first year Khaleesi appeared in the data.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+babynames |>
+  group_by(name, sex) |>
+  summarize(total = sum(n)) |>
+  arrange(desc(total))
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+babynames |>
+  _______(name, sex) |>
+  _______(total = _____(n)) |>
+  _______(desc(_____))
+```
+:::
+
+  8) Use `group_by()`, `summarise()`, and `arrange()` to display the ten most popular names. Compute popularity as the *total* number of children of a single gender given a name.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+babynames |>
+  group_by(year) |>
+  summarise(total = sum(n))
+```
+:::
+
+  9) Use `group_by()` to calculate the total number of children born each year over time.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+babynames |>
+  group_by(year, sex) |>
+  mutate(rank = min_rank(desc(n))) |>
+  arrange(year, sex, desc(prop))
+```
+
+The same results if you use `n` since in the same order.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+babynames |>
+  group_by(___, ___) |>
+  ___(rank = ___(desc(___))) |>
+  arrange(year, sex, desc(prop))
+```
+:::
+
+  10) Column `prop` denotes the proportion given year and sex. Use `mutate()` and `min_rank()` to rank each row in babynames from _largest_ `prop` to lowest `prop` given year and sex. What happens if you do the same using the `n` column?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+babynames |>
+  group_by(year, sex) |>
+  mutate(rank = min_rank(desc(n))) |>
+  filter(rank == 1, year > 2009)
+```
+:::
+
+  11) Filter the results to find all names with `rank == 1` after 2009.
+
+
+### Exercise (profit) {#sec-ex-profit1}
+
+```{r, eval=FALSE, include=FALSE}
+lines <- read_lines("test.txt", n_max = 3)
+cat(lines, sep = "\n")
+dat <- read_csv("test.txt")
+write_csv(dat, "profit_char.csv")
+skim(dat)
+
+dat <- read_csv(
+  "profit_char.csv",
+  col_types = cols(Quarter = col_number(),
+  Channel = col_character(),
+  `Customer ID` = col_character(),
+  Country = col_character(),
+  `Product Line` = col_character(),
+  Revenue = col_number(),
+  `Product Cost` = col_number(),
+  `Customer Service Cost` = col_number(),
+  Profit = col_number())
+                )
+
+write_csv(dat, "profit_full.csv")
+
+skim(dat)
+
+# make messy
+set.seed(42)
+dat <- read_csv("test.txt")
+idx <- sample(1:nrow(dat), round(runif(1)*500), replace = F)
+dat$Quarter[idx] <- str_replace(dat$Quarter[idx], "Q", "")
+idx <- sample(1:nrow(dat), round(runif(1)*500), replace = F)
+dat$Quarter[idx] <- str_replace(dat$Quarter[idx], "Q", "q")
+
+idx <- sample(1:nrow(dat), round(runif(1)*100), replace = F)
+dat$Revenue[idx] <- ""
+idx <- sample(1:nrow(dat), round(runif(1)*50), replace = F)
+dat$Revenue[idx] <- "?"
+idx <- sample(1:nrow(dat), round(runif(1)*50), replace = F)
+dat$Revenue[idx] <- "unknown"
+idx <- sample(1:nrow(dat), round(runif(1)*50), replace = F)
+dat$Revenue[idx] <- "Unknown"
+
+idx <- sample(1:nrow(dat), round(runif(1)*100), replace = F)
+dat$`Customer Service Cost`[idx] <- "NA"
+idx <- sample(1:nrow(dat), round(runif(1)*100), replace = F)
+dat$`Customer Service Cost`[idx] <- "?"
+
+idx <- sample(1:nrow(dat), round(runif(1)*100), replace = F)
+dat$`Product Cost`[idx] <- ""
+
+write_csv(dat, "profit_raw.csv")
+```
+
+Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+Consider the dataset profit containing quarterly financial records for each costumer, product, etc.:
+
+```{r}
+library(skimr)
+path <- system.file("extdata/profit_raw.csv", package = "ds")
+profit <- read_csv(path)
+skim(profit)
+```
+
+Note that it seems that the dataset need to be cleaned. All columns are strings (some should be numbers) and there seems to be missing values. You may start by having a view of the dataset using:
+
+```r
+View(profit)
+```
+
+First focus on column `Quarter` which currently has `r profit |> distinct(Quarter) |> nrow()` distinct values:
+
+```{r}
+profit |> distinct(Quarter)
+```
+
+You would like it to be a numeric with values 1-4.
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+profit <- profit |>
+  mutate(Quarter = str_remove(Quarter, "q") |> str_remove("Q") |> as.numeric())
+profit |> distinct(Quarter)
+
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+profit <- profit |>
+  mutate(Quarter = str_remove(___, "q") |> str_remove(___) |> as.numeric())
+profit |> distinct(Quarter)
+```
+:::
+
+  1) Use `mutate`, `str_remove` and `as.numeric` to convert the column to a numeric by removing all 'q' and 'Q' values.
+
+Let us look at the next columns:
+
+```{r}
+profit |> distinct(Channel) |> pull()
+profit |> distinct(`Customer ID`) |> pull()
+profit |> distinct(Country) |> pull()
+profit |> distinct(`Product Line`) |> pull()
+```
+
+These seem to be okay. The last columns should be numbers. Let us consider `Revenue`.
+
+```{r}
+profit |> distinct(Revenue) |> pull() |> head(n = 100)
+```
+
+Most values start with a dollar sign. Let us have a look at the other ones:
+
+```{r}
+profit |> filter(!str_starts(Revenue, fixed("$")))
+na_values <- profit |>
+  filter(!str_starts(Revenue, fixed("$"))) |>
+  distinct(Revenue) |>
+  pull(Revenue)
+na_values
+```
+
+The expression is a bit complex. Let us break it up. Function `fixed` just returns the fixed string '$'. This is necessary since the dollar sign has a special meaning in regular expressions (beyond the scope here). Function `str_starts` checks if the string starts with a dollar sign. We use the logical negation (NOT) to find the complementary set.
+
+Note that different strings have been used to indicate `NA` values (`r na_values`). Let us first use a single value to indicate `NA` (a question mark):
+```{r}
+profit <- profit |>
+  mutate(Revenue = str_replace_all(Revenue, c("unknown" = "?", "Unknown" = "?")))
+```
+
+Next, we replace all `?` with `NA`:
+```{r}
+profit <- profit |>
+  mutate(Revenue = na_if(Revenue, "?"))
+profit |> # check
+  filter(!str_starts(Revenue, fixed("$")))
+```
+
+Finally, we remove all dollar signs:
+
+```{r}
+profit <- profit |>
+  mutate(Revenue = str_remove(Revenue, fixed("$ ")) |> as.numeric())
+profit
+```
+
+As one pipe:
+```{r, eval=FALSE}
+profit <- profit |>
+  mutate(Revenue = str_replace_all(Revenue, c("unknown" = "?", "Unknown" = "?"))) |>
+  mutate(Revenue = na_if(Revenue, "?")) |>
+  mutate(Revenue = str_remove(Revenue, fixed("$ ")) |> as.numeric())
+```
+
+
+  2) Convert the remaining columns to numeric like shown for `Revenue` above.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, message=FALSE}
+profit <- read_csv(path)
+profit <- profit |>
+  mutate(across(Revenue:Profit, ~str_replace_all(.x, c("unknown" = "?", "Unknown" = "?")) )) |>
+  mutate(across(Revenue:Profit, ~na_if(.x, "?") )) |>
+  mutate(across(Revenue:Profit, ~str_remove(.x, fixed("$ ")) |> as.numeric() ))
+profit
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+profit <- read_csv(path) |>
+  mutate(across(___:___, ~str_replace_all(.x, c("unknown" = "?", "Unknown" = "?")) )) |>
+  mutate(across(___:___, ~na_if(.x, "?") )) |>
+  mutate(across(___:___, ~str_remove(.x, fixed("$ ")) |> as.numeric() ))
+profit
+```
+:::
+   3) Use the `across` function to apply the operations in Question 2 for a set of columns. Hint: see the examples on the help page of `across`.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, message=FALSE}
+profit <- read_csv(path) |>
+  mutate(Quarter = str_remove(Quarter, "q") |> str_remove("Q") |> as.numeric()) |>
+  mutate(across(Revenue:Profit, ~str_replace_all(.x, c("unknown" = "?", "Unknown" = "?")) )) |>
+  mutate(across(Revenue:Profit, ~na_if(.x, "?") )) |>
+  mutate(across(Revenue:Profit, ~str_remove(.x, fixed("$ ")) |> as.numeric() ))
+skim(profit)
+```
+:::
+
+  4) Write one pipe that does all the cleaning.
+
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+profit <- profit |>
+  mutate(Profit_calc = Revenue - `Product Cost` - `Customer Service Cost`, Diff = abs(Profit - Profit_calc)) |>
+  mutate(Profit = if_else(Diff > 0 & Diff <= 1, Profit_calc, Profit, missing = Profit) )
+profit |> filter(Diff == 1, is.na(Profit_calc))  # check
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+profit <- profit |>
+  mutate(Profit_calc = Revenue - `Product Cost` - `Customer Service Cost`, Diff = abs(___)) |>
+  mutate(Profit = if_else(Diff > 0 & Diff <= 1, ___, Profit, Profit) )
+profit |> filter(Diff == 1, is.na(Profit_calc))  # check
+```
+:::
+
+  5) Validate that revenue - product costs - customer service cost equals profit. If you see small rounding errors (less than or equal one) then recalculate the profit.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+profit <- profit |>
+  rowwise() |>
+  mutate(c_na = sum(is.na(c_across(Revenue:Profit)))) |>
+  mutate(Revenue = if_else(is.na(Revenue) & c_na == 1, Profit + `Product Cost` + `Customer Service Cost`, Revenue, Revenue),
+         `Product Cost` = if_else(is.na(`Product Cost`) & c_na == 1, - Profit + Revenue - `Customer Service Cost`, `Product Cost`),
+         `Customer Service Cost` = if_else(is.na(`Customer Service Cost`) & c_na == 1, - Profit + Revenue - `Product Cost`, `Customer Service Cost`)) |>
+  select(Quarter:Profit)
+
+# check - do numbers match
+profit |>
+  mutate(Profit_calc = Revenue - `Product Cost` - `Customer Service Cost`, Diff = abs(Profit - Profit_calc)) |>
+  filter(Diff > 0)
+
+# check - find NA values
+profit |>
+  rowwise() |>
+  mutate(c_na = sum(is.na(c_across(Revenue:Profit)))) |>
+  filter(c_na > 0)
+```
+:::
+::: {.callout-warning collapse="true" title="Hint 2"}
+```{r, eval=FALSE}
+profit <- profit |>
+  rowwise() |>
+  mutate(c_na = sum(is.na(c_across(Revenue:Profit)))) |>
+  mutate(Revenue = if_else(is.na(___) & c_na == 1, ___, Revenue, Revenue),
+         `Product Cost` = if_else(is.na(___) & c_na == 1, ___, `Product Cost`),
+         `Customer Service Cost` = if_else(is.na(___) & c_na == 1, ___, `Customer Service Cost`)) |>
+  select(Quarter:Profit)
+```
+
+You can check you calculations using your code from Question 5.
+:::
+::: {.callout-warning collapse="true" title="Hint 1"}
+```{r, eval=FALSE}
+# To find the number of missing values (`NA`) you can create a new column
+# counting the number of missing values:
+profit <- profit |>
+  rowwise() |>
+  mutate(ct_na = sum(is.na(c_across(Revenue:Profit)))) |>
+  ungroup()
+profit |> filter(ct_na >= 1)
+```
+
+Recall that profit = revenue - product costs - customer service cost; that is, if a single value of these are missing then the value can be calculated using the other ones.
+:::
+
+   6) Recalculate values in columns `Revenue` to `Profit` if possible.
+
+
+
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, message=FALSE}
+profit |>
+  group_by(Quarter) |>
+  slice_max(Profit, n = 2)
+```
+:::
+
+  7) Find the two best rows with highest profit in each quarter.
+
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, message=FALSE}
+profit |>
+  group_by(Quarter, `Customer ID`) |>
+  summarise(Profit = sum(Profit)) |>
+  slice_max(Profit, n = 2)
+```
+
+The results are not the same since use another group by.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, message=FALSE, eval=FALSE}
+profit |>
+  group_by(___, `Customer ID`) |>
+  summarise(Profit = ___) |>
+  slice_max(Profit, n = 2)
+```
+:::
+
+  8) Find the two best customers with highest profit in each quarter. Is the result the same as in Question 7?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, message=FALSE}
+profit |>
+  group_by(`Product Line`) |>
+  summarise(Profit = sum(Profit)) |>
+  slice_max(Profit)
+# ... repeat
+
+# Using a function
+summarise_profit  <- function(data, group_var, summarise_var) {
+  data |>
+    group_by(across({{ group_var }})) |>
+    summarise(across({{ summarise_var }}, sum)) |>
+    slice_max(Profit)
+}
+summarise_profit(profit, `Product Line`, Profit)
+summarise_profit(profit, `Customer ID`, Profit)
+# ... repeat
+
+# Using purrr package to get a single tibble (if interested in the purrr package)
+val <- names(profit)[1:5]
+max_profit <- map_df(
+  val,
+  ~{
+      tmp <- profit |>
+        group_by(.data[[.x]]) |>
+        summarise(Profit = sum(Profit), .groups = "drop") |>
+        slice_max(Profit)
+      tibble(by = .x,
+        best = as.character(tmp[[1,1]]),
+        profit = tmp[[1,2]]
+      )
+    }
+  )
+max_profit
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, message=FALSE, eval=FALSE}
+profit |>
+  group_by(___) |>
+  summarise(Profit = ___) |>
+  slice_max(Profit)
+# ... repeat
+```
+:::
+
+  9) Find the product line, customer, channel, country and quarter with the highest profit.
+
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, message=FALSE}
+profit |>
+  group_by(`Customer ID`) |>
+  distinct(Country) |>
+  count(`Customer ID`)
+```
+:::
+
+  10) Are there rows with the same customer in different countries?
+
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, message=FALSE}
+profit |>
+  arrange(desc(Profit), desc(Revenue))
+```
+:::
+
+  11) Sort the data decreasing with respect to profit and next revenue.
+
+
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, message=FALSE}
+profit |>
+  group_by(`Product Line`) |>
+  summarise(cost = sum(`Product Cost` + `Customer Service Cost`)) |>
+  # print() |>   # if want a peek before slicing
+  slice_max(cost)
+
+profit |>
+  group_by(`Product Line`) |>
+  summarise(cost = sum(`Product Cost`)) |>
+  slice_min(cost)
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, message=FALSE, eval=FALSE}
+profit |>
+  group_by(`Product Line`) |>
+  summarise(cost = sum(___)) |>
+  # print() |>   # if want a peek before slicing
+  slice_max(___)
+
+profit |>
+  ___%
+  slice_min(cost)
+```
+:::
+
+  12) Which product line has the highest and lowest total cost?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, message=FALSE}
+profit |>
+  mutate(cust_cost_new = `Customer Service Cost` * 1.05,
+         profit_new = Revenue - cust_cost_new - `Product Cost`) |>
+  group_by(`Product Line`) |>
+  summarise(cust_cost = sum(`Customer Service Cost`), profit = sum(Profit),
+            cust_cost_new = sum(cust_cost_new), profit_new = sum(profit_new),
+            profit_decrease = profit_new - profit)
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, message=FALSE, eval=FALSE}
+profit |>
+  mutate(cust_cost_new = ___ * 1.05,
+         profit_new = ___) |>
+  group_by(`Product Line`) |>
+  summarise(cust_cost = sum(___), profit = sum(Profit),
+            cust_cost_new = ___, profit_new = ___,
+            profit_decrease = ___)
+```
+:::
+
+  13) Assume that customer service cost increases with 5%. How will that affect the profit for each product line?
+
+```{r}
+rm(profit)
+```
+
+
+### Exercise (fisheries) {#sec-ex-fish}
+
+Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+The dataset called `fisheries` contains world fisheries harvest for 2005. The tonnage from capture and aquaculture is listed by country.
+
+You need the `tidyverse` package as usual:
+
+```{r}
+library(tidyverse)
+```
+
+We load the needed datasets:
+
+```{r}
+fisheries <- read_csv(system.file("extdata/fisheries.csv", package = "ds"))
+fisheries
+continents <- read_csv(system.file("extdata/continents.csv", package = "ds"))
+continents
+```
+
+Some mean statistics:
+
+```{r }
+fisheries |>
+  summarise(across(where(is.numeric), \(x) mean(x, na.rm = TRUE)))
+```
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+fisheries |>
+  anti_join(continents)      # countries not belonging to a continent
+fisheries <- fisheries |>
+  print() |>
+  left_join(continents) |>
+  print()
+fisheries |> filter(is.na(continent))   # same result - countries not belonging to a continent
+```
+:::
+::: {.callout-warning collapse="true" title="Hint 2"}
+```{r, eval=FALSE}
+fisheries |>
+  anti_join(___)      # countries not belonging to a continent
+fisheries <- fisheries |>
+  print() |>
+  left_join(___) |>
+  print()
+fisheries |>
+  filter(is.na(___))   # same result - countries not belonging to a continent
+```
+:::
+::: {.callout-warning collapse="true" title="Hint 1"}
+
+You could use `anti_join` to find missing values. Use `left_join` to join the datasets.
+:::
+
+1) Use a mutating join to add a continent column to the `fisheries` dataset. Are there some countries which do not belong to a continent?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+fisheries <- fisheries |>
+  filter(total > 100000)
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+fisheries <- ___ |>
+  filter(___)
+```
+:::
+
+2) Filter out countries whose total harvest was less than 100,000 tons.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+fisheries |> filter(is.na(continent))
+fisheries <- fisheries |>
+  mutate(continent = case_when(
+    country == "Democratic Republic of the Congo" ~ "Africa",
+    country == "Hong Kong"                        ~ "Asia",
+    country == "Myanmar"                          ~ "Asia",
+    TRUE                                          ~ continent
+    )
+  )
+fisheries |> filter(is.na(continent))
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+fisheries |> filter(is.na(continent))
+fisheries <- ___ |>
+  mutate(continent = case_when(
+    country == ___ ~ "Africa",
+    country == ___ ~ "Asia",
+    country == ___ ~ "Asia",
+    TRUE           ~ continent
+    )
+  )
+fisheries |> filter(is.na(continent))
+```
+:::
+
+3) If still any countries not belonging to a continent then add them to the closest continent.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+fisheries <- fisheries |>
+  mutate(aquaculture_perc = aquaculture / total)
+```
+
+The percentage of fish harvest done using aquaculture.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+fisheries <- ___ |>
+  mutate(___)
+```
+:::
+
+4) Add column `aquaculture_perc = aquaculture / total` and explain the variable.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+fisheries |>
+  group_by(continent) |>
+  summarize(mean_ap = mean(aquaculture_perc))
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+fisheries |>                  # start with the fisheries data frame
+  ___ |>                      # group by continent
+  ___(mean_ap = ___)           # calculate mean aquaculture
+```
+:::
+
+5) Calculate the mean aquaculture percentage (we'll call it `mean_ap` for short) for continents in the fisheries data.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+fisheries_summary_continent <- fisheries |>
+  group_by(continent) |>
+  summarize(mean_ap = mean(aquaculture_perc), min_ap = min(aquaculture_perc), max_ap = max(aquaculture_perc)) |>
+  print()
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+fisheries_summary_continent <- fisheries |>    # start with the fisheries data frame
+  ___ |>                                       # group by continent
+  ___(mean_ap = ___, min_ap = ___, ___)         # calculate mean aquaculture
+```
+:::
+
+6) Now expand your calculations to also calculate the minimum and maximum
+aquaculture percentage for continents in the fisheries data and store the summary table in a data frame called `fisheries_summary_continent`.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+fisheries_summary_continent |>
+  arrange(desc(mean_ap))
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+fisheries_summary_continent |>      # start with the fisheries_summary_continent data frame
+  ___                                # order in descending order of mean_ap
+```
+:::
+
+7) Take the `fisheries_summary_continent` data frame and order the results in descending
+order of mean aquaculture percentage.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+ggplot(fisheries_summary_continent,
+       aes(y = reorder(continent, mean_ap), x = mean_ap)) +
+  geom_col() +
+  labs(
+    x = "",
+    y = "",
+    title = "Average share of aquaculture by continent",
+    subtitle = "out of total fisheries harvest",
+    caption = "Source: bit.ly/2VrawTt"
+  )
+```
+
+An example plot
+:::
+
+8) If you already have read the module about visualizations, then try to make some relevant plots.
+
+
+### Exercise (company ranking) {#sec-ex-company}
+
+*This exercise is a slightly modified version an exam assignment (exam 2021-A2).*
+
+Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+The dataset `companies`, in the `ds` package, lists approx. 1000 of the world's biggest companies, measured by sales, profits, assets and market value. The column/variables are:
+
+* `name`: the name of the company.
+* `country`: the country the company is situated in.
+* `category`: the products the company produces.
+* `sales`: the amount of sales of the company in billion USD.
+* `profits`: the profit of the company in billion USD.
+* `assets`: the assets of the company in billion USD.
+* `marketvalue`: the market value of the company in billion USD.
+
+You can load the dataset using:
+
+```{r}
+library(tidyverse)
+companies <- read_csv(system.file("extdata/companies.csv", package = "ds"))
+```
+
+Use the *dplyr* package in _tidyverse_ to calculate relevant summary tables (data frames) and answer the following questions.
+
+<!-- Q1 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+companies
+```
+
+1002 rows and 7 columns.
+:::
+
+1) How many rows and columns do the dataset have?
+
+
+<!-- Q2 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+library(skimr)
+skim(companies)
+```
+
+From the output we can see that there are 1002 different companies (one for each row) 27 different product categories and 42 different countries.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+library(skimr)
+skim(___)
+```
+:::
+
+2) How many different companies are we considering, how many different product categories and how many different countries? Hint: the *skimr* package might be useful.
+
+<!-- Q3 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat <- companies |>
+  arrange(desc(marketvalue)) |>
+  head(n = 3) |>
+  print()
+# or
+# companies |>
+#   slice_max(marketvalue, n = 3)
+```
+
+The 3 biggest companies are listed in the `name` column.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+companies |>
+   slice_max(___)
+```
+:::
+
+3) What are the 3 biggest companies with respect to market value?
+
+
+<!-- Q4 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat <- companies |>
+  group_by(country) |>
+  slice_max(profits, n = 1) |>
+  print()
+```
+
+The company with highest profit for each country is listed above. In Denmark the company is Den Danske Bank.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat <- companies |>
+  group_by(___) |>
+  slice_max(___) |>
+  print()
+```
+:::
+
+4) For each country find the company with highest profit. What company has the highest profit in Denmark?
+
+
+<!-- Q5 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat <- companies |>
+  group_by(category) |>
+  summarise(marketvalue = sum(marketvalue)) |>
+  slice_max(marketvalue, n = 4) |>
+  print()
+```
+
+The 4 product categories that have the highest total market value are given in the `category` column.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat <- companies |>
+  group_by(___) |>
+  summarise(__) |>
+  slice_max(___) |>
+  print()
+```
+:::
+
+5) Which 4 product categories have the highest total market value?
+
+
+<!-- Q6 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat <- companies |>
+  filter(country == "Denmark") |>
+  mutate(value = profits + assets + marketvalue) |>
+  select(name, category, value) |>
+  print()
+```
+
+The companies can be seen above. The company with lowest value is Novo-Nordisk (or TDC Group).
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat <- companies |>
+  filter(___) |>
+  mutate(___) |>
+  select(___) |>
+  print()
+```
+:::
+
+6) Create a new data frame only containing rows from Denmark and with columns `name`, `category` and a column `value` which equals the sum of columns `profits`, `assets` and `marketvalue`. Which company have the lowest value?
+
+
+### Exercise (Titanic) {#sec-ex-titanic}
+
+*This exercise is a slightly modified version an exam assignment (reexam 2021-A2).*
+
+Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+The dataset `titanic`, given in the appendix, lists approx. 1300 passengers on Titanic. The column/variables are:
+
+* `pclass`: Passenger class (1 = 1st; 2 = 2nd; 3 = 3rd).
+* `survived`: Survival (0 = No; 1 = Yes).
+* `name`: Name.
+* `sex`: Sex.
+* `age`: Age.
+* `fare`: Passenger Fare.
+* `cabin`: Cabin number.
+* `embarked`: Port of embarkation (C = Cherbourg; Q = Queenstown; S = Southampton).
+* `boat`: Lifeboat number.
+
+You can read the dataset file `titanic.csv` into the dataset `dat` using
+
+```{r}
+library(tidyverse)
+dat <- read_csv(system.file("extdata/titanic.csv", package = "ds"))
+```
+
+Use the *dplyr* package in _tidyverse_ to calculate relevant summary tables (data frames) and answer the following questions.
+
+
+<!-- Q1 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat <- dat |>
+  mutate(male = if_else(sex == "male", TRUE, FALSE))
+dat
+```
+
+We use `if_else` to set the new column.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat <- dat |>
+  mutate(male = if_else(___))
+dat
+```
+:::
+
+1) Create a new column named `male` which is true if the person is a male.
+
+
+<!-- Q2 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+library(skimr)
+skim(dat)
+```
+
+From the output we can consider 1309 persons of which approx 64% are males. Approx. 38% of the passangers survived.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+library(skimr)
+___
+```
+:::
+
+2) How many persons are we considering, how many men (in percentage) and how many survived?
+
+
+<!-- Q3 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+  group_by(sex, survived) |>
+  count() |>
+  group_by(sex) |>
+  mutate(rate = n/sum(n))
+# Alternatively
+res <- dat |>
+  group_by(male) |>
+  summarise(survived = sum(survived)/n()) |>
+  print()
+```
+
+The survival rate for women and men are 73 and 19 percent, respectively.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+  group_by(___) |>
+  count() |>
+  group_by(___) |>
+  mutate(rate = ___)
+```
+:::
+
+3) How many of the females survived in percent (and how many males)?
+
+
+<!-- Q4 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- dat |>
+  filter(age < 19, survived == TRUE) |>
+  nrow() |>
+  print()
+```
+
+95 childern survived.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+  filter(___) |>
+  nrow() |>
+  print()
+```
+:::
+
+4) Define children as people with age below 19. How many children survived?
+
+
+<!-- Q5 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- dat |>
+  group_by(pclass) |>
+  summarise(rate = sum(survived)/n()) |>
+  print()
+```
+
+There seems to be a big difference in survival rate between first class (62%) and third class (26%).
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+  group_by(___) |>
+  summarise(rate = ___) |>
+  print()
+```
+:::
+
+5) Did relatively more people survive at first class compared to third class?
+
+
+<!-- Q6 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- dat |>
+  filter(!is.na(boat)) |>
+  summarise(rate = 1-sum(survived)/n()) |>
+  print()
+```
+
+The survival rate when entered the lifeboat was high. Only 1.85% died.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+  filter(___) |>
+  summarise(rate = ___) |>
+  print()
+```
+:::
+
+6) How many persons that entered a lifeboat did die in percent?
+
+
+<!-- Q7 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+  filter(str_detect(name, "Hansen"))
+```
+
+Only a single person survived.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+  filter(str_detect(___))
+```
+:::
+
+7) How many persons with `Hansen` in their name survived?
+
+
+### Exercise (covid) {#sec-ex-r-covid}
+
+*This exercise is a slightly modified version an exam assignment (reexam 2022-A2).*
+
+Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+Consider COVID-19 data obtained from Our World in Data in the file `covid.csv`. The dataset contains data from different countries. Some of the columns/variables are:
+
+  * `cases`: New confirmed cases of COVID-19.
+  * `deaths`:  New deaths attributed to COVID-19.
+  * `icu_patients`: Number of COVID-19 patients in intensive care units (ICUs) on a given day.
+  * `hosp_patients`: Number of COVID-19 patients in hospital on a given day.
+  * `tests`: Total tests for COVID-19.
+  * `positive_rate`: The share of COVID-19 tests that are positive, given as a rolling 7-day average.
+  * `vac`: Total number of people who received at least one vaccine dose.
+  * `fully_vac`: Total number of people who received all doses prescribed by the vaccination protocol.
+  * `population`: Country population.
+
+Other columns are `date`, `country`, `month` and `year`. You can read the dataset file using
+
+```{r}
+library(tidyverse)
+dat <- read_csv(system.file("extdata/covid.csv", package = "ds"))
+```
+
+Use the *dplyr* package in _tidyverse_ to calculate relevant summary tables (tibbles/data frames) and answer the following questions.
+
+
+<!-- Q1 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res1 <- dat |>
+   distinct(country) |>
+  print()
+
+res2 <- dat |>
+   ungroup() |>
+   summarise(start = min(date), end = max(date)) |>
+   print()
+```
+
+We have a total of 4 countries with data from 2020-01-27 to 2021-11-24.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res1 <- dat |>
+   distinct(___) |>
+  print()
+
+res2 <- dat |>
+   ungroup() |>
+   summarise(start = ___, end = ___) |>
+   print()
+```
+:::
+
+1) Which countries are considered and what is the timespan of the data?
+
+
+<!-- Q2 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- dat |>
+   filter(country == "Denmark", date == "2021-11-22") |>
+  print()
+```
+
+The number of confirmed cases was 3810.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+   filter(___) |>
+  print()
+```
+:::
+
+2) What is the number of new confirmed cases November 22nd, 2021 in Denmark?
+
+
+<!-- Q3 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res1 <- dat |>
+   group_by(country) |>
+   mutate(total_cases = cumsum(replace_na(cases, 0)),
+          total_deaths = cumsum(replace_na(deaths, 0))) |>
+   print()
+
+res2 <- res1 |>
+   filter(country == "Norway", date == "2021-10-10") |>
+   select(contains("total")) |>
+   print()
+```
+
+The total number of deaths in Norway up to 10th October 2021 is 871.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res1 <- dat |>
+   group_by(___) |>
+   mutate(total_cases = cumsum(replace_na(cases, 0)),
+          total_deaths = ___) |>
+   print()
+
+res2 <- res1 |>
+   filter(___) |>
+   select(contains(___)) |>
+   print()
+```
+:::
+
+
+3) Calculate the total number of confirmed cases and deaths. Hint: you may use the `cumsum` function to add all cases up until a given date. You may here consider `NA` values in the `cases` and `deaths` columns as equal to zero (e.g. using `replace_na(cases, 0)`). What is the total number of deaths in Norway up to October 10th, 2021?
+
+
+<!-- Q4 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, warning = FALSE}
+res1 <- dat |>
+   group_by(country, month, year, population) |>
+   summarize(tests = max(tests, na.rm = TRUE) - min(tests, na.rm = TRUE)) |>
+   ungroup() |>
+   mutate(testsCap = tests/population) |>
+   arrange(desc(year), month) |>
+   print()
+
+res2 <- res1 |>
+   filter(year == 2021, month == 3) |>
+   arrange(desc(testsCap)) |>
+   print()
+```
+
+The highest number of tests per capita in March 2021 was in Denmark.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res1 <- dat |>
+   group_by(___) |>
+   summarize(tests = max(___, na.rm = TRUE) - min(___, na.rm = TRUE)) |>
+   ungroup() |>
+   mutate(testsCap = ___) |>
+   arrange(desc(___), month) |>
+   print()
+
+res2 <- res1 |>
+   filter(___) |>
+   arrange(desc(___)) |>
+   print()
+```
+:::
+
+4) For each country calculate the number of tests done in each month in a given year. Which country had the highest number of tests per capita in March 2021?
+
+
+<!-- Q5 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- dat |>
+   filter(country == "United Kingdom") |>
+   group_by(country, year, month) |>
+   summarize(icu = max(icu_patients, na.rm = TRUE)) |>
+   arrange(desc(icu)) |>
+   print()
+```
+
+The highest number of ICU patients on a given day was in January (4077 patients).
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+   filter(___) |>
+   group_by(___) |>
+   summarize(icu = max(___, na.rm = TRUE)) |>
+   arrange(desc(___)) |>
+   print()
+```
+:::
+
+5) Consider United Kingdom. Which month had the highest number of ICU patients on a given day?
+
+
+### Exercise (election) {#sec-ex-r-election}
+
+*This exercise is a slightly modified version an exam assignment (exam 2022-A2).*
+
+Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+The dataset in the file `elections.csv` lists election votes for municipal elections in Denmark. The column/variables are:
+
+* `area`: municipality,
+* `party`: political party,
+* `year`: election year,
+* `validVotes`: Number of (valid) votes,
+* `personalVotes`: total number of personal votes,
+* `listedMen`: men listed,
+* `listedWomen`: women listed,
+* `electedMen`: elected men,
+* `electedWomen`: elected women.
+
+You can read the dataset file into the dataset `dat` using
+
+```{r}
+library(tidyverse)
+dat <- read_csv(system.file("extdata/elections.csv", package = "ds"))
+```
+
+Use the *dplyr* package in _tidyverse_ to calculate relevant summary tables (data frames) and answer the following questions.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- dat |>
+  filter(year == 2017) |>
+  distinct(area) |>
+  nrow() |>
+  print()
+```
+
+We have a total of 99 municipalities.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+  filter(year == ___) |>
+  distinct(___) |>
+  nrow() |>
+  print()
+```
+:::
+
+1) How many different municipalities were there in Denmark in 2017?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- dat |>
+  group_by(year) |>
+  summarize(votes = sum(validVotes)) |>
+  arrange(desc(votes)) |>
+  print()
+```
+
+The highest number of votes was in 2017.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+  group_by(___) |>
+  summarize(votes = ___) |>
+  arrange(desc(votes)) |>
+  print()
+```
+:::
+
+2) In which election year was the total number of votes highest?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- dat |>
+  filter(year == 2017) |>
+  mutate(elected = electedMen + electedWomen) |>
+  group_by(party) |>
+  summarize(votes = sum(validVotes), elected = sum(elected)) |>
+  arrange(desc(votes)) |>
+  print()
+```
+
+The highest number of votes was given to the Social Democratic Party (1029326 votes) who got 842 elected.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+  filter(___) |>
+  mutate(elected = ___) |>
+  group_by(___) |>
+  summarize(___) |>
+  arrange(desc(___)) |>
+  print()
+```
+:::
+
+3) Consider the 2017 election. How many votes and elected candidates did the different parties get in total (sort your result descending by votes)?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- dat |>
+  group_by(year) |>
+  summarize(listedWomen = sum(listedWomen), listedMen = sum(listedMen)) |>
+  mutate(listedWomenPct = listedWomen/(listedMen + listedWomen)) |>
+  arrange(listedWomenPct) |>
+  print()
+```
+
+The listed women is approx. 31. That is, listed women is lower than listed men. This percentage seems to be almost constant over the years (but increasing very slowly).
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+  group_by(___) |>
+  summarize(listedWomen = ___, listedMen = ___) |>
+  mutate(listedWomenPct = ___) |>
+  arrange(listedWomenPct) |>
+  print()
+```
+:::
+
+4) Calculate the percentage of females listed for each year. Are there on average more women than men listed? Is there any tendency over the years?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- dat |>
+  filter(year == 2017) |>
+  group_by(area) |>
+  mutate(votesPct = validVotes/sum(validVotes)) |>
+  filter(party == "Liberal Democratic Party") |>
+  select(area, party, votesPct) |>
+  arrange(desc(votesPct)) |>
+  print()
+```
+
+The Liberal Democratic Party got must relative votes in Herning.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+  filter(___) |>
+  group_by(___) |>
+  mutate(votesPct = ___) |>
+  filter(party == ___) |>
+  select(___) |>
+  arrange(desc(___)) |>
+  print()
+```
+:::
+
+5) Consider the 2017 election. In which municipality did the Liberal Democratic Party get the highest percentage of votes?
+
+
+### Exercise (orders) {#sec-ex-r-orders}
+
+*This exercise is a slightly modified version an exam assignment (reexam 2023-A1).*
+
+Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+Consider the dataset in the file `orders.csv` with purchase orders for a group of ships.
+
+The dataset contains a row for each item used in an order. The columns/variables are:
+
+  - `ship`: The ship considered.
+  - `order_id`: Order id. An order is a group of items purchased in one batch from a single supplier.
+  - `item_id`: Item id.
+  - `item_desc`: Item description.
+  - `quantity`: Number of items ordered.
+  - `price`: Price per unit.
+  - `order_date`: Order date.
+  - `delivery_date`: Expected delivery date when order is made.
+  - `delivery_place`: Delivery place.
+  - `recieved_date`: Actual date the order is recieved.
+  - `supplier`: Supplier for the order.
+  - `delivery_cost`: Delivery cost.
+  - `order_year`: Year the order was placed.
+
+You can read the dataset file into the dataset `dat` using
+
+```{r}
+library(tidyverse)
+dat <- read_csv(system.file("extdata/orders.csv", package = "ds"))
+```
+
+Use the *dplyr* package in _tidyverse_ to calculate relevant summary tables (tibbles/data frames) and answer/complete the following questions/tasks:
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, warning=FALSE}
+# load packages
+library(tidyverse)
+library(skimr)
+skim(dat)
+```
+
+Orders are for 9 ships and from 31 suppliers. A total of 550 different items are considered.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+
+Use the `skim` package.
+:::
+
+1) How many ships, suppliers, and different items are considered?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+   count(order_id, supplier) |>
+   count(order_id) |>
+   filter(n > 1)
+
+dat |>
+   count(order_id, delivery_place) |>
+   count(order_id) |>
+   filter(n > 1)
+```
+
+I count the number of suppliers per order id. Since there is only a single supplier per order id, orders are sent from a single supplier as expected. Similar for delivery place.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+   count(order_id, supplier) |>
+   count(___) |>
+   filter(___)
+```
+:::
+
+2) Do all orders use a single supplier and delivery place?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- dat |>
+   group_by(order_id) |>
+   summarise(
+      items = n(),
+      quantity = sum(quantity, na.rm = T),
+      price = sum(price * quantity, na.rm = T),
+      delivery_cost = sum(delivery_cost, na.rm = T),
+      year = first(order_year)) |>
+   arrange(desc(delivery_cost)) |>
+   print()
+```
+
+The highest delivery cost is 1585508 for order 356418604501.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+   group_by(order_id) |>
+   summarise(
+      items = n(),
+      ___) |>
+   arrange(___) |>
+   print()
+```
+:::
+
+3) For each order, calculate/find the number of different items, number of items, total price, total delivery cost, and order year (missing values are assumed zero). Which order has the highest delivery cost?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res1 <- dat |>
+   group_by(order_id) |>
+   summarise(supplier = first(supplier), delivery_place = first(delivery_place))
+res2 <- res1 |>
+   count(supplier, sort = T) |>
+   print()
+res3 <- res1 |>
+   count(delivery_place, sort = T) |>
+   print()
+```
+
+The supplier most used is Supplier-447. The delivery place used most is Delivery Place-105.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res1 <- dat |>
+   group_by(order_id) |>
+   summarise(
+     supplier = first___),
+     delivery_place = first(___)
+   )
+res2 <- res1 |>
+   count(___) |>
+   print()
+res3 <- res1 |> ___
+```
+:::
+
+4) For each order, find the supplier and delivery place. Hint: The `first` function may be used to select the first item within a group. Which supplier and delivery place is used most?
+
+
+5) Add a column to the dataset equal the *value* of the items in a row calculated as the price times the quantity. Next, create a summary table named `res1` that for each item id calculates the aggregated value and arrange them in descending order.
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res1 <- dat |>
+   mutate(val = price * quantity) |>
+   group_by(item_id) |>
+   summarise(val = sum(val), item_desc = first(item_desc)) |>
+   arrange(desc(val)) |>
+   print()
+```
+
+The most costly item is 601.003.004 a Cylinder Liner IMO Number 1848265-3.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res1 <- dat |>
+   mutate(val = ___) |>
+   group_by(___) |>
+   summarise(val = ___, item_desc = first(___)) |>
+   arrange(___) |>
+   print()
+```
+:::
+
+Which item is the most costly one with respect to the calculated value in `res1`?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res1 <- res1 |>
+   ungroup() |>
+   mutate(pct = val/sum(val), cum_pct = cumsum(pct)) |>
+   print()
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res1 <- res1 |>
+   ungroup() |>
+   mutate(pct = ___, cum_pct = cumsum(___)) |>
+   print()
+```
+:::
+
+Given the dataset `res1`, add two new columns:
+
+   - The relative value for each item as the ratio between the item's value and the total value of all items.
+   - The cumulative relative value. Hint: You can use the `cumsum` function here.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+item <- res1$item_id[1]
+res2 <- dat |>
+   filter(item_id == item) |>
+   group_by(ship) |>
+   summarise(n = sum(quantity)) |>
+   arrange(desc(n)) |>
+   print()
+```
+
+The item is used at 7 ships (most on ship Ship-12).
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+item <- res1$item_id[1]
+res2 <- dat |>
+   filter(___) |>
+   group_by(___) |>
+   summarise(__ |>
+   arrange(___ |>
+   print()
+```
+:::
+
+Consider the most costly item with respect to the calculated value in `res1`. At which ships is the item used and how many times?
+
+
+### Exercise (jobs) {#sec-ex-r-jobs}
+
+*This exercise is a slightly modified version an exam assignment (exam 2023-A1).*
+
+Consider the dataset in the file `jobs.csv` with engine maintenance jobs for a group of ships.
+
+The dataset contains a row for each item used. The columns/variables are:
+
+  - `ship`: The ship considered.
+  - `job_id`: Maintenance job id. A job is a collection of items replaced.
+  - `job_desc`: Job description.
+  - `item_id`: Item id.
+  - `item_name`: Item name.
+  - `item_quantity`: Number of items used.
+  - `item_manufaturer`: Item manufacturer.
+  - `component_id`: Engine component id.
+  - `component_desc`: Engine component description.
+  - `done_date`: Date the job finished.
+  - `year`: Year of done date.
+  - `days`: Days since the item was last used for maintenance on the ship.
+
+You can access the dataset file at location
+
+```{r}
+path <- system.file("extdata/jobs.csv", package = "ds")
+```
+
+Use the *dplyr* package in _tidyverse_ to calculate relevant summary tables (tibbles/data frames) and answer/complete the following questions/tasks.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, warning=FALSE}
+library(tidyverse)
+lines <- read_lines(path, n_max = 3)
+lines
+dat <- read_csv(path)
+```
+
+It can be seen that a comma (`,`) is used a delimiter. That is, the dataset is loaded using `read_csv`.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+
+Use the `read_lines` function to have a look at the csv file.
+:::
+
+(1) Find the delimiter used in the csv file and load the file into a tibble/data frame called `dat`.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, warning=FALSE}
+library(skimr)
+skim(dat)
+```
+
+We have a total of `r dat |> nrow()` rows/observations for 9 ships over a period from 2015-01-24 to 2020-04-21.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+
+Use the `skimr` package.
+:::
+
+(2) Provide a short overview of the data. How many rows are there in the data, what is the number of different ships, and what is the range of dates?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res1 <- dat |>
+   distinct(job_id) |>
+   nrow() |>
+   print()
+
+res2 <- dat |>
+   group_by(ship) |>
+   summarise(jobs = n_distinct(job_id)) |>
+   print()
+
+res3 <- res2 |>
+   summarise(avg_jobs = mean(jobs)) |>
+   print()
+```
+
+We have a total of 463 jobs, the number of jobs for each ship can be seen using res2 with and average of 72.44 jobs per ship.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res1 <- dat |>
+   distinct(___) |>
+   ___ |>
+   print()
+
+res2 <- dat |>
+   group_by(ship) |>
+   summarise(___) |>
+   print()
+
+res3 <- res2 |>
+   ___
+```
+:::
+
+(3) What is the total number of different jobs, number of different jobs per ship, and average number of jobs per ship? Hint: The function `n_distinct` may be used to find distinct values within a group.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res1 <- dat |>
+   distinct(job_id, item_id) |>
+   count(job_id) |>
+   summarise(min = min(n), avg = mean(n), max = max(n)) |>
+   print()
+
+res2 <- dat |>
+   group_by(job_id) |>
+   summarise(n = sum(item_quantity)) |>
+   summarise(min = min(n), avg = mean(n), max = max(n)) |>
+   print()
+```
+
+The range and average of unique items considered can be seen using `res1` and the range and average of items used can be seen using `res2`. Note some jobs don't use the allocated item.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res1 <- dat |>
+   distinct(___) |>
+   count(___) |>
+   summarise(___) |>
+   print()
+
+res2 <- dat |>
+   group_by(___) |>
+   summarise(___) |>
+   summarise(___) |>
+   print()
+```
+:::
+
+(4) What is the minimum, average, and  maximum number of *different* items considered at each job? What is the minimum, average, and  maximum number of items used for maintenance at each job?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- dat |>
+   filter(item_quantity == 0) |>
+   group_by(ship) |>
+   summarise(jobs = n_distinct(job_id)) |>
+   arrange(desc(jobs)) |>
+   print()
+```
+
+Ship-10 have a lot of jobs where the items scheduled in a job, have not been used.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+   filter(___) |>
+   group_by(__) |>
+   summarise(___) |>
+   arrange(___) |>
+   print()
+```
+:::
+
+(5) It seems that some items considered in a job are not used anyway. Which ship has most jobs where an item should have been used, but has not (quantity is zero)?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- dat |>
+   group_by(item_id) |>
+   summarize(n = sum(item_quantity), item_name = first(item_name)) |>
+   arrange(desc(n)) |>
+   print()
+```
+
+Item 601.003.013 a Sealing Ring is used most
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+   group_by(___) |>
+   summarize(n = ___, item_name = first(___)) |>
+   arrange(___) |>
+   print()
+```
+:::
+
+(6) Which item is the most used one for maintenance?

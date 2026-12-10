@@ -1,0 +1,804 @@
+# Functions {#sec-mod-r-functions}
+
+```{r}
+#| include: false
+source("setup.R")
+```
+
+```{r, include=FALSE}
+module_number_prefix <- "10"
+module_number <- as.numeric(module_number_prefix)
+module_name <- "r-functions"
+project_name_prefix <- str_c("TM", module_number)
+```
+
+
+
+> To understand computations in R, two slogans are helpful:
+>
+>    Everything that exists is an object.
+>
+>    Everything that happens is a function call.
+>
+>   John Chambers
+
+Writing functions is a core activity of an R programmer. It represents the key step of the transition from a user to a programmer. Functions have inputs and outputs. Functions (and control structures) are what makes your code more dynamic.
+
+Functions are often used to encapsulate a sequence of expressions that needs to be executed numerous times, perhaps under slightly different conditions. In programming, functional programming is a programming paradigm, a style of how code is written. Rather than repeating the code, functions and control structures allow one to build code in blocks. As a result, your code becomes more structured, more readable and much easier to maintain and debug (find errors).
+
+`r link_rcloud_text(module_number)`
+
+## Learning outcomes {#sec-lo-r-functions}
+
+By the end of this module, you are expected to be able to:
+
+* Call a function.
+* Formulate a function with different input arguments.
+* Describe why functions are important in R.
+* Set defaults for input arguments.
+* Return values from functions.
+* Explain how variable scope and precedence works.
+* Document functions.
+
+The learning outcomes relate to the [overall learning goals](https://bss-osca.github.io/tfa/lg-course.html#lg-course) number 2, 3, 4 and 10 of the course.
+
+<!-- SOLO increasing: identify · memorize · name · do simple procedure · collect data · -->
+<!-- enumerate · describe · interpret · formulate · list · paraphrase · combine · do -->
+<!-- algorithms · compare · contrast · explain causes · analyze · relate · derive · -->
+<!-- evaluate · apply · argue · theorize · generalize · hypothesis · solve · reflect -->
+
+
+## DataCamp course {#sec-r-dc-functions}
+
+An excellent introduction to functions is given in [Chapter 3][datacamp-r-intermediate-chap3] in the DataCamp course [Intermediate R][datacamp-r-intermediate]. Please complete the chapter before continuing.
+
+
+## Functions returning multiple objects {#sec-r-functions-extra}
+
+Functions in R only return a single object. However, note that the object may be a list. That is, if you want to return multiple arguments, store them in a list. A simple example:
+
+```{r}
+test <- function() {
+  # the function does some stuff and calculate some results
+  res1 <- 45
+  res2 <- "Success"
+  res3 <- c(4, 7, 9)
+  res4 <- list(cost = 23, profit = 200)
+  lst <- list(days = res1, run = res2, id = res3, money = res4)
+  return(lst)
+}
+test()
+```
+
+
+## The `...` argument {#sec-r-functions-arg}
+
+The special argument `...` indicates a variable number of arguments and is usually used to pass arguments to nested functions used inside the function. Consider example:
+
+```{r}
+my_name <- function(first = "Lars", last = "Nielsen") {
+  str_c(first, last, sep = " ")
+}
+my_name()
+
+cite_text <- function(text, ...) {
+  str_c(text, ', -', my_name(...))
+}
+cite_text("Learning by doing is the best way to learn how to program!")
+cite_text("Learning by doing is the best way to learn how to program!", last = "Relund")
+cite_text("To be or not to be", first = "Shakespeare", last = "")
+```
+
+Note in the first function run, we use the defaults in `my_name`. In the second run, we change the default last name and in the last run, we change both arguments.
+
+If you need to retrieve/capture the content of the `...` argument, put it in a list:
+
+```{r}
+test <- function(...) {
+  return(list(...))
+}
+test(x = 4, y = "hey", z = 1:5)
+```
+
+
+## Documenting your functions {#sec-r-functions-doc}
+
+It is always a good idea to document your functions. This is in fact always done in functions of a package. For instance try `?mutate` and see the documentation in the **Help** tab.
+
+Assume that you have written a function
+
+```{r}
+subtract <- function(x, y) {
+  return(x-y)
+}
+```
+
+In RStudio you can insert a [Roxygen](https://cran.r-project.org/web/packages/roxygen2/vignettes/roxygen2.html) documentation skeleton by having the cursor at the first line of the function and go to **Code > Insert Roxygen Skeleton** (Ctrl+Alt+Shift+R):
+
+```{r}
+#' Title
+#'
+#' @param x
+#' @param y
+#' @return
+#' @export
+#' @examples
+subtract <- function(x, y) {
+  return(x-y)
+}
+```
+
+You now can modify your documentation to
+
+```{r}
+#' Subtract two vectors
+#'
+#' @param x First vector.
+#' @param y Vector to be subtracted.
+#' @return The difference.
+#' @export
+#' @examples
+#' subtract(x = c(5,5), y = c(2,3))
+subtract <- function(x, y) {
+  return(x-y)
+}
+```
+
+Note
+
+* Parameters/function arguments are documented using the `@param` tag.
+* Return value is documented using the `@return` tag.
+* Under the `@examples` tag you can insert some examples.
+* Ignore the `@export` tag. This is used if you include your function in your own package. Package development is beyond the scope of this course. If you are interested, have a look at the book @r-pkgs.
+
+A list of further tags can be seen in the vignette [Rd (documentation) tags](https://roxygen2.r-lib.org/articles/rd.html).
+
+
+## Example - Job sequencing
+
+Recall the job sequencing problem in Section [original TFA section](https://bss-osca.github.io/tfa/mod-vba-datatypes.html#vba-ex-job-seq) that consider a problem of determining the best sequencing of jobs on a machine. A set of startup costs are given for 5 machines:
+
+```{r}
+startup_costs <- c(27, 28, 32, 35, 26)
+startup_costs
+```
+
+Moreover, when changing from one job to another job, the setup costs are given as:
+
+```{r}
+setup_costs <- matrix(c(
+  NA, 35, 22, 44, 12,
+  49, NA, 46, 38, 17,
+  46, 12, NA, 29, 41,
+  23, 37, 31, NA, 26,
+  17, 23, 28, 34, NA),
+  byrow = T, nrow = 5)
+setup_costs
+```
+
+For instance, the setup cost from Job 2 to Job 4 is `r setup_costs[2,4]`.
+
+The goal of the problem is to determine a sequence of jobs which minimizes the total setup cost including the startup cost.
+
+One possible way to find a sequence is the use a greedy strategy:
+
+```
+Greedy Algorithm
+Step 0: Start with the job which has minimal startup cost.
+Step 1: Select the next job as the job not already done
+        with minimal setup cost given current job.
+Step 2: Set next job in Step 1 to current job and
+        go to Step 1 if not all jobs are done.
+```
+
+In R the greedy algorithm can be implemented as:
+
+```{r}
+#' Calculate a job sequence based on a greedy algorithm
+#'
+#' @param startup Startup costs.
+#' @param setup Setup costs.
+#' @return A list with the job sequence and total setup costs.
+greedy <- function(startup, setup) {
+  jobs <- nrow(setup)
+  cur_job <- which.min(startup)
+  cost <- startup[cur_job]
+  # cat("Start job:", cur_job, "\n")
+  job_seq <- cur_job
+  setup[, cur_job] <- NA
+  for (i in 1:(jobs-1)) {
+    next_job <- which.min(setup[cur_job, ])
+    # cat("Next job:", next_job, "\n")
+    cost <- cost + setup[cur_job, next_job]
+    job_seq <- c(job_seq, next_job)
+    cur_job <- next_job
+    setup[, cur_job] <- NA
+  }
+  # print(setup)
+  return(list(seq = job_seq, cost = cost))
+}
+greedy(startup_costs, setup_costs)
+```
+
+First, the job with minimum startup cost is found using function `which.min` and we define cost as the startup cost. We use `cat` to make some debugging statements and initialize `job_seq` with the first job. Next, we have to find a way of ignoring jobs already done. We do that here by setting the columns of setup cost equal to NA for jobs already done. Hence, they will not be selected by `which.min`. The `for` loop runs 4 times and selects jobs and accumulate the total cost. Finally, the job sequence and the total cost is returned as a list.
+
+A well-known better strategy is to:
+
+```
+Better Algorithm
+Step 0: Subtract minimum of startup and setup cost for each job from setup and
+        startup costs (that is columnwise)
+Step 1: Call the greedy algorithm with the modified costs. Note that the total
+        cost returned has to be modified a bit.
+```
+
+The better strategy implemented in R:
+
+```{r}
+#' Calculate a job sequence based on a better (greedy) algorithm
+#'
+#' @param startup Startup costs.
+#' @param setup Setup costs.
+#' @return A list with the job sequence and total setup costs.
+better <- function(startup, setup) {
+  jobs <- nrow(setup)
+  min_col_val <- apply(rbind(startup, setup), 2, min, na.rm = T)
+  startup <- startup - min_col_val
+  min_mat <- matrix(rep(min_col_val, jobs), ncol = jobs, byrow = T)
+  setup <- setup - min_mat
+  lst <- greedy(startup, setup)
+  lst$cost <- lst$cost + sum(min_col_val)
+  return(lst)
+}
+better(startup_costs, setup_costs)
+```
+
+First the number of jobs are identified.
+Next, we need to find the minimum value in each column. Here we use the `apply` function. The first argument is the setup matrix with the startup costs added as a row. The second argument is 2 indicating that we should apply the third argument to each column (if was equal 1 then to each row). The third argument is the function to apply to each column (here `min`). The last argument is an optional argument passed to the `min` function. With the current values `min_col_val` equals `r knitr::combine_words(apply(rbind(startup_costs, setup_costs), 2, min, na.rm = T))`.
+Afterwards the minimum values are subtracted in each column. Note for subtracting the minimum values from the setup cost, we first need to create a matrix with the minimum values (`min_mat`).
+Finally, we call the greedy algorithm with the new costs and correct the returned result with the minimum values.
+
+
+## Recap {#sec-rc-functions}
+
+Writing functions is a core activity of an R programmer. It represents the key step of the transition from a user to a programmer. Functions have inputs and outputs. Functions (and control structures) are what makes your code more dynamic.
+
+Functions are often used to encapsulate a sequence of expressions that need to be executed numerous times, perhaps under slightly different conditions. In programming, functional programming is a programming paradigm, a style of how code is written. Rather than repeating the code, functions and control structures allow one to build code in blocks. As a result, your code becomes more structured, more readable and much easier to maintain and debug (find errors).
+
+Functions can be defined using the `function()` directive.
+
+The named arguments (input values) can have default values. Moreover, R passes arguments by value. That is, an R function cannot change the variable that you input to that function.
+
+A function can be called using its name and its arguments can be specified by name or by position in the argument list.
+
+Functions always return the last expression evaluated in the function body or when you use the `return` flow control statement (good coding practice).
+
+Scoping refers to the rules R use to look up the value of variables. A function will first look inside the body of the function to identify all the variables. If all variables exist, no further search is required. Otherwise, R will look one level up to see if the variable exists.
+
+Functions can be assigned to R objects just like any other R object.
+
+Document your functions using the Roxygen skeleton!
+
+```{r, echo=FALSE}
+link_slide_file_text(module_number_prefix, module_name)
+```
+
+
+## Exercises {#sec-ex-r-functions}
+
+`r exercises_r_text(project_name_prefix)`
+
+### Exercise (defining functions) {#sec-ex-r-def-func}
+
+*Solve this exercise using a script file.*
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+#' Computes the sum of the integers from 1 to n (inclusive).
+#'
+#' @param n Max value in the sum.
+#'
+#' @return Sum of the integers from 1 to n.
+#'
+#' @examples
+#' sum_n(30)
+sum_n <- function(n) {
+  return(sum(1:n))
+}
+sum_n(5000)
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+#' Computes the sum of the integers from 1 to n (inclusive).
+#'
+#' @param n Max value in the sum.
+#'
+#' @return Sum of the integers from 1 to n.
+#'
+#' @examples
+#' sum_n(30)
+sum_n <- function(n) {
+  return(___)
+}
+sum_n(5000)
+```
+:::
+
+1) Create a function `sum_n` that for any given value, say $n$, computes the sum of the integers from 1 to n (inclusive). Use the function to determine the sum of integers from 1 to 5000. Document your function too.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+#' Computes the sum S_n = 1^2 + 2^2 + 3^2 + ... + n^2
+#'
+#' @param n Max input in sum.
+#'
+#' @return S_n
+compute_s_n <- function(n) {
+  return(sum((1:n)^2))
+}
+compute_s_n(10)
+```
+:::
+
+2) Write a function `compute_s_n` that for any given $n$ computes the sum $S_n = 1^2 + 2^2 + 3^2 + \dots + n^2$. Report the value of the sum when $n=10$.
+
+
+::: {.callout-warning collapse="true" title="Solution 1"}
+```{r}
+s_n <- vector('numeric', 25)
+for (n in 1:25) {
+  s_n[n] <- compute_s_n(n)
+}
+s_n
+```
+:::
+::: {.callout-warning collapse="true" title="Hint 1"}
+```{r, eval=FALSE}
+s_n <- vector('numeric', 25)
+for (n in 1:25) {
+  s_n[n] <- ___
+}
+s_n
+```
+:::
+::: {.callout-warning collapse="true" title="Solution 2"}
+```{r}
+compute_s_n_alt <- function(n) {
+  return(n*(n+1)*(2*n+1)/6)
+}
+for (n in 1:25) {
+  if (s_n[n] != compute_s_n_alt(n)) {
+    cat('Error!')
+    break
+  }
+}
+```
+:::
+::: {.callout-warning collapse="true" title="Hint 2"}
+```{r, eval=FALSE}
+compute_s_n_alt <- function(n) {
+  return(n*(n+1)*___)
+}
+for (n in 1:25) {
+  if (s_n[n] != ___) {
+    cat('Error!')
+    break
+  }
+}
+```
+:::
+
+3) Define an empty numerical vector `s_n` of size 25 using `s_n <- vector("numeric", 25)` and store in the results of $S_1, S_2, \dots S_{25}$ using a for-loop.
+   Confirm that the formula for the sum is $S_n= n(n+1)(2n+1)/6$ for $n = 1, \ldots, 25$.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+biggest <- function(a, b) {
+  if (a > b) return(1)
+  return(0)
+}
+biggest(3,4)
+biggest(3,3)
+biggest(8,2)
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+biggest <- function(a, b) {
+  if (a > b) ___
+  return(0)
+}
+```
+:::
+
+4) Write a function `biggest` which takes two integers as arguments.  Let the
+function  return  1  if  the  first argument  is  larger  than  the second and return  0
+otherwise.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+shipping_cost <- function(total) {
+  return(0.1 * total)
+}
+shipping_cost(450)
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+shipping_cost <- function(total) {
+  return(___)
+}
+```
+:::
+
+5) Write a function that returns the shipping cost as 10% of the total cost of an
+order (input argument).
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+shipping_cost <- function(total, pct = 0.1) {
+  return(pct * total)
+}
+shipping_cost(450)
+shipping_cost(450, pct = 0.2)
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+shipping_cost <- function(total, pct = ___) {
+  ___
+}
+```
+:::
+
+6) Given Question 5, rewrite the function so the percentage is an input argument with a default of 10%.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+shipping_cost <- function(total) {
+  return(0.1 * total)
+}
+
+gasoline_cost <- function(total) {
+  return(shipping_cost(total) * 0.5)
+}
+gasoline_cost(450)
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+gasoline_cost <- function(total) {
+  return(shipping_cost(___) * ___)
+}
+```
+:::
+
+7) Given Question 5, the shipping cost can be split into parts. One part is gasoline which is 50% of the shipping cost. Write a function that has total cost as input argument and calculate the gasoline cost and use the function defined in Question 5 inside it.
+
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+shipping_cost <- function(total, pct = 0.1) {
+  return(pct * total)
+}
+
+gasoline_cost <- function(total, ...) {
+  return(shipping_cost(total, ...) * 0.5)
+}
+gasoline_cost(450)
+gasoline_cost(450, pct = 0.2)
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+gasoline_cost <- function(total, ...) {
+  return(shipping_cost(___) * ___)
+}
+```
+:::
+
+8) Given Question 6, the shipping cost can be split into parts. One part is gasoline which is 50% of the shipping cost. Write a function that has total cost a input argument and calculate the gasoline cost and use the function defined in Question 6 inside it. Hint: Use the `...` argument to pass arguments to `shipping_cost`.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+shipping_cost <- function(total, pct = 0.1) {
+  return(pct * total)
+}
+
+gasoline_cost <- function(total, ...) {
+  return(shipping_cost(total, ...) * 0.5)
+}
+
+costs <- function(total, ...) {
+  lst <- list(total = total, shipping = shipping_cost(total, ...), gasoline = gasoline_cost(total, ...))
+  return(lst)
+}
+costs(450)
+costs(450, pct = 0.15)
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+shipping_cost <- function(total, pct = 0.1) {
+  return(pct * total)
+}
+
+gasoline_cost <- function(total, ...) {
+  return(shipping_cost(total, ...) * 0.5)
+}
+
+costs <- function(total, ...) {
+  lst <- list(total = ___, shipping = ___, gasoline = ___)
+  return(lst)
+}
+```
+:::
+
+9) Given Question 8, write a function `costs` that, given total cost, returns the total cost, shipping cost and gasoline cost.
+
+
+
+
+### Exercise (euclidean distances) {#sec-ex-r-euclidean-distances}
+
+*This exercise is a slightly modified version an exam assignment (exam 2021-A1).*
+
+The euclidean distance between two points $p = (p_1,p_2)$ and $q = (q_1,q_2)$ can be calculated using formula $$ d(p,q) = \sqrt{(p_1-q_1)^2 + (p_2-q_2)^2}.$$
+
+<!-- Q1 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+p <- c(10,10)
+q <- c(4,3)
+sqrt((p[1] - q[1])^2 + (p[2] - q[2])^2)
+```
+
+The distance is 9.22.
+:::
+
+1) Calculate the distance between points $p = (10,10)$ and $q = (4,3)$ using the formula.
+
+<!-- Q2 -->
+```{r, include=FALSE}
+p_mat <- matrix(c(0, 7, 8, 2, 10, 16, 8, 12), nrow = 4)
+```
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+d_mat = matrix(NA, nrow = nrow(p_mat), ncol = nrow(p_mat))
+for (i in 1:nrow(d_mat)) {
+  for (j in 1:ncol(d_mat)) {
+    # if (i>j) {d_mat[i,j] <- d_mat[j,i]; next}   # assume symmetric distances
+    # if (!is.na(d_mat[i,j])) next          # value already calculated
+    if (i==j) {d_mat[i,j] <- 0; next}
+    d_mat[i,j] <- sqrt((p_mat[i,1] - p_mat[j,1])^2 + (p_mat[i,2] - p_mat[j,2])^2)
+  }
+}
+d_mat
+```
+
+The distance matrix is given above.
+:::
+
+2) Consider 4 points in a matrix (one in each row):
+
+   ```{r}
+   p_mat <- matrix(c(0, 7, 8, 2, 10, 16, 8, 12), nrow = 4)
+   p_mat
+   ```
+
+   The distance matrix of `p_mat` is a 4 times 4 matrix where entry (i,j) contains the distance from the point in row `i` to the point in row `j`.
+
+   Calculate the distance matrix of `p_mat`.
+
+<!-- Q3 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+calc_distances <- function(p_mat, from = 1:nrow(p_mat), to = 1:nrow(p_mat)) {
+  d_mat <- matrix(NA, nrow = nrow(p_mat), ncol = nrow(p_mat))
+  ite <- expand_grid(from = from, to = to)
+  for (r in 1:nrow(ite)) {
+    i <- ite$from[r]
+    j <- ite$to[r]
+    if (!is.na(d_mat[i,j])) next          # value already calculated
+    if (i==j) {d_mat[i,j] <- 0; next}
+    d_mat[i,j] <- sqrt((p_mat[i,1] - p_mat[j,1])^2 + (p_mat[i,2] - p_mat[j,2])^2)
+  }
+  return(d_mat)
+}
+p_mat <- matrix(c(10, 9, 15, 15, 11, 19, 12, 11, 7, 15), nrow = 5)
+calc_distances(p_mat)
+calc_distances(p_mat, to = 3:4)
+calc_distances(p_mat, from = c(1, nrow(p_mat)), to = 3:4)
+```
+
+The function with test are given above.
+:::
+
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+calc_distances <- function(p_mat, from = 1:nrow(p_mat), to = 1:nrow(p_mat)) {
+  d_mat <- matrix(NA, nrow = ___, ncol =  ___)
+  ite <- expand_grid(___)
+  for (r in 1:nrow(ite)) {
+    i <- ___
+    j <- ___
+    if (!is.na(d_mat[i,j])) next          # value already calculated
+    if (i==j) {d_mat[i,j] <- 0; next}
+    d_mat[i,j] <- ___
+  }
+  return(d_mat)
+}
+```
+:::
+
+3) Create a function `calc_distances` with the following features (implement as many as you can):
+
+   * Takes a matrix `p_mat` with a point in each row as input argument.
+   * Takes two additional input arguments `from` and `to` with default values `1:nrow(p_mat)`
+   * Return the distance matrix with values calculated for rows in the `from` input argument and columns in the `to` input argument. The other entries equals `NA`.
+   * The function should work for different `p_mat` (you may assume that the matrix always have two columns).
+
+   You may test your code using:
+
+   ```{r, eval=FALSE}
+   p_mat <- matrix(c(10, 9, 15, 15, 11, 19, 12, 11, 7, 15), nrow = 5)
+   calc_distances(p_mat)
+   calc_distances(p_mat, to = 3:4)
+   calc_distances(p_mat, from = c(1, nrow(p_mat)), to = 3:4)
+   ```
+
+
+### Exercise (scope)
+
+::: {.callout-warning collapse="true" title="Solution"}
+
+That value is still 3 since `x` defined inside the function is a local variable.
+:::
+
+1) After running the code below, what is the value of variable `x`?
+
+```{r, eval=FALSE}
+x <- 3
+my_func <- function(y){
+  x <- 5
+  return(y + 5)
+}
+my_func(7)
+```
+
+::: {.callout-warning collapse="true" title="Solution"}
+
+The code runs. But it is not good coding practice to call global variables inside a function (`x`). Instead `x` should have been an argument to the function.
+:::
+
+2) Is there any problems with the following code?
+
+```{r, eval=FALSE}
+x <- 3
+my_func <- function(y){
+  return(y + x)
+}
+my_func(7)
+```
+
+::: {.callout-warning collapse="true" title="Solution"}
+
+That value is still 3 since `my_func` has not been called yet.
+:::
+
+3) Have a look at the documentation for operator `<<-` (run `?'<<-'`). After running the code below, what is the value of variable `x`?
+
+```{r, eval=FALSE}
+x <- 3
+my_func <- function(y){
+  x <- 4
+  x <<- 5
+  return(y + 5)
+}
+```
+
+::: {.callout-warning collapse="true" title="Solution"}
+
+That value of `x` is 5 since `<<-` is used to look at the parent environment. The function call returns 11 since the `x` used is the local variable. In general avoid using `<<-` and give local variables different names compared to global ones.
+:::
+
+4) After running the code below, what is the value of variable `x` and output of the function call?
+
+```{r, eval=FALSE}
+x <- 3
+my_func <- function(y){
+  x <- 4
+  x <<- 5
+  return(y + x)
+}
+my_func(7)
+```
+
+
+### Exercise (time conversion)  {#sec-ex-r-time-conversion}
+
+*This exercise is a slightly modified version an exam assignment (exam 2022-A1).*
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+SecToMin <- function(sec) {
+   return(sec / 60)
+}
+
+SecToHours <- function(sec) {
+   return(sec / 60 / 60)
+}
+
+MinToSec <- function(min) {
+   return(min * 60)
+}
+
+MinToHours <- function(min) {
+   return(min / 60)
+}
+
+HoursToMin <- function(hours) {
+   return(hours * 60)
+}
+
+HoursToSec <- function(hours) {
+   return(hours * 60 * 60)
+}
+```
+:::
+
+1) Make functions:
+
+  - `SecToMin` which takes an input argument `sec` in seconds and return the number converted to minutes.
+  - `SecToHours` which takes an input argument `sec` in seconds and return the number converted to hours.
+  - `MinToSec` which takes an input argument `min` in minutes and return the number converted to seconds.
+  - `MinToHours` which takes an input argument `min` in minutes and return the number converted to hours.
+  - `HoursToMin` which takes an input argument `hours` in hours and return the number converted to minutes.
+  - `HoursToSec` which takes an input argument `hours` in hours and return the number converted to seconds.
+
+All numbers may be decimal numbers, e.g. 90 seconds is 1.5 minutes and 1.5 hours is 90 minutes.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+ConvertTime <- function(val, unit) {
+   if (unit == "sec") {
+      return(c(sec = val, min = SecToMin(val), hours = SecToHours(val)))
+   }
+   if (unit == "min") {
+      return(c(sec = MinToSec(val), min = val, hours = MinToHours(val)))
+   }
+   if (unit == "hours") {
+      return(c(sec = HoursToSec(val), min = HoursToMin(val), hours = val))
+   }
+   return(NA)
+}
+## We test the function:
+ConvertTime(val = 1.5, unit = "min")
+ConvertTime(val = 1.5, unit = "hours")
+ConvertTime(val = 1.5, unit = "kr")
+```
+:::
+
+2) Make a function `ConvertTime` which takes two input arguments:
+
+  - `val` A number.
+  - `unit` A string that can take values "sec", "min" and "hours".
+
+The function should return `val` converted to seconds, minutes and hours with features:
+
+  - works for all possible values for `unit`,
+  - uses the functions in Question 1,
+  - returns a vector with 3 numbers (seconds, minutes and hours) or `NA` if `unit` does not equals "sec", "min" or "hours".
+
+
+{{< include _links.md >}}

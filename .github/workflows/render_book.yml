@@ -25,14 +25,29 @@ jobs:
 
       - name: Set up R
         uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.6.2"
+          use-public-rspm: true
+
+      - name: Install system libraries for R packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libcurl4-openssl-dev libssl-dev libxml2-dev libgit2-dev \
+            libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev \
+            libpng-dev libtiff-dev libjpeg-dev libicu-dev libuv1-dev
 
       - name: Restore R packages
         uses: r-lib/actions/setup-renv@v2
 
-      - name: Render and publish book
+      - name: Install course data package and render book
+        run: Rscript scripts/render-book.R
+
+      - name: Publish rendered book
         uses: quarto-dev/quarto-actions/publish@v2
         with:
           target: gh-pages
           path: book
+          render: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

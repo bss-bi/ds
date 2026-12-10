@@ -9,6 +9,20 @@ book:
     search: true
   chapters:
     - index.qmd
+    - part: "R"
+      chapters:
+        - 07_r-install.qmd
+        - 08_r-workflow.qmd
+        - 09_r-loops-cond.qmd
+        - 10_r-functions.qmd
+        - 11_r-tidyverse-intro.qmd
+        - 12_r-io.qmd
+        - 13_r-transform.qmd
+        - 14_r-plot.qmd
+    - references.qmd
+
+bibliography: book.bib
+link-citations: true
 
 format:
   html:
@@ -16,6 +30,7 @@ format:
     number-sections: true
     toc-depth: 2
     code-fold: false
+    css: assets/style.css
 
 execute:
   echo: true

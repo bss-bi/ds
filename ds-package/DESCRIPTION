@@ -1,0 +1,11 @@
+Package: ds
+Type: Package
+Title: Data and Exercise Templates for the Data Science Course
+Version: 0.1.0
+Authors@R: person("Lars", "Relund Nielsen", email = "lars@relund.dk", role = c("aut", "cre"))
+Description: Course datasets distributed as CSV files and an Excel workbook,
+    together with an R Markdown exercise template. Files can be located with
+    system.file() and imported with readr::read_csv() or readxl::read_excel().
+License: GPL (>= 3)
+Encoding: UTF-8
+Suggests: readr, readxl, rmarkdown, tidyverse, devtools, DT

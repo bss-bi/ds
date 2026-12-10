@@ -1,0 +1,2952 @@
+# Data visualization using ggplot {#sec-mod-r-plot}
+
+```{r}
+#| include: false
+source("setup.R")
+```
+
+{{< include _links.md >}}
+
+```{r, include=FALSE}
+module_number_prefix <- "14"
+module_number <- as.numeric(module_number_prefix)
+module_name <- "r-plot"
+project_name_prefix <- str_c("TM", module_number)
+```
+
+
+
+This module considers visualization of your data using the [ggplot2][tidyverse-ggplot2] package which is a part of [tidyverse][tidyverse-main-page]. R has several systems for making plots, but ggplot2 is one of the most elegant and most versatile. Using ggplot2 you can make plots faster by learning one system and applying it in many different plot types.
+
+`r link_rcloud_text(module_number)`
+
+## Learning outcomes {#sec-lo-plot}
+
+By the end of this module, you are expected to:
+
+* Know how to create basic plots using ggplot.
+* Formulate the ideas behind the grammar of graphics.
+* Explain the idea behind aesthetics such as color, fill, and line type.
+* Add geometries to a plot such as a histogram, a boxplot, a barplot, a scatter plot, and a line.
+* Understand how themes can be used to modify the overall look of a plot.
+* Combine multiple plots into a single graphic.
+* Save plots as variables and different image files.
+
+The learning outcomes relate to the [overall learning goals](https://bss-osca.github.io/tfa/lg-course.html#lg-course) number 7, 11-14 and 18 of the course.
+
+<!-- SOLO increasing: identify · memorise · name · do simple procedure · collect data · -->
+<!-- enumerate · describe · interpret · formulate · list · paraphrase · combine · do -->
+<!-- algorithms · compare · contrast · explain causes · analyse · relate · derive · -->
+<!-- evaluate · apply · argue · theorise · generalise · hypothesise · solve · reflect -->
+
+## Introduction to data visualization {#sec-r-plot-intro}
+
+The package [ggplot2][tidyverse-ggplot2] is a plotting package that makes it simple to create complex plots from data in a data frame. It provides an interface for specifying which variables to plot, how they are displayed, and general visual properties. Hence, only minimal changes are needed, if the underlying data change or if we decide to change from a bar plot to a scatterplot.
+
+The package implements the grammar of graphics, a coherent system for describing and building layered plots. A plot is built step by step by adding new layers. Adding layers in this fashion allows for extensive flexibility and customization of plots.
+
+An excellent introduction to data visualization using [ggplot2][tidyverse-ggplot2] is given in the interactive DataCamp course [Introduction to data visualization with ggplot2][datacamp-r-ggplot2-intro]. Please complete the course before continuing.
+
+Note that there is a difference between using the pipe `|>` operator which passes the output of the previous line of code as the first input of the next line of code and the `+` operator used between **ggplot2** functions for "layering". That is, you create the plot in layers, separated by `+`.
+
+
+## Combining plots into one using _patchwork_  {#sec-r-plot-multi}
+
+You can combine separate ggplots into the same graphic using the _patchwork_ package. You can install _patchwork_ from CRAN using `install.packages('patchwork')`.
+
+The usage is simple. Plots in two rows:
+
+```{r, include=FALSE}
+dev.off()
+```
+
+```{r}
+library(ggplot2)
+library(patchwork)
+p1 <- ggplot(mtcars) + geom_point(aes(mpg, disp))
+p2 <- ggplot(mtcars) + geom_boxplot(aes(gear, disp, group = gear))
+p1 + p2
+```
+
+The package provides rich support for arbitrarily complex layouts. Code for nesting three
+plots on top of a third:
+
+```{r, message=FALSE}
+p3 <- ggplot(mtcars) + geom_smooth(aes(disp, qsec))
+p4 <- ggplot(mtcars) + geom_bar(aes(carb))
+(p1 | p2 | p3) /
+      p4
+```
+
+For further examples see the [documentation pages](https://patchwork.data-imaginist.com/).
+
+
+## Saving graphics {#sec-r-plot-save}
+
+In general, when you do analytics using R Markdown, there is no need to save your graphics. This is done automatically. However, in a few cases you may need to save you graphics in different formats. Let us consider a simple plot:
+
+```{r}
+library(tidyverse)
+p <- ggplot(mpg, aes(displ, hwy, colour = class)) +
+  geom_point()
+p  # print it out
+```
+
+To save the plot as a bitmap image (png, jpeg etc) have a look at the documentation (`?png`). Let us try to save the plot as a png file.
+
+```{r}
+png("test1.png")  # open png device for writing
+p
+dev.off()        # close device
+png("test2.png", width = 1200, height = 600)   # use other output width and height in px
+p
+dev.off()
+png("test3.png", width = 1200, height = 900)   # save a patchwork plot
+(p1 | p2 | p3) /
+      p4
+dev.off()
+# browseURL("test1.png")  # to have a look at the file
+# browseURL("test3.png")  # to have a look at the file
+```
+
+To save the plot as a pdf use
+
+```{r}
+pdf("test1.pdf")  # open pdf device for writing
+p
+dev.off()        # close device
+# browseURL("test1.pdf")  # to have a look at the file
+```
+
+If you use LaTeX you may use the _tikzDevice_ package to save plots as TikZ.
+
+```{r, include=FALSE}
+unlink(c("test1.png", "test2.png", "test3.png", "test1.pdf"))
+```
+
+
+## Recap {#sec-rc-r-plot}
+
+* The tidyverse package [ggplot2][tidyverse-ggplot2] is an R package for producing data visualizations. It is based on the Grammar of Graphics by @gramma.
+* The grammar of graphics is a coherent system for describing and building layered plots.
+  - Graphics are made by grammatical elements such as data, aesthetics, geometries, scales, facets, and themes.
+  - Plots are made though aesthetic mappings. That is, variables are mapped to x or y position using aesthetics attributes such as color, shape, or size.
+  - A plot is built step by step by adding new layers. Adding layers in this fashion allows for extensive flexibility and customization of plots.
+  - Together, the data, aesthetic mappings, and geometric object form a layer.
+  - A plot may have multiple layers, for example, when we overlay a scatterplot with a smoothed line.
+* Aesthetics are add in `ggplot` using the `aes` function or alternatively in `geom_` functions.
+* Geometries (e.g. a boxplot or line) are added to a plot using the `geom_` functions.
+* Themes can be applied to the plot using the `theme_` functions and control all the non-data ink used to modify the overall look of a plot.
+* Separate ggplots can be combined into the same graphic using the _patchwork_ package.
+* Save plots as variables and different image files using the device functions such as `png` and `pdf`.
+* The pipe `|>` operator is used to "pipe" the output of the previous line of code as the first input of the next line of code.
+* The `+` operator in **ggplot2** functions is used for "layering". This means you create the plot in layers, separated by `+`.
+* The 'Data visualization with ggplot2' cheatsheet is very useful. Find the newest version in RStudio **Help > Cheatsheets**.
+* A good place to see examples are on the [main reference page](https://ggplot2.tidyverse.org/reference/index.html). Follow the link to the function of interest and have a look at the examples.
+
+```{r, echo=FALSE}
+link_slide_file_text(module_number_prefix, module_name)
+```
+
+## Exercises {#sec-ex-r-plot}
+
+`r exercises_r_text(project_name_prefix)`
+
+
+### Exercise (gapminder) {#sec-ex-gapminder2}
+
+Use the *exercise R Markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+In this exercise, we will demonstrate how relatively simple ggplot2 code can create insightful and aesthetically pleasing plots. As motivation we will create plots that help us better understand trends in world health and economics.
+
+[Hans Rosling](https://en.wikipedia.org/wiki/Hans_Rosling) was the co-founder of the [Gapminder Foundation](http://www.gapminder.org/), an organization dedicated to educating the public by using data to dispel common myths about the so-called developing world. Hans Rosling conveyed actual data-based trends in a dramatic way of his own, using effective data visualization. Here we will try to answer two questions:
+
+* Is it a fair characterization of today's world to say it is divided into Western rich nations and the developing world in Africa, Asia, and Latin America?
+* Has income inequality across countries worsened during the last 40 years?
+
+To answer these questions, we will be using the `gapminder` dataset provided in the dslabs package. This dataset was created using a number of spreadsheets available from the Gapminder Foundation. You can access the table like this:
+
+```{r load libraries, message=FALSE, echo=TRUE}
+library(tidyverse)
+library(dslabs)
+data(gapminder)
+gapminder |> as_tibble()
+```
+
+We start by testing our knowledge regarding differences in child mortality across different countries. For each of the six pairs of countries below, which country do you think had the highest child mortality rates in 2015? Which pairs do you think are most similar?
+
+* Sri Lanka or Turkey
+* Poland or South Korea
+* Malaysia or Russia
+* Pakistan or Vietnam
+* Thailand or South Africa
+
+When answering these questions without data, the non-European countries are typically picked as having higher child mortality rates: Sri Lanka over Turkey, South Korea over Poland, and Malaysia over Russia. It is also common to assume that countries considered to be part of the developing world: Pakistan, Vietnam, Thailand, and South Africa, have similarly high mortality rates.
+
+To answer these questions __with data__, we can use __dplyr__. For example, for the first comparison we see that:
+
+```{r, message=FALSE}
+gapminder |>
+  filter(year == 2015 & country %in% c("Sri Lanka","Turkey")) |>
+  select(country, infant_mortality)
+```
+Turkey has the higher infant mortality rate.
+
+We can use this code on all comparisons and find the following:
+```{r, echo = FALSE}
+comp_table <- tibble(comparison = rep(1:5, each = 2),
+           country = c("Sri Lanka", "Turkey", "Poland", "South Korea", "Malaysia", "Russia", "Pakistan","Vietnam","Thailand","South Africa"))
+
+tmp <- gapminder |>
+  filter(year == 2015) |>
+  select(country, infant_mortality) |>
+  mutate(country = as.character(country)) ##to match characters to characters
+
+tab <- inner_join(comp_table, tmp, by = "country") |> select(-comparison)
+
+tmp <- bind_cols(slice(tab,seq(1,9,2)), slice(tab,seq(2,10,2)))
+names(tmp) <- c("country", "infant mortality", "country", "infant mortality")
+
+knitr::kable(tmp, "html") |>
+    kableExtra::kable_styling(bootstrap_options = "striped", full_width = FALSE)
+
+```
+
+We see that the European countries on this list have higher child mortality rates: Poland has a higher rate than South Korea, and Russia has a higher rate than Malaysia. We also see that Pakistan has a much higher rate than Vietnam, and South Africa has a much higher rate than Thailand. It turns out that when Hans Rosling gave this quiz to educated groups of people, the average score was less than 2.5 out of 5, worse than what they would have obtained had they guessed randomly. This implies that we are misinformed. We will try to use visualization to help us being more informed.
+
+
+#### The west vs. the developing world {-}
+
+There is a preconceived notion that the world is divided into two groups: the Western world (Western Europe and North America), characterized by long life spans and small families, versus the developing world (Africa, Asia, and Latin America) characterized by short life spans and large families. But do the data support this dichotomous view?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+filter(gapminder, year == 1962) |>
+  ggplot( aes(fertility, life_expectancy, color = continent)) +
+  geom_point()
+```
+
+Most points fall into two distinct categories:
+
+1. Life expectancy around 70 years and 3 or fewer children per family.
+2. Life expectancy lower than 65 years and more than 5 children per family.
+3. Countries are from the regions we expect.
+:::
+
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+filter(gapminder, year == ___) |>
+  ggplot( aes(___, ___, color = ___)) +
+  geom_point()
+```
+:::
+
+   1) Make a scatterplot of life expectancy versus fertility rates (average number of children per woman) in 1962. Use continent as color aesthetic.
+
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+filter(gapminder, year %in% c(1962, 2012)) |>
+  ggplot(aes(fertility, life_expectancy, col = continent)) +
+  geom_point() +
+  facet_grid(cols = vars(year))
+```
+
+This plot clearly shows that the majority of countries have moved from the _developing world_ cluster to the _western world_ one. In 2012, the western versus developing world view no longer makes sense. This is particularly clear when comparing Europe to Asia, the latter of which includes several countries that have made great improvements.
+:::
+
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+filter(gapminder, ___ %in% c(1962, 2012)) |>
+  ggplot(aes(___, ___, col = ___)) +
+  geom_point() +
+  facet_grid(cols = vars(___))
+```
+:::
+
+2) In 1962, "the West versus developing world" view was grounded in some reality. Is this still the case 50 years later? We could easily plot the 2012 data in the same way we did for 1962. To make comparisons, side by side plots are preferable. In __ggplot2__, we can achieve this by _faceting_ variables and making a plot for each year. That is, you must filter by years 1962 and 2012 and add the layer `facet_grid`, which automatically separates the plots.
+
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+years <- c(1962, 1970, 1980, 1990, 2000, 2012)
+continents <- c("Europe", "Asia")
+gapminder |>
+  filter(year %in% years & continent %in% continents) |>
+  ggplot( aes(fertility, life_expectancy, col = continent)) +
+  geom_point() +
+  facet_wrap(vars(year))
+```
+
+The plot clearly shows how most Asian countries have improved at a much faster rate than European ones.
+:::
+
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+gapminder |>
+  filter(year %in% ___ & continent %in% ___) |>
+  ggplot(aes(___)) +
+  geom_point() +
+  facet_wrap(___)
+```
+:::
+
+   3) To explore the transformation through the years, make a plot for the years 1962, 1970, 1980, 1990, 2000, and 2012 considering Europe and Asia. How has Asia transformed through the years compared to Europe? Since we consider many years, we will not want all the plots on the same row. Instead, we will want to use multiple rows and columns. The function `facet_wrap` permits us to do this by automatically wrapping the series of plots.
+
+
+<div class = "box">
+
+#### Infobox - Scales {-}
+
+The default choice of the range of the axes is important. When not using `facet`, this range is determined by the data shown in the plot. When using `facet`, this range is determined by the data shown in all plots and therefore kept fixed across plots. This makes comparisons across plots much easier. For example, in the above plot, we can see that life expectancy has increased and the fertility has decreased across most countries. We see this because the cloud of points moves. This is not the case if we adjust the scales:
+
+```{r, echo=FALSE, warning=FALSE}
+filter(gapminder, year%in%c(1962, 2012)) |>
+  ggplot(aes(fertility, life_expectancy, col = continent)) +
+  geom_point() +
+  facet_wrap(. ~ year, scales = "free")
+```
+
+In the plot above, we have to pay special attention to the range to notice that the plot on the right has a larger life expectancy.
+</div>
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  filter(continent == "Asia") |>
+  ggplot(aes(fertility, life_expectancy, col = year)) +
+  geom_point()
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+gapminder |>
+  filter(___) |>
+  ggplot(aes(___)) +
+  geom_point()
+```
+:::
+
+  4) Illustrate the transformation for Asia using a single plot where year is used as color aesthetic.
+
+
+#### Time series plots {-}
+
+The visualizations above effectively illustrate that data no longer supports the Western versus developing world view. Once we see these plots, new questions emerge. For example, which countries are improving more and which ones less? Was the improvement constant during the last 50 years or was it more accelerated during certain periods? For a closer look that may help answer these questions, we introduce _time series plots_.
+
+Time series plots have time in the x-axis and an outcome or measurement of interest on the y-axis. For example, here is a trend plot of United States fertility rates:
+
+```{r fertility-time-series-plot-points, warning=FALSE}
+gapminder |>
+  filter(country == "United States") |>
+  ggplot(aes(year, fertility)) +
+  geom_point()
+```
+
+We see that the trend is not linear at all. Instead there is sharp drop during the 1960s and 1970s to below 2. Then the trend comes back to 2 and stabilizes during the 1990s.
+
+When the points are regularly and densely spaced, as they are here, we create curves by joining the points with lines, to convey that these data are from a single series, here a country. To do this, we use the `geom_line` function instead of `geom_point`.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  filter(country == "United States") |>
+  ggplot(aes(year, fertility)) +
+  geom_line()
+```
+:::
+
+  5) Make a lineplot showing the time series of fertility versus year for United States.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+countries <- c("South Korea", "Germany")
+gapminder |> filter(country %in% countries) |>
+  ggplot(aes(year, fertility, col = country)) +
+  geom_line()
+```
+
+The plot clearly shows how South Korea's fertility rate dropped drastically during the 1960s and 1970s, and by 1990 had a similar rate to that of Germany.
+:::
+
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+gapminder |> filter(country %in% ___) |>
+  ggplot(aes(year, fertility, col = ___)) +
+  geom_line()
+```
+:::
+
+  6) Lineplots is particularly helpful when we look at more countries. Make a lineplot showing the time series of fertility versus year for South Korea and Germany. Use country as color aesthetic.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  filter(country %in% countries) |>
+  ggplot(aes(year, life_expectancy, col = country)) +
+  geom_line()
+```
+
+The plot clearly shows how an improvement in life expectancy followed the drops in fertility rates. In 1960, Germans lived 15 years longer than South Koreans, although by 2010 the gap is completely closed. It exemplifies the improvement that many non-western countries have achieved in the last 40 years.
+:::
+
+  7) Make a lineplot showing the time series of life expectancy versus year for South Korea and Germany. Use country as color aesthetic.
+
+
+
+#### Data transformations {-}
+
+We now shift our attention to the second question related to the commonly held notion that wealth distribution across the world has become worse during the last decades. When general audiences are asked if poor countries have become poorer and rich countries become richer, the majority answers yes. By using stratification, histograms, smooth densities, and boxplots, we will be able to understand if this is in fact the case. First we learn how transformations can sometimes help provide more informative summaries and plots.
+
+The `gapminder` data table includes a column with the countries' gross domestic product (GDP). GDP measures the market value of goods and services produced by a country in a year. The GDP per person is often used as a rough summary of a country's wealth. Here we divide this quantity by 365 to obtain the more interpretable measure _dollars per day_.  Using current U.S. dollars as a unit, a person surviving on an income of less than $2 a day, is defined to be living in _absolute poverty_. We add this variable to the data table:
+
+```{r}
+gapminder <- gapminder |>
+  mutate(dollars_per_day = gdp/population/365)
+```
+
+The GDP values are adjusted for inflation and represent current U.S. dollar, so these values are meant to be comparable across the years. Of course, these are country averages and within each country there is much variability. All the graphs and insights described below relate to country averages and not to individuals.
+
+Here is a histogram of per day incomes from 1970:
+
+```{r dollars-per-day-distribution}
+past_year <- 1970
+gapminder |>
+  filter(year == past_year & !is.na(gdp)) |>
+  ggplot(aes(dollars_per_day)) +
+  geom_histogram(binwidth = 1, color = "black")
+```
+
+We use the `color = "black"` argument to draw a boundary and clearly distinguish the bins.
+
+In this plot, we see that for the majority of countries, averages are below \$10 a day. However, the majority of the x-axis is dedicated to the `r filter(gapminder, year == past_year & !is.na(gdp)) |> summarise(x = sum(dollars_per_day>10)) |> pull(x)` countries with averages above \$10. So the plot is not very informative about countries with values below \$10 a day.
+
+It might be more informative to quickly be able to see how many countries have average daily incomes of about $1 (extremely poor), \$2 (very poor), \$4 (poor), \$8 (middle), \$16 (well off), \$32 (rich), \$64 (very rich) per day. These changes are multiplicative and log transformations convert multiplicative changes into additive ones: when using base 2, a doubling of a value turns into an increase by 1.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  filter(year == past_year & !is.na(gdp)) |>
+  ggplot(aes(log2(dollars_per_day))) +
+  geom_histogram(binwidth = 1, color = "black")
+```
+
+This provides a _close-up_ of the mid to lower income countries.
+:::
+
+  8) Make a histogram of `log2(dollars_per_day)` from 1970.
+
+<div class = "box">
+
+#### Infobox - Which base? {-}
+
+In the case above, we used base 2 in the log transformations. Other common choices are base $\mathrm{e}$ (the natural log) and base 10.
+
+In general, we do not recommend using the natural log for data exploration and visualization. This is because while $2^2, 2^3, 2^4, \dots$ or $10^2, 10^3, \dots$ are easy to compute in our heads, the same is not true for  $\mathrm{e}^2, \mathrm{e}^3, \dots$, so the scale is not intuitive or easy to interpret.
+
+In the dollars per day example, we used base 2 instead of base 10 because the resulting range is easier to interpret. The range of the values being plotted is `r with(filter(gapminder, year==past_year), range(dollars_per_day, na.rm=TRUE))`.
+
+In base 10, this turns into a range that includes very few integers: just 0 and 1.
+With base two, our range includes -2, -1, 0, 1, 2, 3, 4, and 5. It is easier to compute $2^x$ and $10^x$ when $x$ is an integer and between -10 and 10, so we prefer to have smaller integers in the scale. Another consequence of a limited range is that choosing the binwidth is more challenging. With log base 2, we know that a binwidth of 1 will translate to a bin with range $x$ to $2x$.
+
+For an example in which base 10 makes more sense, consider population sizes. A log base 10 is preferable since the range for these is:
+
+```{r}
+filter(gapminder, year == past_year) |>
+  summarize(min = min(population), max = max(population))
+```
+
+Here is the histogram of the transformed values:
+
+```{r population-histogram-log10}
+gapminder |>
+  filter(year == past_year) |>
+  ggplot(aes(log10(population))) +
+  geom_histogram(binwidth = 0.5, color = "black")
+```
+
+In the above, we quickly see that country populations range between ten thousand and ten billion.
+</div>
+
+There are two ways we can use log transformations in plots. We can log the values before plotting them or use log scales on the axes. Both approaches are useful and have different strengths. If we log the data, we can more easily interpret intermediate values in the scale. For example, if we see:
+
+`----1----x----2--------3----`
+
+for log transformed data, we know that the value of $x$ is about 1.5. If the scales are logged:
+
+`----1----x----10------100---`
+
+then, to determine `x`, we need to compute $10^{1.5}$, which is not easy to do in our heads. The advantage of using logged scales is that we see the original values on the axes. However, the advantage of showing logged scales is that the original values are displayed in the plot, which are easier to interpret. For example, we would see "32 dollars a day" instead of "5 log base 2 dollars a day".
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  filter(year == past_year & !is.na(gdp)) |>
+  ggplot(aes(dollars_per_day)) +
+  geom_histogram(binwidth = 1, color = "black") +
+  scale_x_continuous(trans = "log2")
+```
+
+The plot from Q8 is the same except the values on the x-axis.
+:::
+
+  9) Make a histogram of `dollars_per_day` from 1970 using a log2 scale on the x-axis. Compare it to the plot from Question 8. _Hint: you can use the `scale_x_continuous` function with `trans = "log2"`._
+
+The histograms in Questions 8 and 9 have two _bumps_: one at about 4 and another at about 32. In statistics these bumps are sometimes referred to as _modes_. The mode of a distribution is the value with the highest frequency. The mode of the normal distribution is the average. When a distribution, like the one above, does not monotonically decrease from the mode, we call the locations where it goes up and down again _local modes_ and say that the distribution has _multiple modes_ indicating different distributions for different groups.
+
+The histogram above suggests that the 1970 country income distribution has two modes: one at about 2 dollars per day (1 in the log 2 scale) and another at about 32 dollars per day (5 in the log 2 scale). However, the histogram does not show us if the two groups of countries are _west_ versus the _rest_. Let us create the `group` column:
+
+```{r}
+gapminder <- gapminder |>
+  mutate(group = case_when(
+    region %in% c("Western Europe", "Northern Europe","Southern Europe",
+                  "Northern America", "Australia and New Zealand") ~ "West",
+    TRUE ~ "Rest")) |>
+  as_tibble()
+```
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  filter(year == past_year & !is.na(gdp)) |>
+  ggplot(aes(dollars_per_day)) +
+  geom_histogram(binwidth = 1, color = "black") +
+  facet_grid(cols = vars(group)) +
+  scale_x_continuous(trans = "log2")
+```
+
+The plot confirms the west vs the rest dichotomy.
+:::
+
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+gapminder |>
+  filter(year == past_year & !is.na(gdp)) |>
+  ggplot(aes(dollars_per_day)) +
+  geom_histogram(binwidth = 1, color = "black") +
+  facet_grid(cols = ___) +
+  scale_x_continuous(trans = "log2")
+```
+:::
+
+  10) Make a histogram of `dollars_per_day` from 1970 using a log2 scale and _facet_ it by group. Is there a _west_ versus the _rest_ dichotomy?
+
+The exploratory data analysis above has revealed two characteristics about average income distribution in 1970. Using a histogram, we found a bimodal distribution with the modes relating to poor and rich countries. We will try to visualize these summaries in one plot.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  filter(year == past_year & !is.na(gdp)) |>
+  ggplot(aes(group, dollars_per_day)) +
+  geom_boxplot() +
+  scale_y_continuous(trans = "log2") +
+  geom_point()
+```
+:::
+
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+gapminder |>
+  filter(year == past_year & !is.na(gdp)) |>
+  ggplot(aes(group, dollars_per_day)) +
+  geom____() +
+  scale_y_continuous(trans = "log2") +
+  geom____()
+```
+:::
+
+  11) Make a boxplot (`geom_boxplot`) of `dollars_per_day` (y-axis) versus `group` (x-axis) from 1970 using a log2 scale. Also add a the data using `geom_point()`.
+
+
+Data exploration clearly shows that in 1970 there was a "west versus the rest" dichotomy. But does this dichotomy persist? We first have to be a little careful here since there are more countries represented in 2010 than in 1970: the total counts are larger. One reason for this is that several countries were founded after 1970. For example, the Soviet Union divided into several countries during the 1990s. Another reason is that data was available for more countries in 2010. Hence we only have to consider the countries with data available for both years:
+
+```{r}
+past_year <- 1970
+present_year <- 2010
+years <- c(past_year, present_year)
+country_list_1 <- gapminder |>
+  filter(year == past_year & !is.na(dollars_per_day)) |>
+  pull(country)
+
+country_list_2 <- gapminder |>
+  filter(year == present_year & !is.na(dollars_per_day)) |>
+  pull(country)
+
+country_list <- intersect(country_list_1, country_list_2)
+```
+
+We can now filter the rows by `years` and `country_list`.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  filter(year %in% years & country %in% country_list) |>
+  ggplot(aes(dollars_per_day)) +
+  geom_histogram(binwidth = 1, color = "black") +
+  scale_x_continuous(trans = "log2") +
+  facet_grid(year ~ group)
+```
+
+The income gap between rich and poor countries has narrowed considerably during the last 40 years
+:::
+
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+gapminder |>
+  filter(year %in% ___ & country %in% ___) |>
+  ggplot(aes(dollars_per_day)) +
+  geom_histogram(binwidth = 1, color = "black") +
+  scale_x_continuous(trans = "log2") +
+  facet_grid(___)
+```
+:::
+
+  12) Make a histogram of `dollars_per_day` from 1970 and 2010 using a log2 scale and _facet_ it by group and year. Does the dichotomy persist?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  filter(year %in% years & country %in% country_list) |>
+  mutate(year = factor(year)) |>
+  ggplot(aes(group, dollars_per_day, fill = year)) +
+  geom_boxplot() +
+  scale_y_continuous(trans = "log2")
+```
+
+We now see that the rich countries have become a bit richer, but percentage-wise, the poor countries appear to have improved more. In particular, we see that the proportion of _developing_ countries earning more than $16 a day increased substantially.
+:::
+
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+gapminder |>
+  filter(year %in% years & country %in% country_list) |>
+  mutate(year = factor(___)) |>
+  ggplot(aes(group, dollars_per_day, fill = ___)) +
+  geom_boxplot() +
+  scale_y_continuous(trans = "log2")
+```
+:::
+
+  13) Make a boxplot of `dollars_per_day` versus `group` from 1970 and 2010 using a log2 scale. Use year as fill aesthetic.
+
+      _Hint: you must convert year to a factor using `mutate(year = factor(year))`._
+
+
+The previous data exploration suggested that the income gap between rich and poor countries has narrowed considerably during the last 40 years.
+We used a series of histograms and boxplots to see this. Let us now shift to density plots. Let us start by noting that density plots for income distribution in `r past_year` and `r present_year` deliver the message that the gap is closing:
+
+```{r income-smooth-density-by-year}
+gapminder |>
+  filter(year %in% years & country %in% country_list) |>
+  ggplot(aes(dollars_per_day)) +
+  geom_density(fill = "grey") +
+  scale_x_continuous(trans = "log2") +
+  facet_grid(cols = vars(year))
+```
+
+In the `r past_year` plot, we see two clear modes: poor and rich countries. In `r present_year`, it appears that some of the poor countries have shifted towards the right, closing the gap.
+
+```{r, echo=FALSE, include=FALSE}
+tmp <- gapminder |>
+  filter(year == past_year & country %in% country_list) |>
+  mutate(group = ifelse(group == "West", "West", "Developing")) |>
+  group_by(group) |>
+  summarize(n=n()) |>
+  spread(group, n)
+```
+
+
+The next message we need to convey is that the reason for this change in distribution is that several poor countries became richer, rather than some rich countries becoming poorer. To do this, we can assign a color to the groups we identified during data exploration.
+
+```{r income-smooth-density-by-year-west-v-developing}
+gapminder |>
+  filter(year %in% years & country %in% country_list) |>
+  ggplot(aes(dollars_per_day, fill = group)) +
+  scale_x_continuous(trans = "log2") +
+  geom_density(alpha = 0.2) +
+  facet_grid(cols = vars(year))
+```
+
+Note the default is to have the area represented by each distribution add up to 1, regardless of the size of each group: the number of countries in the 'west' group is `r tmp[1,2]` and in the 'rest' group is `r tmp[1,1]`. We may use count on the y-axis instead:
+
+
+```{r income-smooth-density-counts}
+p <- gapminder |>
+  filter(year %in% years & country %in% country_list) |>
+  ggplot(aes(dollars_per_day, y = ..count.., fill = group)) +
+  scale_x_continuous(trans = "log2", limit = c(0.125, 300)) +
+  facet_grid(cols = vars(year))
+p + geom_density(alpha = 0.2)
+```
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+p + geom_density(alpha = 0.2, bw = 0.75)
+```
+
+This plot now shows that the developing world distribution is changing.
+:::
+
+  14) To get densities smoother, use `bw = 0.75` argument so that the same bandwidth is used in each density. Comment on the plot.
+
+
+As a final point, we note that in these distributions the weight of every country is the same. So if most of the population is improving, but living in a very large country, such as China, we might not appreciate this. We can actually weight the smooth densities using the `weight` mapping argument. We modify the dataset:
+
+```{r}
+gapminder <- gapminder |>
+  filter(year %in% years & country %in% country_list) |>
+  group_by(year) |>
+  mutate(weight = population/sum(population)*2) |>
+  ungroup()
+```
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+gapminder |>
+  ggplot(aes(dollars_per_day, fill = group, weight = weight)) +
+  scale_x_continuous(trans = "log2", limit = c(0.125, 300)) +
+  geom_density(alpha = 0.2, bw = 0.75) +
+  facet_grid(cols = vars(year))
+```
+
+We now see that the rich countries have become a bit richer, but percentage-wise, the poor countries appear to have improved more. In particular, we see that the proportion of _developing_ countries earning more than $16 a day increased substantially.
+:::
+
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+gapminder |>
+  ggplot(aes(dollars_per_day, fill = group, weight = ___)) +
+  scale_x_continuous(trans = "log2", limit = c(0.125, 300)) +
+  geom_density(alpha = 0.2, bw = 0.75) +
+  facet_grid(cols = vars(year))
+```
+:::
+
+  15) Modify the ggplot function with a weight argument and plot the density (with area equal 1).
+
+
+### Exercise (profit) {#sec-ex-profit2}
+
+Use the *exercise R Markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+Consider the dataset profit (provided by the ds package) containing quarterly financial records for each costumer, product, etc.:
+
+```{r}
+library(ds)
+profit <- read_csv(system.file("extdata", "profit.csv", package = "ds"))
+library(skimr)
+glimpse(profit)
+skim(profit)
+```
+
+  1) Make a barplot that shows the total profitability of the product lines. Use the following steps:
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+profit <- profit |>
+  mutate(across(where(is.character), as.factor))
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+profit <- profit |>
+  mutate(across(where(is.___), as.___))
+```
+:::
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+a) Convert all character columns to factor columns.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+profit |>
+  group_by(`Product Line`) |>
+  summarise(Profit = sum(Profit)) |>
+  ggplot(aes(x = `Product Line`, y = Profit)) +
+  geom_col()
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+profit |>
+  group_by(___) |>
+  summarise(Profit = sum(___)) |>
+  ggplot(aes(x = ___, y = ___)) +
+  geom_col()
+```
+:::
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+b) Group by product line, calculate the total profit and plot profit for each product line.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+profit |>
+  group_by(`Product Line`) |>
+  summarise(Profit = sum(Profit)) |>
+  ggplot(aes(x = reorder(`Product Line`, Profit), y = Profit)) +
+  geom_col()
+
+# Alternatively you can reorder the data frame before calling ggplot
+profit |>
+  group_by(`Product Line`) |>
+  summarise(Profit = sum(Profit)) |>
+  arrange(Profit) |>
+  mutate(`Product Line` = factor(`Product Line`, levels = `Product Line`, ordered = TRUE)) |>
+  ggplot(aes(x = reorder(`Product Line`, Profit), y = Profit)) +
+  geom_col() +
+  labs(title = "Total profit for each product line")
+```
+:::
+::: {.callout-warning collapse="true" title="Hint 2"}
+```{r, eval=FALSE}
+profit |>
+  group_by(`Product Line`) |>
+  summarise(Profit = sum(Profit)) |>
+  ggplot(aes(x = reorder(___), y = Profit)) +
+  geom_col()
+```
+:::
+::: {.callout-warning collapse="true" title="Hint 1"}
+
+See the last section on this [webpage](https://sebastiansauer.github.io/ordering-bars/).
+:::
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+c) Plot profit for each product line where product line is reordered based on total profit.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+profit |>
+  group_by(`Product Line`) |>
+  summarise(Profit = sum(Profit)) |>
+  ggplot(aes(x = reorder(`Product Line`, Profit), y = Profit)) +
+  geom_col() +
+  labs(title = "Total profit for each product line")
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+
+Try to google 'ggplot add title'.
+:::
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+d) Add a title to the plot using `labs`.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+profit |>
+  group_by(`Product Line`) |>
+  summarise(Profit = sum(Profit)) |>
+  ggplot(aes(x = reorder(`Product Line`, Profit), y = Profit)) +
+  geom_col() +
+  labs(title = "Total profit for each product line") +
+  xlab("Product line") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+
+Try to google 'ggplot2 rotate axis labels'.
+:::
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+e) Rotate the x-axis labels 90 degrees.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat <- profit |>
+  group_by(`Product Line`) |>
+  summarise(Profit = sum(Profit))
+dat |> slice_min(Profit)
+dat |> slice_max(Profit)
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat <- profit |>
+  group_by(`Product Line`) |>
+  summarise(Profit = sum(Profit))
+dat |> slice_min(___)
+dat |> ___
+```
+:::
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+f) Which product line is best and worst?
+
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+profit |>
+  group_by(`Product Line`, Quarter) |>
+  summarise(Profit = sum(Profit)) |>
+  ggplot(aes(x = reorder(`Product Line`, Profit), y = Profit)) +
+  geom_col() +
+  facet_grid(cols = vars(Quarter)) +
+  labs(title = "Total profit for each product line") +
+  xlab("Product Line") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+
+Some product lines have quite different earnings in different quarters.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+profit |>
+  group_by(`Product Line`, ___) |>
+  summarise(Profit = sum(Profit)) |>
+  ggplot(aes(x = reorder(`Product Line`, Profit), y = Profit)) +
+  geom_col() +
+  facet_grid(cols = vars(___)) +
+  labs(title = "Total profit for each product line") +
+  xlab("Product Line") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+:::
+  2) Make a barplot that shows the total profitability of the product lines in each quarter. Are there details we have missed in Question 1?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+profit |>
+  ggplot(aes(y = Profit, x = `Product Line`)) +
+  geom_boxplot() +
+  labs(title = "Profit for each product line") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+
+The profit varies more for three of the product lines.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+profit |>
+  ggplot(aes(y = ___, x = ___)) +
+  geom_boxplot() +
+  labs(title = "Profit for each product line") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+:::
+  3) Make a boxplot of profitability of the product lines. Any insight?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+profit |>
+  group_by(`Customer ID`) |>
+  summarise(Profit = sum(Profit)) |>
+  ggplot(aes(x = reorder(`Customer ID`, Profit), y = Profit)) +
+  geom_col() +
+  labs(title = "Total profit for each customer") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+
+Lowest and highest total profit is for PBI and WEM, respectively.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+profit |>
+  group_by(___) |>
+  summarise(Profit = sum(___)) |>
+  ggplot(aes(x = reorder(___, ___), y = Profit)) +
+  geom_col() +
+  labs(title = "Total profit for each customer") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+:::
+  4) Make a barplot that shows the total profitability of the customers. Which customer is best and worst?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+profit |>
+  group_by(`Customer ID`) |>
+  summarise(Profit = mean(Profit)) |>
+  ggplot(aes(x = reorder(`Customer ID`, Profit), y = Profit)) +
+  geom_col() +
+  labs(title = "Mean profit for each customer") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+
+Since the number of transactions are not the same, the order of customers will not be the same.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+profit |>
+  group_by(`Customer ID`) |>
+  summarise(Profit = ___) |>
+  ggplot(aes(x = reorder(`Customer ID`, Profit), y = Profit)) +
+  geom_col() +
+  labs(title = "Mean profit for each customer") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+:::
+  5) Make a barplot that shows the mean profitability of the customers. Which customer is best and worst? Compare against Question 4 and discuss.
+
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, eval=FALSE}
+profit |>
+  group_by(`Customer ID`) |>
+  summarise(ctr = n(), `Total Profit` = sum(Profit)) |>
+  ggplot(aes(x = reorder(`Customer ID`, `Total Profit`), y = ctr, fill = `Total Profit`)) +
+  geom_col() +
+  labs(title = "Number of transactions (rows) for each customer") +
+  xlab("Customer") + ylab("Transactions") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+profit |>
+  group_by(`Customer ID`) |>
+  summarise(ctr = ___, `Total Profit` = sum(___)) |>
+  ggplot(aes(x = reorder(___, `Total Profit`), y = ctr, fill = ___)) +
+  geom_col() +
+  labs(title = "Number of transactions (rows) for each customer") +
+  xlab("Customer") + ylab("Transactions") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+:::
+  6) Make a plot illustrating number of transactions for each customer. Use total profit as fill atheistic.
+
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+profit |>
+  ggplot(aes(y = Profit, x = `Customer ID`)) +
+  geom_boxplot() +
+  labs(title = "Profit for each customer") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+profit |>
+  ggplot(aes(y = ___, x = ___)) +
+  geom_boxplot() +
+  labs(title = "Profit for each customer") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+:::
+  7) Make a boxplot illustrating the profit for each customer.
+
+
+
+
+
+### Exercise (COVID-19) {#sec-ex-covid19}
+
+Use the *exercise R Markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+Countries around the world are responding to an outbreak of respiratory illness caused by a novel corona virus, COVID-19. The outbreak first started in Wuhan, China, but cases have been identified in a growing number of other locations internationally, including the United States. In this report we explore how the trajectory of the cumulative deaths in a number of countries.
+
+The data come from the [**coronavirus** package](https://github.com/RamiKrispin/coronavirus), which pulls data from the Johns Hopkins University Center for Systems Science and Engineering (JHU CCSE) Corona virus repository. The corona virus package provides a tidy format dataset of the 2019 Novel Corona virus COVID-19 (2019-nCoV) epidemic. The package is available on GitHub [here](https://github.com/RamiKrispin/coronavirus) and is updated daily.
+
+First load the following packages:
+
+```{r, warning=FALSE, message=FALSE}
+library(tidyverse)
+library(lubridate)   # package for handling dates
+```
+
+The data frame called `coronavirus` in the coronavirus package provides a daily summary of the Corona virus (COVID-19) cases by country. Each row in the data frame represents a country (or, where relevant, state/province). Note that the data provided in this package provides daily number of deaths, confirmed cases, and recovered cases. We load the bundled snapshot using `read_csv` so that the example is reproducible:
+
+```{r}
+coronavirus <- read_csv(
+  system.file("extdata", "coronavirus.csv.gz", package = "ds"),
+  col_types = cols(
+    date = col_date(format = ""),
+    province = col_character(),
+    country = col_character(),
+    lat = col_double(),
+    long = col_double(),
+    type = col_character(),
+    cases = col_double()
+  )
+)
+
+```
+
+We calculate the total number of cases per day, cumulative numbers and days since first record:
+
+```{r}
+dat <- coronavirus |>
+  group_by(country, date, type) |>
+  summarise(tot_cases = sum(cases)) |>
+  group_by(country, type) |>
+  arrange(date) |>
+  mutate(cumulative_cases = cumsum(tot_cases)) |>
+  ungroup() |>
+  mutate(
+    days_elapsed = as.numeric(date - min(date)),
+    year = year(date)
+  ) |> print()
+```
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+  group_by(date, type) |>
+  summarise(tot_cases = sum(tot_cases)) |> print() |>
+  ggplot(aes(x = date, y = tot_cases)) +
+  geom_col() +
+  facet_grid(rows = vars(type), scales = "free") +
+  labs(
+    title = "Number of Covid 19 cases per day",
+    y = "cases"
+  )
+```
+:::
+::: {.callout-warning collapse="true" title="Hint 2"}
+```{r, eval=FALSE}
+dat |>
+  group_by(date, type) |>
+  summarise(tot_cases = sum(tot_cases)) |> print() |>
+  ggplot(aes(x = ___, y = ___)) +
+  geom_col() +
+  facet_grid(rows = vars(___), scales = "___") +
+  labs(
+    title = "___",
+    y = "___"
+  )
+```
+:::
+::: {.callout-warning collapse="true" title="Hint 1"}
+```{r, eval=FALSE}
+dat |>
+  group_by(date, ___) |>
+  summarise(tot_cases = sum(___))
+```
+
+Note you must aggegrate the numbers for the countries.
+:::
+  1) Calculate and plot the number of confirmed, death and recovered cases per day given date using `facet_grid` and `geom_col`.
+
+
+Consider the following set of countries:
+
+```{r}
+countries <- c(
+  "China",
+  "France",
+  "Denmark",
+  "US",
+  "Italy"
+)
+```
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+  filter(type == "death", country %in% countries) |>
+  ggplot(aes(x = days_elapsed,
+             y = cumulative_cases,
+             color = country)) +
+  geom_line() +
+  theme(legend.position = "bottom") +
+  labs(
+    x = str_c("Days since ", min(dat$date)),
+    y = "Cumulative number of deaths",
+    title = "Cumulative deaths from COVID-19, selected countries"
+  )
+```
+:::
+::: {.callout-warning collapse="true" title="Hint 2"}
+```{r, eval=FALSE}
+dat |>
+  filter(type == "death", country %in% countries) |>
+  ggplot(aes(x = ___,
+             y = ___,
+             color = ___)) +
+  geom_line() +
+  theme(legend.position = "bottom") +
+  labs(
+    x = str_c("Days since ", min(dat$date)),
+    y = "___",
+    title = "Cumulative deaths from COVID-19, selected countries"
+  )
+```
+:::
+::: {.callout-warning collapse="true" title="Hint 1"}
+```{r, eval=FALSE}
+dat |>
+  filter(type == "___", country %in% ___) |>
+```
+
+First you have to filter type and country
+:::
+2) Plot a lineplot of the cumulative number of deaths as a function of days elapsed for the selected countries. Use country as color aesthetic.
+
+
+Since the countries have different population sizes, we would like to calculate some numbers relative to the population size. First we need population sizes for each country. They are given in the dataset `world_pop` in the _ds_ package:
+
+```{r}
+world_pop <- read_csv(system.file("extdata", "world_pop.csv", package = "ds")) |>
+  filter(country %in% countries) |>
+  print()
+```
+
+
+We can join the datasets using:
+
+```{r}
+dat <- dat |>
+  filter(country %in% countries) |>
+  left_join(world_pop) |>
+  print()
+any(is.na(dat))  # check if any missing values
+```
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat <- dat |>
+  mutate(tot_cases_pop = 100000 * tot_cases/pop)
+```
+:::
+3) Calculate `tot_cases_pop` as number of cases per 100000 inhabitants. That is, total cases divided by population and multiplied by 100000.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, warning=FALSE}
+dat |>
+  filter(date >= max(coronavirus$date) - days(21), type == "confirmed") |>
+  ggplot(aes(x = date, y = tot_cases_pop, fill = country)) +
+  geom_col(position = position_dodge2())
+
+```
+:::
+::: {.callout-warning collapse="true" title="Hint 2"}
+```{r, eval=FALSE}
+dat |>
+  filter(date >= max(coronavirus$date) - days(21), type == ___) |>
+  ggplot(aes(x = date, y = ___, fill = ___)) +
+  geom_col(position = position_dodge2())
+```
+:::
+::: {.callout-warning collapse="true" title="Hint 1"}
+```{r, warning=FALSE}
+# Find the date 21 days before the last observation in the snapshot
+max(coronavirus$date) - days(21)
+```
+:::
+4) Plot the number of confirmed cases per 100000 inhabitants for the last 21 days in the dataset. Use country as fill aesthetic.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, warning=FALSE}
+dat |>
+  filter(date >= max(coronavirus$date) - days(14), country == "Denmark", type == "confirmed") |>
+  ggplot(aes(x = date, y = tot_cases_pop)) +
+  geom_col()
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+  filter(date >= ___, country == ___, type == ___) |>
+  ggplot(aes(x = date, y = tot_cases_pop)) +
+  geom_col()
+```
+:::
+5) Plot the number of confirmed cases per 100000 inhabitants in Denmark for the last 14 days in the dataset.
+
+
+### Exercise (Lego and sales) {#sec-ex-lego}
+
+Use the *exercise R Markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+Consider (simulated) data of Lego sales in 2018 for a sample of customers who bought Legos in the U.S. The dataset is called `lego_sales`. You can find descriptions of each of the variables in the help file for the dataset, which you can access by running the dataset description in `ds-package/DATA-SOURCES.md` in your Console.
+
+Load the data from the course package using `read_csv`.
+
+```{r}
+library(tidyverse)
+lego_sales <- read_csv(system.file("extdata", "lego_sales.csv", package = "ds"))
+```
+
+Answer the following questions using a table with numbers and try to visualize it. For each question, state your answer in a sentence, e.g. "The first three common names of purchasers are ...".
+
+1) What are the three most common first names of purchasers?
+
+2) What are the three most common themes of Lego sets purchased?
+
+3) Among the most common theme of Lego sets purchased, what is the most common subtheme?
+
+
+::: {.callout-warning collapse="true" title="Hint"}
+
+Use the `case_when()` function.
+:::
+
+4) Create a new variable called `age_group` and group the ages into the
+following categories: "18 and under", "19 - 25", "26 - 35", "36 - 50", "51 and over".
+
+
+::: {.callout-warning collapse="true" title="Hint"}
+
+You may need to consider quantity of purchases.
+:::
+
+5) Which age group has purchased the highest number of Lego sets.
+
+
+::: {.callout-warning collapse="true" title="Hint"}
+
+*Hint:* You will need to consider quantity of purchases as well as price of Lego sets.
+:::
+
+6) Which age group has spent the most money on Legos?
+
+7) Come up with a question you want to answer using these data, and write it down.
+Then, create a data visualization that answers the question, and explain how
+your visualization answers the question.
+
+
+### Exercise (company ranking) {#sec-ex-company-plot}
+
+*This exercise is a slightly modified version an exam assignment (exam 2021-A3).*
+
+Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+The dataset `companies`, in the `ds` package, lists approx. 1000 of the world's biggest companies, measured by sales, profits, assets and market value. The column/variables are:
+
+* `name`: the name of the company.
+* `country`: the country the company is situated in.
+* `category`: the products the company produces.
+* `sales`: the amount of sales of the company in billion USD.
+* `profits`: the profit of the company in billion USD.
+* `assets`: the assets of the company in billion USD.
+* `marketvalue`: the market value of the company in billion USD.
+
+You can load the dataset using:
+
+```{r}
+library(tidyverse)
+companies <- read_csv(system.file("extdata/companies.csv", package = "ds"))
+```
+
+Answer this assignment using the *ggplot2* package in *tidyverse* (you might need dplyr for preparing the datasets you want to plot).
+
+<!-- Q1 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+companies |>
+  count(category) |>
+  ggplot(aes(x = reorder(category, -n), y = n)) +
+  geom_col() +
+  labs(title = "Number of companies in each product category",
+       x = "Product category",
+       y = "") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+
+Based on the plot, the lowest number of companies are in the _Trading companies_ category.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+companies |>
+  count(___) |>
+  ggplot(aes(x = reorder(___, -n), y = n)) +
+  geom_col() +
+  labs(title = "Number of companies in each product category",
+       x = "Product category",
+       y = "") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+:::
+
+1) Create a visualization showing the number of companies for each product category with the following features:
+
+   * Number of companies is represented using bars and sorted increasingly or decreasingly.
+   * Informative figure title and axis titles are given.
+   * The labels on the x-axis are rotated 90 degrees.
+
+   What product category has the lowest number of companies?
+
+
+<!-- Q2 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+companies |>
+  filter(category %in% c("Drugs & biotechnology", "Media")) |>
+  ggplot(aes(x = sales, y = profits, color = category)) +
+  geom_point() +
+  geom_smooth() +
+  labs(title = "Profit given sales",
+       x = "Sales (billion USD)",
+       y = "Profit (billion USD)",
+       color = "Product Category") +
+  theme(legend.position = "bottom")
+```
+
+Based on the plot the _Drugs & biotechnology_ product category gives the best profit.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+companies |>
+  filter(category %in% c(___)) |>
+  ggplot(aes(x = ___, y = ___, color = ___)) +
+  geom_point() +
+  geom_smooth() +
+  labs(title = "Profit given sales",
+       x = "Sales (billion USD)",
+       y = "Profit (billion USD)",
+       color = "Product Category") +
+  theme(legend.position = "bottom")
+```
+:::
+
+
+2) Consider product categories `Drugs & biotechnology` and `Media`. Create a visualization showing the profit given sales of each company with the following features:
+
+   * Different colors are used for each product category.
+   * Informative figure title and axis titles are given.
+   * A trend line for each category is added using `geom_smooth`.
+
+   Based on the trend lines which product category gives the best profit?
+
+
+<!-- Q3 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+companies <- companies |>
+  mutate(ratio = profits/sales)
+
+# Option 1 - Use a boxplot
+companies |>
+  filter(category %in% c("Banking", "Aerospace & defense")) |>
+  ggplot(aes(y = ratio, color = category)) +
+  geom_boxplot() +
+  labs(title = "Ratio of profit/sales",
+       x = "",
+       y = "Profit/sales ratio",
+       color = "Product Category") +
+  theme(legend.position = "bottom")
+
+# Option 2 - Use a density plot
+companies |>
+  filter(category %in% c("Banking", "Aerospace & defense")) |>
+  ggplot(aes(x = ratio, fill = category)) +
+  geom_density(alpha = 0.5) +
+  labs(title = "Ratio of profit/sales",
+       y = "Density",
+       x = "Profit/sales ratio",
+       fill = "Product Category") +
+  theme(legend.position = "bottom")
+```
+
+Given the plot above, it can be seen that the highest ratio with respect to the mean and the median is for _Banking_. However, the variation is also highest here.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+companies <- companies |>
+  mutate(ratio = ___)
+
+companies |>
+  filter(category %in% c(___)) |>
+  ggplot(aes(y = ___, color = ___)) +
+  geom_boxplot() +
+  labs(title = "Ratio of profit/sales",
+       x = "",
+       y = "Profit/sales ratio",
+       color = "Product Category") +
+  theme(legend.position = "bottom")
+```
+:::
+
+3) Consider product categories `Banking` and `Aerospace & defense`. Let `ratio` denote a variable/column that equals profit divided by sales. Create a visualization showing the variation in `ratio` with the following features:
+
+   * Different colors are used for each product category.
+   * Informative figure title and axis titles are given.
+
+   Based on the visualization comment on the variation and median. Which product category gives the highest ratio?
+
+
+<!-- Q4 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, warning=FALSE}
+continents <- read_csv(system.file("extdata/continents.csv", package = "ds"))
+companies |>
+  left_join(continents) |>
+  filter(continent %in% c("Americas", "Europe")) |>
+  filter(category %in% c("Banking", "Aerospace & defense",
+                         "Telecommunications services", "Semiconductors")) |>
+  ggplot(aes(x = marketvalue, y = assets, color = continent)) +
+  geom_point() +
+  geom_smooth(method = lm) +
+  facet_wrap(vars(category), scales = "free") +
+  labs(title = "Assets given market value",
+       x = "Market value (billion USD)",
+       y = "Assets (billion USD)",
+       color = "Continent") +
+  theme(legend.position = "bottom")
+```
+
+By considering the trend lines for _Banking_, it seems that if compare companies with the same marketvalue, then companies in Europe have more assets.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+continents <- read_csv(system.file("extdata/continents.csv", package = "ds"))
+companies |>
+  left_join(___) |>
+  filter(continent %in% c(___)) |>
+  filter(category %in% c(___)) |>
+  ggplot(aes(x = ___, y = ___, color = ___)) +
+  geom_point() +
+  geom_smooth(method = lm) +
+  facet_wrap(vars(___), scales = "free") +
+  labs(title = "Assets given market value",
+       x = "Market value (billion USD)",
+       y = "Assets (billion USD)",
+       color = "Continent") +
+  theme(legend.position = "bottom")
+```
+:::
+
+4) The `continents` dataset matches countries to continents and contains two columns:
+
+   * `country`: the country.
+   * `continent`: the corresponding continent.
+
+   You can load the dataset using:
+
+   ```{r}
+   continents <- read_csv(system.file("extdata/continents.csv", package = "ds"))
+   ```
+
+   Consider product categories `Banking`, `Aerospace & defense`, `Telecommunications services` and `Semiconductors`. Create a visualization showing assets given market value for each company with the following features (hint: you may need to do a mutating join):
+
+   * Two continents `Americas` and `Europe` are considered.
+   * Different colors are used for each continent.
+   * A plot is given for each product category (facet).
+   * Informative figure title and axis titles are given.
+   * A trend line for each category is added using `geom_smooth(method = lm)`.
+
+   Based on the visualization consider the trend lines for _Banking_ and comment.
+
+
+### Exercise (Titanic) {#sec-ex-titanic-plot}
+
+*This exercise is a slightly modified version an exam assignment (reexam 2021-A3).*
+
+Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+The dataset `titanic`, given in the appendix, lists approx. 1300 passengers on Titanic. The column/variables are:
+
+* `pclass`: Passenger class (1 = 1st; 2 = 2nd; 3 = 3rd).
+* `survived`: Survival (0 = No; 1 = Yes).
+* `name`: Name.
+* `sex`: Sex.
+* `age`: Age.
+* `fare`: Passenger Fare.
+* `cabin`: Cabin number.
+* `embarked`: Port of embarkation (C = Cherbourg; Q = Queenstown; S = Southampton).
+* `boat`: Lifeboat number.
+
+You can read the dataset file `titanic.csv` into the dataset `dat` using
+
+```{r}
+library(tidyverse)
+dat <- read_csv(system.file("extdata/titanic.csv", package = "ds"))
+```
+
+Answer this assignment using the *ggplot2* package in *tidyverse* (you might need dplyr for preparing the datasets you want to plot).
+
+<!-- Q1 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat <- dat |> mutate(harbor = case_when(
+  embarked == "C" ~ "Cherbourg",
+  embarked == "Q" ~ "Queenstown",
+  embarked == "S" ~ "Southampton",
+  TRUE ~ NA_character_
+))
+dat |>
+  ggplot(aes(x = harbor)) +
+  geom_bar() +
+  labs(title = "Number of persons embarking each departure harbor",
+       x = "Harbor",
+       y = "Persons")
+```
+
+The main harbor was Southampton.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat <- dat |> mutate(harbor = case_when(
+  embarked == "C" ~ "Cherbourg",
+  embarked == "Q" ~ "Queenstown",
+  embarked == "S" ~ "Southampton",
+  TRUE ~ NA_character_
+))
+dat |>
+  ggplot(aes(x = ___)) +
+  geom_bar() +
+  labs(title = "Number of persons embarking each departure harbor",
+       x = "Harbor",
+       y = "Persons")
+```
+:::
+
+1) Create a visualization showing the number of persons embarking the different harbors with the following features:
+
+   * Number of persons is represented using bars.
+   * Informative figure title and axis titles are given.
+   * The labels on the x-axis are the harbor names (not abbreviations).
+
+   What harbor was the main departure harbor?
+
+
+<!-- Q2 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+  ggplot(aes(x = age)) +
+  geom_histogram(binwidth = 2) +
+  labs(title = "Age distribution",
+       x = "Age",
+       y = "Persons")
+```
+
+There where most people in their twenties.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+  ggplot(aes(x = ___)) +
+  geom_histogram(binwidth = 2) +
+  labs(title = "Age distribution",
+       x = "Age",
+       y = "Persons")
+```
+:::
+
+2) Create a visualization showing the age distribution of the persons with the following features:
+
+   * Number of persons is represented using a histogram.
+   * Informative figure title and axis titles are given.
+
+   Where there most people on board in their twenties or thirties?
+
+
+<!-- Q3 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |> ggplot(aes(x = age, y = fare, color = sex)) +
+  geom_point() +
+  geom_smooth() +
+  labs(title = "Fare prices given age",
+       x = "Age",
+       y = "Price",
+       color = "Sex") +
+  theme(legend.position = "bottom")
+```
+
+Based on the trend lines females in general pays more than males.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |> ggplot(aes(x = ___, y = ___, color = ___)) +
+  geom_point() +
+  geom_smooth() +
+  labs(title = "Fare prices given age",
+       x = "Age",
+       y = "Price",
+       color = "Sex") +
+  theme(legend.position = "bottom")
+```
+:::
+
+3) Create a visualization showing the fare as a function of age with the following features:
+
+   * Different colors are used for each sex.
+   * Informative figure title and axis titles are given.
+   * A trend line for each sex is added using `geom_smooth`.
+
+   Based on the trend lines, do females in general pay more for a ticket?
+
+
+<!-- Q4 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+  ggplot(aes(x = pclass, fill = as.logical(survived))) +
+  geom_bar(position="fill") +
+  labs(title = "Survival rate given passenger class",
+       x = "Class",
+       y = "",
+       fill = "Survived") +
+  theme(legend.position = "bottom")
+```
+
+Based on the plot most people survived at first classs.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+  ggplot(aes(x = ___, fill = as.logical(___))) +
+  geom_bar(position="fill") +
+  labs(title = "Survival rate given passenger class",
+       x = "Class",
+       y = "",
+       fill = "Survived") +
+  theme(legend.position = "bottom")
+```
+:::
+
+4) Create a visualization showing the survival rate for each passenger class with the following features:
+
+   * Bars are used for each passenger class.
+   * All bars have same height (100 %).
+   * Colors are used to identify who survived and did not survived.
+   * Informative figure title and axis titles are given.
+
+   Is the survival rate different on first and third class?
+
+
+<!-- Q5 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat <- dat |>
+  mutate(level = str_sub(cabin, 1, 1))
+
+  dat |> filter(!is.na(level)) |>
+    ggplot(aes(x = level, y = fare)) +
+    geom_boxplot()
+```
+
+Based on the plot the fare prices at B and C level are more or less the same.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat <- dat |>
+  mutate(level = str_sub(cabin, 1, 1))
+
+  dat |> filter(!is.na(___)) |>
+    ggplot(aes(x = ___, y = ___)) +
+    geom_boxplot()
+```
+:::
+
+5) Let column `level` denote the the first letter in `cabin`. Create a visualization showing the variance in fare prices with the following features:
+
+   * Ignore rows with missing `level`.
+   * Variation is shown using a boxplot.
+   * Informative figure title and axis titles are given.
+
+   Is the fare price different at the B and C level?
+
+
+### Exercise (covid) {#sec-ex-r-covid-plot}
+
+*This exercise is a slightly modified version an exam assignment (reexam 2022-A3).*
+
+Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+Consider COVID-19 data obtained from Our World in Data in the file `covid.csv`. The dataset contains data from different countries. Some of the columns/variables are:
+
+  * `cases`: New confirmed cases of COVID-19.
+  * `deaths`:  New deaths attributed to COVID-19.
+  * `icu_patients`: Number of COVID-19 patients in intensive care units (ICUs) on a given day.
+  * `hosp_patients`: Number of COVID-19 patients in hospital on a given day.
+  * `tests`: Total tests for COVID-19.
+  * `positive_rate`: The share of COVID-19 tests that are positive, given as a rolling 7-day average.
+  * `vac`: Total number of people who received at least one vaccine dose.
+  * `fully_vac`: Total number of people who received all doses prescribed by the vaccination protocol.
+  * `population`: Country population.
+
+Other columns are `date`, `country`, `month` and `year`. You can read the dataset file using
+
+```{r}
+library(tidyverse)
+dat <- read_csv(system.file("extdata/covid.csv", package = "ds"))
+```
+
+Answer this assignment using the *ggplot2* package in *tidyverse* (you may need *dplyr* for preparing the datasets you want to plot).
+
+<!-- Q1 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+   filter(country == "Denmark", !is.na(cases)) |>
+   ggplot(aes(y = cases, x = date)) +
+   geom_line(color = "blue") +
+   labs(title = "Number of cases in Denmark",
+       x = "Date",
+       y = "Cases"
+    )
+```
+
+The number of cases in July 2020 are low.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+   filter(___) |>
+   ggplot(aes(y = ___, x = ___)) +
+   geom_line(color = "blue") +
+   labs(title = "Number of cases in Denmark",
+       x = "Date",
+       y = "Cases"
+    )
+```
+:::
+
+1) Create a visualization showing the number of cases for each date in Denmark with the following features:
+
+   * A blue line is used to visualize the data.
+   * Informative figure title and axis titles are given.
+
+   Is the number of cases low or high in July 2020 in the plot?
+
+
+<!-- Q2 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+   group_by(country) |>
+   mutate(total_deaths = cumsum(replace_na(deaths, 0))) |>
+   mutate(total_deaths_cap = total_deaths/(population/100000)) |>
+   ggplot(aes(x = date, y = total_deaths_cap, color = country)) +
+   geom_line() +
+   labs(title = "Total number of deaths per 100000",
+       x = "Date",
+       y = "Deaths per 100000 capita",
+       color = "Country"
+    ) +
+   theme(legend.position = "bottom")
+```
+
+The highest relative number of deaths are for the United Kingdom.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+   group_by(___) |>
+   mutate(total_deaths = cumsum(replace_na(deaths, 0))) |>
+   mutate(total_deaths_cap = ___) |>
+   ggplot(aes(x = ___, y = ___, color = ___)) +
+   geom_line() +
+   labs(title = "Total number of deaths per 100000",
+       x = "Date",
+       y = "Deaths per 100000 capita",
+       color = "Country"
+    ) +
+   theme(legend.position = "bottom")
+```
+:::
+
+2) Create a visualization showing the total number of deaths per 100000 capita as a function of date with the following features:
+
+   * Different colours are used for each country.
+   * Lines are used to visualize the data.
+   * Legends are put at the bottom of the plot.
+   * Informative figure title and axis titles are given.
+
+   Hint: you may use the `cumsum` function to add all deaths up until a given date. You may here consider `NA` values in the `deaths` column as equal to zero (e.g. using `replace_na(deaths, 0)`).
+
+   Which country has the highest relative number of deaths in general?
+
+
+<!-- Q3 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+   filter(year == 2021) |>
+   mutate(partly = vac/population,
+          full = fully_vac/population) |>
+   pivot_longer(cols = c(partly, full)) |>
+   ggplot() +
+   geom_line(aes(x = date, y = value, color = name)) +
+   facet_wrap(vars(country)) +
+   labs(title = "Percentage of vaccinated people",
+       x = "Date",
+       y = "%",
+       color = "Vac. type") +
+   theme(legend.position = "bottom")
+```
+
+The plot showes that Denmark has the highest percentage of vaccinated people and the lowest gap between partly and full vaccinated.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+   filter(___) |>
+   mutate(partly = ___,
+          full = ___) |>
+   pivot_longer(cols = c(partly, full)) |>
+   ggplot() +
+   geom_line(aes(x = ___, y = ___, color = ___)) +
+   facet_wrap(vars(___)) +
+   labs(title = "Percentage of vaccinated people",
+       x = "Date",
+       y = "%",
+       color = "Vac. type") +
+   theme(legend.position = "bottom")
+```
+:::
+
+3) Create a visualization showing the percentage of persons vaccinated as a function of date with the following features:
+
+   * We consider 2021.
+   * Different colours are used to differ between vaccinated and fully vaccinated.
+   * The plot is divided using `country` (facet).
+   * Lines are used to visualize the data.
+   * Informative figure title and axis titles are given.
+
+   Hint: If you calculated the two percentages in two new columns `partly` and `full`, then the values can be joined to one column using
+
+   ```{r, eval=FALSE}
+   dat |>
+      pivot_longer(cols = c(partly, full))
+   ```
+
+   Which country has the highest percentage of vaccinated people and the lowest gap between partly and fully vaccinated?
+
+
+<!-- Q4 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+   filter(country == "Germany") |>
+  ggplot(aes(y = icu_patients)) +
+  geom_boxplot() +
+  facet_grid(month ~ year, scales = "free_y") +
+  labs(title = "ICU patients given year and month",
+       x = "",
+       y = "Patients") +
+  theme(axis.title.x=element_blank(),
+        axis.text.x=element_blank(),
+        axis.ticks.x=element_blank(),
+        legend.position = "bottom")
+```
+
+In 2021 the mean value of the ICU patients was highest when considering October.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+   filter(___) |>
+  ggplot(aes(y = ___)) +
+  geom_boxplot() +
+  facet_grid(___ ~ ___, scales = "free_y") +
+  labs(title = "ICU patients given year and month",
+       x = "",
+       y = "Patients") +
+  theme(axis.title.x=element_blank(),
+        axis.text.x=element_blank(),
+        axis.ticks.x=element_blank(),
+        legend.position = "bottom")
+```
+:::
+
+
+4) Consider Germany. Create a visualization showing the variation in ICU patients with the following features:
+
+   * A sub-plot is given for each month and year (facet).
+   * Informative figure title and axis titles are given.
+
+   In which year did the ICU have the most patients when considering October?
+
+
+<!-- Q5 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+   group_by(country, year) |>
+   summarise(deaths = sum(deaths/(population/100000) , na.rm = TRUE)) |>
+   ggplot(aes(y = deaths, x = country, fill = factor(year))) +
+   geom_col(position = position_dodge()) +
+   labs(title = "Total number of deaths",
+    x = "",
+    y = "Deaths",
+    fill = "Year") +
+   theme(legend.position = "bottom")
+```
+
+Norway had the lowest number of deaths in 2021.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+   group_by(___) |>
+   summarise(deaths = sum(___ , na.rm = TRUE)) |>
+   ggplot(aes(y = ___, x = ___, fill = factor(___))) +
+   geom_col(position = position_dodge()) +
+   labs(title = "Total number of deaths",
+    x = "",
+    y = "Deaths",
+    fill = "Year") +
+   theme(legend.position = "bottom")
+```
+:::
+
+5) Create a visualization showing the total number of deaths per 100000 capita for each country and year with the following features:
+
+   * The numbers are shown using columns for each country
+   * Different fill colours are used for year. Hint: columns for each year can be shown beside each other using `position = position_dodge()`.
+   * Informative figure title and axis titles are given.
+
+   Which country had the lowest number of deaths in 2021?
+
+
+### Exercise (election) {#sec-ex-r-election-plot}
+
+*This exercise is a slightly modified version an exam assignment (reexam 2022-A3).*
+
+Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+Answer this assignment using the *ggplot2* package in *tidyverse* (you might need dplyr for preparing the datasets you want to plot). We work with the dataset from Assignment 2 which can be read using:
+
+```{r}
+library(tidyverse)
+dat <- read_csv(system.file("extdata/elections.csv", package = "ds"))
+```
+
+
+1) Create a visualization showing the total number of votes for each election year with the following features:
+
+* Number of votes is represented using columns.
+* Columns are filled with colours for each party.
+* Informative figure title and axis titles are given.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+  group_by(year, party) |>
+  summarise(votes = sum(validVotes)) |>
+  ggplot(aes(y = votes, x = factor(year), fill = party)) +
+  geom_col() +
+  labs(title = "Total number of votes",
+       x = "Year",
+       y = "Votes"
+    )
+```
+
+The lowest number of votes was in 2009.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+  group_by(___) |>
+  summarise(votes = ___) |>
+  ggplot(aes(y = ___, x = factor(year), fill = ___)) +
+  geom_col() +
+  labs(title = "Total number of votes",
+       x = "Year",
+       y = "Votes"
+    )
+```
+:::
+
+Which year had the lowest number of votes?
+
+
+2) Create a visualization showing the relative number of elected women in each municipality with the following features:
+
+* The relative number of elected women is shown using columns.
+* Municipalities are rotated 90 degrees on the x-axis.
+* The columns are sorted increasing.
+* Informative figure title and axis titles are given.
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+  group_by(area) |>
+  summarize(electedWomen = sum(electedWomen), electedMen = sum(electedMen)) |>
+  mutate(electedWomenPct = electedWomen/(electedMen + electedWomen)) |>
+  filter(!is.na(electedWomenPct)) |>
+  ggplot(aes(x = reorder(area, electedWomenPct), y = electedWomenPct)) +
+  geom_col() +
+  labs(title = "Relative number of elected women",
+       x = "Municipality",
+       y = "%"
+    ) +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+
+The lowest number elected is in Ærø and the highest is in Gentofte.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+  group_by(___) |>
+  summarize(___) |>
+  mutate(electedWomenPct = ___) |>
+  filter(!is.na(electedWomenPct)) |>
+  ggplot(aes(x = reorder(___), y = ___)) +
+  geom_col() +
+  labs(___) +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+```
+:::
+
+
+Which municipality has the lowest/highest percentage of women elected?
+
+
+3) Create a visualization showing the elected number of candidates as a function of election year with the following features:
+
+* We consider only municipalities Herning, Copenhagen and Aarhus.
+* We consider only the Social Democratic Party, Conservative Peoples Party and Liberal Democratic Party.
+* The plot is divided using `area` (facet).
+* Different colours are used for each party.
+* Informative figure title and axis titles are given.
+* Data points are given in the plot.
+* A line for each party is added.
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+  filter(area %in% c("Herning", "Copenhagen", "Aarhus"), party %in% c("Social Democratic Party", "Conservative Peoples Party", "Liberal Democratic Party")) |>
+  mutate(elected = electedMen + electedWomen) |>
+  ggplot(aes(x = year, y = elected, color = party)) +
+  geom_point() +
+  geom_line() +
+  scale_x_binned(n.breaks = 4, nice.breaks = TRUE) +
+  facet_grid(. ~ area) +
+  labs(title = "Elected persons",
+       x = "Year",
+       y = "Elected",
+       color = "Party") +
+  theme(legend.position = "bottom")
+```
+
+The trend for the Social Democratic Party in Copenhagen is decreasing over the years.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+  filter(area %in% c(___), party %in% c(___)) |>
+  mutate(elected = electedMen + electedWomen) |>
+  ggplot(aes(___)) +
+  geom_point() +
+  geom_line() +
+  scale_x_binned(n.breaks = 4, nice.breaks = TRUE) +
+  facet_grid(. ~ ___) +
+  labs(___) +
+  theme(legend.position = "bottom")
+```
+:::
+
+
+Consider the Social Democratic Party in Copenhagen. Based on the plot do the elected number of candidates increase or decrease over the election years?
+
+
+4) Create a visualization showing the relative number of women elected compared to listed (e.g. if listed is 12 and elected is 4 then the number is 4/12) with the following features:
+
+* Columns are used for each party.
+* Colours are used to identify the party.
+* A sub-plot is given for each year.
+* Informative figure title and axis titles are given.
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+  mutate(electedW = electedWomen/listedWomen) |>
+  group_by(party, year) |>
+  summarize(electedW = mean(electedW, na.rm = T)) |>
+  ggplot(aes(x = reorder(party, electedW), y = electedW, fill = party)) +
+  geom_col() +
+  facet_grid(year ~ .) +
+  labs(title = "Releative number of women elected compared to listed.",
+       x = "Party",
+       y = "Percentage",
+       fill = "Party") +
+  theme(axis.title.x=element_blank(),
+        axis.text.x=element_blank(),
+        axis.ticks.x=element_blank(), legend.position = "bottom")
+```
+
+For all years the Social Democratic Party has the highest number of the listed women elected.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+  mutate(electedW = ___) |>
+  group_by(___) |>
+  summarize(___) |>
+  ggplot(aes(x = reorder(___), y = ___, fill = ___)) +
+  ___ +
+  theme(axis.title.x=element_blank(),
+        axis.text.x=element_blank(),
+        axis.ticks.x=element_blank(), legend.position = "bottom")
+```
+:::
+
+Which party seems to get the highest number of the listed women elected?
+
+
+5) Create a visualization showing the variance in the relative number of personal votes compared to valid votes (i.e. divide the two numbers) with the following features:
+
+* We consider only municipalities Herning, Copenhagen and Aarhus.
+* Variation is shown using a box-plot for each municipality.
+* Informative figure title and axis titles are given.
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+  filter(area %in% c("Herning", "Copenhagen", "Aarhus")) |>
+  mutate(personal = personalVotes/validVotes) |>
+    ggplot(aes(x = area, y = personal, fill = area)) +
+    geom_boxplot() +
+    labs(title = "Releative number of personal votes over all the election years.",
+       x = "Municipality",
+       y = "Personal votes (pct)",
+       fill = "Municipality") +
+    theme(legend.position = "none")
+```
+
+Based on the plot Herning has the highest median of personal votes.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+  filter(area %in% c(___)) |>
+  mutate(personal = ___) |>
+    ggplot(aes(___)) +
+    geom_boxplot() +
+    labs(title = "Releative number of personal votes over all the election years.",
+       x = "Municipality",
+       y = "Personal votes (pct)",
+       fill = "Municipality") +
+    theme(legend.position = "none")
+```
+:::
+
+Which municipality has the highest median?
+
+
+### Exercise (orders) {#sec-ex-r-orders-plot}
+
+*This exercise is a slightly modified version an exam assignment (reexam 2023-A2).*
+
+Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+
+Answer this assignment using the *ggplot2* package in *tidyverse* (you may need *dplyr* for preparing the datasets you want to plot).
+
+Consider the dataset in the file `orders.csv` with purchase orders for a group of ships.
+
+The dataset contains a row for each item used in an order. The columns/variables are:
+
+  - `ship`: The ship considered.
+  - `order_id`: Order id. An order is a group of items purchased in one batch from a single supplier.
+  - `item_id`: Item id.
+  - `item_desc`: Item description.
+  - `quantity`: Number of items ordered.
+  - `price`: Price per unit.
+  - `order_date`: Order date.
+  - `delivery_date`: Expected delivery date when order is made.
+  - `delivery_place`: Delivery place.
+  - `recieved_date`: Actual date the order is recieved.
+  - `supplier`: Supplier for the order.
+  - `delivery_cost`: Delivery cost.
+  - `order_year`: Year the order was placed.
+
+You can read the dataset file into the dataset `dat` using
+
+```{r}
+library(tidyverse)
+dat <- read_csv(system.file("extdata/orders.csv", package = "ds"))
+```
+
+
+1) Create a visualization showing the number of purchase orders for each year with the following features:
+
+* Bars are used for each year.
+* Fill colors are used to identify the ship.
+* Legends are put at the bottom of the plot.
+* Informative figure title and axis titles are given.
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+   group_by(order_year, order_id) |>
+   summarise(ship = first(ship)) |>
+   ggplot(aes(x = order_year, fill = ship)) +
+   geom_bar() +
+   labs(title = "Number of orders",
+    x = "Year",
+    y = "Orders",
+    fill = "Ship") +
+   theme(legend.position = "bottom")
+# or
+# dat |>
+#    count(order_year, order_id, ship) |>
+#    ggplot(aes(x = order_year, fill = ship)) +
+#    geom_bar()
+```
+
+Most orders are in 2018.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+   group_by(order_year, order_id) |>
+   summarise(ship = first(___)) |>
+   ggplot(aes(x = ___, fill = ___)) +
+   geom_bar() +
+   labs(title = ___,
+    x = ___,
+    y = ___,
+    fill = ___) +
+   theme(legend.position = "bottom")
+```
+:::
+
+Which year had the most orders?
+
+
+2) Create a visualization showing the total number of items ordered for each ship with the following features:
+
+* The numbers are shown using columns.
+* Reorder the columns so they increase along the x-axis.
+* Informative figure title and axis titles are given.
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- dat |>
+   group_by(ship) |>
+   summarize(n = sum(quantity)) |>
+   arrange(desc(n))
+res |>
+   ggplot(aes(x = reorder(ship, n), y = n)) +
+   geom_col() +
+   labs(title = "Total number of items used",
+    x = "Ship",
+    y = "Items") +
+   theme(legend.position = "bottom")
+```
+
+Most items are used for Ship-13.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+   group_by(ship) |>
+   summarize(n = ___) |>
+   arrange(desc(n))
+res |>
+   ggplot(aes(x = reorder(___)) +
+   geom_col() +
+   labs(___) +
+   theme(legend.position = "bottom")
+```
+:::
+
+Which ship uses most items?
+
+
+3) For each ship, create a visualization showing the number of items used as a function of done date with the following features:
+
+* The numbers are shown using columns with a fixed line width of 1 and a blue color.
+* The plot is divided using `ship` (facet). Hint: You may use `scales = "free_y"`.
+* Informative figure title and axis titles are given.
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, warning=FALSE}
+res <- dat |>
+   group_by(ship, order_date) |>
+   summarize(n = sum(quantity))
+res |>
+   ggplot(aes(x = order_date, y = n)) +
+   geom_col(linewidth = 1, color = "blue") +
+   facet_wrap(~ ship, scales = "free_y") +
+   labs(title = "Number of items used",
+    x = "Date",
+    y = "Items used")
+```
+
+On a specific date must items are used for Ship-13.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+   group_by(___) |>
+   summarize(n = ___)
+res |>
+   ggplot(aes(___)) +
+   geom_col(linewidth = 1, color = "blue") +
+   facet_wrap(~ ___, scales = "free_y") +
+   labs(___)
+```
+:::
+
+Which ship has most items used at a specific date?
+
+
+4) Consider items with id:
+
+```{r}
+items <- c("601.003.004" ,"601.004.006", "601.026.128", "601.026.052")
+```
+
+For each row in the dataset, calculate an index variable as price divided with the maximum item id price. Hint: Group by item id and use `mutate` to add the column. Create a visualization showing the index as a function of order year with the following features:
+
+* The numbers are shown using points.
+* The plot is divided using item id (facet).
+* A trend line is added.
+* Informative figure title and axis titles are given.
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- dat |>
+   filter(item_id %in% items) |>
+   group_by(item_id) |>
+   mutate(idx = price/max(price))
+res |>
+   ggplot(aes(y = idx, x = order_year)) +
+   geom_point() +
+   geom_smooth(se = F) +
+   facet_wrap(~ item_id) +
+   labs(title = "Price index (index 1 = max price)",
+    x = "Order year",
+    y = "Index")
+dat |>
+   filter(item_id %in% "601.026.128")
+```
+
+If consider item 601.026.128 it can be seen that prices are very different. By considering item description it can be seen that the item is in fact not a single product, i.e we have a misclassification of item id!
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+   filter(item_id %in% items) |>
+   group_by(item_id) |>
+   mutate(idx = price/max(price))
+res |>
+   ggplot(___) +
+   geom_point() +
+   geom_smooth(se = F) +
+   facet_wrap(~ ___) +
+   labs(___)
+```
+:::
+Take a closer look at the item with most price fluctuations. Are the prices reasonable for a singe product?
+
+
+5) Make a summary table in the following way:
+
+* Add a column `val` with the value of an item in a row equaling the price times quantity.
+* Group each item id and set the total value `total_value` to the sum of `val` and calculate the total quantity purchased.
+* Arrange the total value in descending order.
+* Add columns:
+   - Relative total value equals `total_val/sum(total_val)`.
+   - Relative item number equals `row_number()/n()`.
+   - Cumulative relative total value (`cum_pct_val`). Hint: You can use the `cumsum` function here.
+   - Class equals `class = case_when(cum_pct_val <= 0.8 ~ "A", cum_pct_val <= 0.95  ~ "B", TRUE ~ "C")` classifying items in A (high value items), B (middle), and C (low value items).
+
+Create a visualization showing the cumulative relative total value as a function of relative item number with the following features:
+
+* Data points are given in the plot.
+* Different colors are used for each class.
+* Different sizes are used for each quantity.
+* A line is added with black color and fixed size 0.3.
+* Informative figure title and axis titles are given.
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, warning=FALSE}
+res1 <- dat |>
+   mutate(val = price * quantity) |>
+   group_by(item_id) |>
+   summarise(total_val = sum(val), item_desc = first(item_desc), quantity = sum(quantity)) |>
+   arrange(desc(total_val)) |>
+   mutate(pct_val = total_val/sum(total_val),
+          pct_item = row_number()/n(),
+          cum_pct_val = cumsum(pct_val),
+          class = case_when(
+            cum_pct_val <= 0.8 ~ "A",
+            cum_pct_val <= 0.95  ~ "B",
+            TRUE ~ "C"
+         )) |>
+   # tail() |>
+   print()
+
+res1 |>
+   ggplot(aes(x = pct_item, y = cum_pct_val, col = class, size = quantity)) +
+   geom_point() +
+   geom_line(col = "black", size = 0.3) +
+   labs(title = "Usage of items (one point per item)",
+    x = "Item percentage",
+    y = "Cumulative value",
+    col = "Class",
+    size = "Purchased")
+```
+
+Items in the A class (80% of value) are approx. 7% of the total items.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res1 <- dat |>
+   mutate(val = ___) |>
+   group_by(___) |>
+   summarise(total_val = ___, item_desc = first(___), quantity = ___) |>
+   arrange(desc(total_val)) |>
+   mutate(pct_val = total_val/sum(total_val),
+          pct_item = row_number()/n(),
+          cum_pct_val = cumsum(pct_val),
+          class = case_when(
+            cum_pct_val <= 0.8 ~ "A",
+            cum_pct_val <= 0.95  ~ "B",
+            TRUE ~ "C"
+         )) |>
+   print()
+
+res1 |>
+   ggplot(aes(x = ___, y = ___, col = ___, size = ___)) +
+   geom_point() +
+   geom_line(col = "black", size = 0.3) +
+   labs(___)
+```
+:::
+
+How many items contribute to 80% of the total value?
+
+
+### Exercise (New York flights) {#sec-ex-r-nycflights}
+
+*This exercise is a larger assignment and is more extensive than the exam and is not a mandatory/part of curriculum. Do not expect such a large assignment at the exam. However, by doing this exercise you will improve your R skills which may be beneficial at the exam or when write your master thesis.*
+
+A template file is given for this exercise, which should be used as a starting point (**File > New File > R Markdown...**, select **From template** and then **TFA - New York flights template**).
+
+You have as an analyst been asked to take over the analysis of the `nycflights13` datasets from a former college. Your task is to finish the analysis started (see the *TFA - New York flights template*).
+
+We consider the datasets available from the package `nycflights13` that contains information about every flight that departed from New York City in 2013.
+
+```{r, cache=FALSE, message=FALSE, include=FALSE}
+library(tidyverse)
+library(nycflights13)
+library(skimr)
+library(knitr)
+library(kableExtra)
+library(patchwork)
+library(rmarkdown)
+library(lubridate)
+```
+
+The datasets in the `nycflights13` package are:
+
+```{r, fig.align='center', echo=FALSE}
+res <- data(package = "nycflights13", verbose = T)
+res$results |>
+  as_tibble() |>
+  select(Dataset = Item, Description = Title) |>
+  kable() |>
+  kable_styling(position = "center")
+```
+
+Let us try to do some descriptive analytics on the different datasets.
+
+
+#### Flights {-}
+
+Consider the `flights` data set, which lists all domestic flights out of the New York area in 2013. The variables are:
+
+* `year, month, day` Date of departure
+* `dep_time,arr_time` Actual departure and arrival times.
+* `sched_dep_time, sched_arr_time` Scheduled departure and arrival times.
+* `dep_delay, arr_delay` delays in minutes
+* `hour, minute` Time of scheduled departure
+* `carrier` carrier abbreviation
+* `tailnum` Tail number of plane.
+* `flight` flight number.
+* `origin, dest` Origin and Destination
+* `air_time` Time spent in air.
+* `distance` Distance flown.
+* `time_hour` scheduled date and hour of flight.
+
+For further details about the dataset see `?flights`.
+
+Looking at the data set indicate that some flights are cancelled. We remove these observations from the dataset:
+
+```{r}
+dat <- flights |>
+  filter(!is.na(dep_time))
+```
+
+Let us first try to do some [mutating joins](13_r-transform.qmd#sec-r-transform-joins) and combine variables from multiple tables. In `flights` we have flight information with an abbreviation for carrier (`carrier`), and in `airlines` we have a mapping between abbreviations and full names (`name`). You can use a join to add the carrier names to the flight data:
+
+```{r, warning = FALSE}
+dat <- dat |>
+  left_join(airlines) |>
+  rename(carrier_name = name) |>
+  print()
+```
+
+Note we here join by the column `carrier` represented in both data frames. That is, the default argument `by = c("carrier" = "carrier")` is used. If we want the full name of origin airport, we need to specify which one we want to join to since each flight has an origin and destination `airport`. Afterwards we do the same for the destination airport.
+
+```{r}
+dat <- dat |>
+  left_join(airports |> select(faa, name),
+            by = c("origin" = "faa")) |>
+  rename(origin_name = name) |>
+  left_join(airports |> select(faa, name),
+            by = c("dest" = "faa")) |>
+  rename(dest_name = name) |>
+  select(month, carrier_name, origin_name, dest_name, sched_dep_time, dep_delay, arr_delay, distance, tailnum) |>
+  print()
+```
+
+We now have the flights data we need stored in the data frame `dat`. Let us try to answer some questions. The questions are more open to interpretation than previous exercises. That is, you may answer them differently using data transformations and plots.
+
+1) How many flights leave each New York airport for each carrier?
+
+2) How many carrier flights per month?
+
+3) Which carriers/airlines have the delays? Consider
+   * Average delay
+   * Variation in delays
+   * Median values
+   * Delays of more than an hour
+
+4) What is the relationship between departure delay and arrival delay?
+
+5) Are flight delays worse at different New York airports?
+
+6) Are carrier flight delays different at New York airports?
+
+7) Does departure time affect flight delays?
+
+8) Does travel distance affect departure and arrival delay?
+
+
+#### Planes {-}
+
+Let us do a mutation join so we have a bit more information about each airplane:
+
+```{r}
+dat <- dat |>
+  left_join(planes |>
+              select(tailnum, plane_manufacturer = manufacturer, plane_model = model))
+```
+
+9) What is the monthly usage of all the aircrafts?
+
+
+#### Weather {-}
+
+Consider the `weather` data set, which lists hourly meteorological data for LGA, JFK and EWR. We run `skim` to get an overview:
+
+```{r, warning=FALSE}
+skim(weather)
+```
+
+For further details see `View(weather)` or read the associated help file by running `?weather` to bring up the help file.
+
+Observe that there is a variable called temp of hourly temperature recordings in Fahrenheit at weather stations near all three major airports in New York City: Newark (origin code EWR), John F. Kennedy International (JFK), and LaGuardia (LGA). Let us transform the temperature to Celsius:
+
+```{r}
+dat_w <- weather |>
+  left_join(airports |> select(faa, name),
+            by = c("origin" = "faa")) |>
+  rename(origin_name = name) |>
+  mutate(temp = (temp - 32) * (5/9) ) |>
+  select(origin_name, time_hour, month, temp)
+```
+
+10) How are the temperature fluctuating over the year?
+
+11) Are the temperatures different in the airports?
+
+
+#### Any insights on canceled flights? {-}
+
+The cancelled flights are:
+
+```{r}
+dat_c <- flights |>
+  filter(is.na(dep_time))
+```
+
+12) Do some analysis and add a few plots you think are important.
+
+
+#### Other insights? {-}
+
+13) Include further analysis you think are important.
+
+
+### Exercise (jobs) {#sec-ex-r-jobs-plot}
+
+*This exercise is a slightly modified version an exam assignment (exam 2023-A2).*
+
+Consider the dataset in the file `jobs.csv` with engine maintenance jobs for a group of ships.
+
+The dataset contains a row for each item used. The columns/variables are:
+
+  - `ship`: The ship considered.
+  - `job_id`: Maintenance job id. A job is a collection of items replaced.
+  - `job_desc`: Job description.
+  - `item_id`: Item id.
+  - `item_name`: Item name.
+  - `item_quantity`: Number of items used.
+  - `item_manufaturer`: Item manufacturer.
+  - `component_id`: Engine component id.
+  - `component_desc`: Engine component description.
+  - `done_date`: Date the job finished.
+  - `year`: Year of done date.
+  - `days`: Days since the item was last used for maintenance on the ship.
+
+You can load the data using
+
+```{r}
+path <- system.file("extdata/jobs.csv", package = "ds")
+dat <- read_csv(path)
+```
+
+Answer this assignment using the *ggplot2* package in *tidyverse* (you may need *dplyr* for preparing the datasets you want to plot).
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+   group_by(year, job_id) |>
+   summarise(ship = first(ship)) |>
+   ggplot(aes(x = year, fill = ship)) +
+   geom_bar() +
+   labs(title = "Total number of jobs",
+    x = "Year",
+    y = "Jobs",
+    fill = "Ship") +
+   theme(legend.position = "bottom")
+```
+
+Most jobs where done in 2018.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+   group_by(___) |>
+   summarise(ship = first(___)) |>
+   ggplot(aes(x = ___, fill = ___)) +
+   geom_bar() +
+   labs(title = "Total number of jobs",
+    x = "Year",
+    y = "Jobs",
+    fill = "Ship") +
+   theme(legend.position = "bottom")
+```
+:::
+
+(1) For each year and job id, identify the ship the job was done on. Hint: The `first` function may be used to select the first item within a group. Use this to create a visualization showing the number of maintenance jobs for each year with the following features:
+
+    * Bars are used for each year.
+    * Fill colors are used to identify the ship.
+    * Legends are put at the bottom of the plot.
+    * Informative figure title and axis titles are given.
+
+    Which year had the most jobs?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- dat |>
+   group_by(ship) |>
+   summarize(n = n_distinct(item_id)) |>
+   arrange(desc(n))
+res |>
+   ggplot(aes(x = reorder(ship, n), y = n)) +
+   geom_col() +
+   labs(title = "Number of unique items used",
+    x = "Ship",
+    y = "Items") +
+   theme(legend.position = "bottom")
+```
+
+Most items are used for `r res$ship[1]`.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+   group_by(___) |>
+   summarize(n = n_distinct(___)) |>
+   arrange(___)
+res |>
+   ggplot(aes(x = reorder(___), y = ___)) +
+   geom_col() +
+   labs(title = "Number of unique items used",
+    x = "Ship",
+    y = "Items") +
+   theme(legend.position = "bottom")
+```
+:::
+
+(2) Create a visualization showing the number of different items used for each ship with the following features:
+
+    * The numbers are shown using columns.
+    * Reorder the columns so they increase along the x-axis.
+    * Informative figure title and axis titles are given.
+
+    Which ship uses most items?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r, warning=FALSE}
+res <- dat |>
+   group_by(ship, done_date) |>
+   summarize(n = sum(item_quantity))
+res |>
+   ggplot(aes(x = done_date, y = n)) +
+   geom_col(linewidth = 1, color = "blue") +
+   facet_wrap(~ ship, scales = "free_y") +
+   labs(title = "Number of items used",
+    x = "Date",
+    y = "Items used")
+```
+
+On a specific date must items are used for Ship-12.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+   group_by(___) |>
+   summarize(n = sum(___))
+res |>
+   ggplot(aes(x = ___, y = ___)) +
+   geom_col(linewidth = 1, color = "blue") +
+   facet_wrap(~ ship, scales = "free_y") +
+   labs(title = "Number of items used",
+    x = "Date",
+    y = "Items used")
+```
+:::
+
+(3) Create a visualization showing the number of items used as a function of done date with the following features:
+
+    * The numbers are shown using columns with a fixed line width of 1 and a blue color.
+    * The plot is divided using `ship` (facet). Hint: You may use `scales = "free_y"`.
+    * Informative figure title and axis titles are given.
+
+    Which ship has most items used at a specific date?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- dat |>
+   filter(item_id %in% items)
+res |>
+   ggplot(aes(item_quantity, fill = item_name)) +
+   geom_density(bw = 1, alpha = 0.5) +
+   facet_wrap(~ year) +
+   labs(title = "Demand density",
+    x = "Demand",
+    y = "",
+    fill = "Item") +
+   theme(legend.position = "bottom")
+```
+
+It can be seen that over the years, the demand peak of the Piston Ring is higher that for the O-Ring, i.e. it seems to hold.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+res <- dat |>
+   filter(___)
+res |>
+   ggplot(aes(___, fill = ___)) +
+   geom_density(bw = 1, alpha = 0.5) +
+   facet_wrap(~ ___) +
+   labs(title = "Demand density",
+    x = "Demand",
+    y = "",
+    fill = "Item") +
+   theme(legend.position = "bottom")
+```
+:::
+
+(4) Consider two items with id:
+
+    ```{r}
+    items <- c("601.004.006", "601.026.128")
+    ```
+
+    Create a visualization showing the variation of demand (item quantity) of each item with the following features:
+
+    * A density is plotted for each item with a fixed bandwidth (`bw`) of 1 and transparency (`alpha`) of 0.5.
+    * Item name is used as fill.
+    * The plot is divided using `year` (facet).
+    * Informative figure title and axis titles are given.
+
+    Over the years, is it consistent that on average the demand of one of the items is higher than the other?
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+dat |>
+   filter(item_id %in% items) |>
+   ggplot(aes(y = days, x = item_id, fill = item_name)) +
+   geom_violin() +
+   labs(title = "Violin density",
+    x = "Item id",
+    y = "Days",
+    fill = "Item") +
+   theme(legend.position = "bottom")
+```
+
+Most often there are less than 100 days between a repeated usage of the item, but there can be over 600 days. The Piston Ring have in general a lower number of days in between than the O-Ring on average.
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r, eval=FALSE}
+dat |>
+   filter(___) |>
+   ggplot(aes(y = ___, x = ___, fill = ___)) +
+   geom_violin() +
+   labs(title = "Violin density",
+    x = "Item id",
+    y = "Days",
+    fill = "Item") +
+   theme(legend.position = "bottom")
+```
+:::
+
+(5) Consider two items with id:
+
+    ```{r}
+    items <- c("601.004.006", "601.026.128")
+    ```
+
+    Create a visualization showing the variation of days since last used for maintenance given an item with the following features:
+
+    * A violin is used to plot days since last used given an item.
+    * Item name is used as fill.
+    * Informative figure title and axis titles are given.
+
+    Comment on the plot.
+
+
+### Exercise (OneCom) {#sec-ex-r-onecom}
+
+Consider the case [OneCom](https://bss-osca.github.io/osca/cases/onecom-case.pdf) and read the introduction, Section 1 and Section 2. Next, read Section 5 and answer the questions. Data can be found at [GitHub](https://github.com/bss-osca/osca/tree/main/docs/cases/onecom-case-data) (download the raw files).
+
+When considering Question 4 assume that your forecast of demands for 2024 is found under assumptions:
+
+  - Sales equal demand except for the case mentioned in Question 3.
+  - The merger does not affect sales, i.e we can forecast demand for each company and the sum them.
+  - OneCom can increase sales next year since it has done it over the previous years. As a result, we assume that sales increase the same percentage for each region as from 2022 to 2023.
+  - Since there is no clear pattern for YFon, sales are assumed to be equal sales in 2023.
+  - Demand is rounded to millions.
+
+Moreover, give an answer to Question 5:
+
+  5) Discuss how assumptions and data validation may affect how the numbers in Table 1 is estimated. May this affect the result in redesigning the supply chain network given the merger in \autoref{sec:merger}? How can the challenges be addressed?
