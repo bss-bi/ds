@@ -1,0 +1,22 @@
+project:
+  type: book
+
+book:
+  title: "Data Science"
+  subtitle: "Course notes"
+  author: "Lars Relund Nielsen"
+  sidebar:
+    search: true
+  chapters:
+    - index.qmd
+
+format:
+  html:
+    theme: cosmo
+    number-sections: true
+    toc-depth: 2
+    code-fold: false
+
+execute:
+  echo: true
+  message: false

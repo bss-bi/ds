@@ -2,3 +2,13 @@
 .Rhistory
 .RData
 .Ruserdata
+/book/_book/
+/book/.quarto/
+.httr-oauth
+.DS_Store
+**temp
+**tmp
+Rprof.out
+**.bak
+*.bin
+tmp.pdf
