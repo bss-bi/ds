@@ -27,7 +27,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -37,6 +56,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./07_r-install.html" rel="next">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -47,7 +67,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-90cd6bd90bc8c7a045d177a2349253ac.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -77,6 +97,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
+<link rel="stylesheet" href="assets/style.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -88,7 +109,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Preface</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction to the course</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -116,7 +137,69 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Preface</span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction to the course</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">R</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07_r-install.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Setting up R</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08_r-workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">R basics and workflows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09_r-loops-cond.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Loops and conditionals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10_r-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Functions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11_r-tidyverse-intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Introduction to tidyverse and RMarkdown</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12_r-io.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Importing and exporting data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13_r-transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Transforming data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14_r-plot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data visualization using ggplot</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
   </div>
 </li>
     </ul>
@@ -129,7 +212,17 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul class="collapse">
-  <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a></li>
+  <li><a href="#sec-mod-intro" id="toc-sec-mod-intro" class="nav-link active" data-scroll-target="#sec-mod-intro"><span class="header-section-number">1</span> Introduction to the course</a>
+  <ul class="collapse">
+  <li><a href="#sec-lo-intro" id="toc-sec-lo-intro" class="nav-link" data-scroll-target="#sec-lo-intro"><span class="header-section-number">1.1</span> Learning outcomes</a></li>
+  <li><a href="#sec-purpose" id="toc-sec-purpose" class="nav-link" data-scroll-target="#sec-purpose"><span class="header-section-number">1.2</span> Purpose for the course</a></li>
+  <li><a href="#sec-r-vs-vba" id="toc-sec-r-vs-vba" class="nav-link" data-scroll-target="#sec-r-vs-vba"><span class="header-section-number">1.3</span> R vs Excel/VBA</a></li>
+  <li><a href="#sec-computer" id="toc-sec-computer" class="nav-link" data-scroll-target="#sec-computer"><span class="header-section-number">1.4</span> How a computer works</a></li>
+  <li><a href="#sec-organization" id="toc-sec-organization" class="nav-link" data-scroll-target="#sec-organization"><span class="header-section-number">1.5</span> How the notes are organized</a></li>
+  <li><a href="#sec-ack" id="toc-sec-ack" class="nav-link" data-scroll-target="#sec-ack"><span class="header-section-number">1.6</span> Acknowledgements</a></li>
+  <li><a href="#how-to-cite" id="toc-how-to-cite" class="nav-link" data-scroll-target="#how-to-cite"><span class="header-section-number">1.7</span> How to cite</a></li>
+  <li><a href="#sec-ex-intro" id="toc-sec-ex-intro" class="nav-link" data-scroll-target="#sec-ex-intro"><span class="header-section-number">1.8</span> Exercises</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -162,12 +255,188 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="preface" class="level1 unnumbered">
-<h1 class="unnumbered">Preface</h1>
-<p>This is a Quarto book.</p>
-<p>To learn more about Quarto books visit <a href="https://quarto.org/docs/books" class="uri">https://quarto.org/docs/books</a>.</p>
+<section id="sec-mod-intro" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Introduction to the course</h1>
+<p>This site contains course notes for the course “Data Science” held at <a href="https://bss.au.dk/en/">Aarhus BSS</a>. The notes contain teaching modules and exercises. The course is an introductory course at the <a href="https://masters.au.dk/operationsandsupplychainanalytics">Operations and Supply Chain Analytics programme</a> and intended to give knowledge about IT tools for Analytics. Expect the notes to be updated when the course runs. The date listed above is the last time the notes was updated. A set of <a href="https://bss-osca.github.io/tfa/slides/">slides</a> are also available.</p>
+<section id="sec-lo-intro" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="sec-lo-intro"><span class="header-section-number">1.1</span> Learning outcomes</h2>
+<p>By the end of this module, you are expected to:</p>
+<ul>
+<li>Memorize the purpose of the course.</li>
+<li>Describe what the term Business Analytics mean.</li>
+<li>Identify pros and cons of using Excel, VBA and R.</li>
+<li>Describe how a computer works.</li>
+<li>Describe what an algorithm is.</li>
+<li>Know how the course is organized.</li>
+</ul>
+<p>The learning outcomes relate to the <a href="https://bss-osca.github.io/tfa/lg-course.html#lg-course">overall learning goals</a> number 1, 3 and 5 of the course.</p>
+<!-- SOLO increasing: identify · memorise · name · do simple procedure · collect data · -->
+<!-- enumerate · describe · interpret · formulate · list · paraphrase · combine · do -->
+<!-- algorithms · compare · contrast · explain causes · analyse · relate · derive · -->
+<!-- evaluate · apply · argue · theorise · generalise · hypothesise · solve · reflect -->
+</section>
+<section id="sec-purpose" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-purpose"><span class="header-section-number">1.2</span> Purpose for the course</h2>
+<p>Since the amount of available data has increased extensively in many companies, there is a need for analysts with the ability to do tasks within Analytics. For instance, extract relevant data and perform valid quantitative analysis. Clearly, it is also important that the analyst can communicate the results of the analysis to their surroundings. This requires for the analyst to be particularly qualified in handling IT based tools beyond e.g.&nbsp;basic Excel.</p>
+<p>Business Analytics (BA) (or just Analytics) refers to the scientific process of transforming data into insight for making better decisions in business. BA can both be seen as the complete decision making process for solving a business problem and the creation of business value by integration of concepts, methods and data. As a process, it can be characterized by descriptive, predictive, and prescriptive model building using data sources. For a full definition see the <a href="https://bss-osca.github.io/tfa/ba.html#ba">original TFA appendix</a>.</p>
+<p>Within a Business Analytics (BA) framework the course focuses on giving you an introduction to programming, handeling data and doing descriptive analytics. Descriptive analytics categorizes, characterizes, consolidates, and classifies data. Examples are standard reporting and dashboards (key performance indicators (KPIs), what happened or is happening now?) and ad-hoc reporting (how many/often?). Descriptive analytics often serves as a first step in the successful application of predictive or prescriptive analytics. Predictive and prescriptive analytics are covered in other courses of the <a href="https://masters.au.dk/operationsandsupplychainanalytics">programme</a>.</p>
+<p>Analytics may be seen as a data driven process:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-process" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-process-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/process.png" class="img-fluid quarto-figure quarto-figure-center figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-process-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: Analytics as a data driven process.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>For doing data driven analytics you first must <strong>import</strong> your data. That is, take data from a database, file, web API etc. and transform it into a data frame/table. In general raw data may be messy and need to be structured in a <strong>tidy</strong> way. Tidying your data means storing it in a structured form suitable for analysis. In brief, when your data is <strong>tidy</strong>, each column is a variable, and each row is an observation. Tidy data is important because the consistent structure lets you focus your struggle on questions about the data. Once you have tidy data, a common first step is to <strong>transform</strong> it. Transformation includes narrowing in on observations of interest (e.g.&nbsp;only observations from a specific year or warehouse), creating new variables based on existing variables (e.g.&nbsp;the cost of using the machine that day given idle time). Together, tidying and transforming are called <strong>wrangling</strong>, because it can be a hard process to get your data in the right form.</p>
+<p>The next step is to do a simple <strong>exploration</strong> of you data such as calculating a set of summary statistics (like counts, means or KPIs). A good way to get an overview over your data is by <strong>visualization</strong>. A good visualisation will show you things that you did not expect, raise new questions about the data or confirm your hypothesis. A good visualization might also hint that you’re asking the wrong question, or you need to collect different data. Exploration and visualization are descriptive analytics and used to answer questions such as: What happened? How many, how often, where? Where exactly is the problem? What actions are needed? <strong>Models</strong> are complementary tools to visualization. Once you have made your questions sufficiently precise, you can use a model to answer them. A model is a description of a system using mathematical concepts and a simplification of the real system. That is, the results of a model are based on a set of assumptions. Models for statistical analysis, forecasting, system behavior are predictive analytics and answer questions like: Why is this happening? What if these trends continue? What will happen next? Models for prescriptive analytics use optimization and other decision modeling techniques to suggest decision options with the goal of improving business performance and answer questions like: What is the best that can happen?</p>
+<p>Exploration, visualization and modeling may be seen as different steps which can be used for <strong>analyzing</strong> the data and answer the overall questions. This course will focus on the two first steps.</p>
+<p>Given an analysis, <strong>communication</strong> is an absolutely critical part. It does not matter how well your models and visualization have led you to understand the data unless you can also communicate your results to decision makers.</p>
+<p>Note that analytics is not a one-way process, it is common that you several times have to tidy and transform your data, explore and visualize based on the results of a model, rerun the model based on feedback from the decision makers etc. Common connections are visualized using directed arrows in <a href="#fig-process" class="quarto-xref">Figure&nbsp;<span>1.1</span></a>.</p>
+<p>Surrounding the process is <strong>programming</strong>. Programming is the Swiss army knife you use during parts of the process. An introduction to programming is given using both VBA in Excel and the programming language and free software environment <a href="https://www.r-project.org">R</a>. Programming focus on writing algorithms. An <strong>algorithm</strong> is a finite sequence of well-defined instructions to solve a specific problem or to perform a computation. That is, we use a programming language to program an algorithm that solves a specific task, e.g.&nbsp;find the best route, sort words, make a plot, etc.</p>
+</section>
+<section id="sec-r-vs-vba" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="sec-r-vs-vba"><span class="header-section-number">1.3</span> R vs Excel/VBA</h2>
+<p>This course gives you an introduction to programming using both VBA and R. The two programming languages are different and here are some comparisons:</p>
+<p><strong>Excel</strong></p>
+<p>Pros:</p>
+<ul>
+<li>Initial learning curve is quite minimal.</li>
+<li>Analysis can be done via point-and-click.</li>
+<li>Useful for fast analysis (you can change a cell and see effects on other cells, plots etc.)</li>
+<li>It is not exceedingly hard to make basic graphs and charts.</li>
+<li>Data can be stored inside the sheets.</li>
+</ul>
+<p>Cons:</p>
+<ul>
+<li>The mixture of data entries, analysis, and visualization makes it easy to confuse cells that contain raw data from those that are the product of analysis.</li>
+<li>The analysis directly manipulates the only copy of the raw data.</li>
+<li>Using mouse clicks means that a mistaken click or drag action can lead to errors or the overwriting of data.</li>
+<li>Do not handle non-tabular data well.</li>
+</ul>
+<p><strong>VBA</strong></p>
+<p>VBA is a <a href="https://en.wikipedia.org/wiki/Compiled_language">compiled language</a> implemented using compilers (translators that generate machine code from source code). That is, code need to be compiled first before running it.</p>
+<p>Pros:</p>
+<ul>
+<li>Can be used inside MS Office applications e.g.&nbsp;Excel.</li>
+<li>Already contained in Excel, i.e.&nbsp;if you have Excel installed you can start coding.</li>
+<li>The VBA code is stored within the spreadsheet, allowing any user with access to the spreadsheet to easily run the code.</li>
+<li>VBA is easy to learn. Especially if you are already experienced in Excel.</li>
+<li>Good for automating tasks in Excel.</li>
+<li>Still used in many companies.</li>
+</ul>
+<p>Cons:</p>
+<ul>
+<li>A programming language, meaning the initial learning curve is steeper.</li>
+<li>It will take you some time to become familiar with the interface and master the various functions.</li>
+<li>Since a compiled language, compiling code may take time.</li>
+<li>Powerful inside Excel but other programming languages are better to learn for general tasks.</li>
+<li>An old programming language (Microsoft stopped investing in VBA in 2008).</li>
+</ul>
+<p><strong>R</strong></p>
+<p>R is an <a href="https://en.wikipedia.org/wiki/Interpreter_(computing)">interpreted language</a> with step-by-step execution of source code (no pre-runtime translation takes place) from the command line or using a script file.</p>
+<p>Pros:</p>
+<ul>
+<li>There is a clear division between data entry and analysis. You import the data, create an object that is a copy of the raw data and do manipulations on this copy. That is, the original data are never altered in any way and there is no way to mess up the raw data.</li>
+<li>Manipulating a copy of the data enables you to experiment. A line of code that fails to produce the expected result can be tweaked and rerun.</li>
+<li>All manipulations can be done in code.</li>
+<li>The process of analysis are easily reproduced by the code. That is, the use of code for data analysis enables the creation of more reproducible research.</li>
+<li>With code all analysis is documented instead of being hidden behind mouse clicks.</li>
+<li>Saving analysis in code has the immediate benefit that it can be easily rerun anytime that new data is added or the code can also be applied to a completely new data set.</li>
+<li>Free and with a large community that promotes sharing of libraries for data analysis.</li>
+<li>Can produce complex and advanced data visualizations.</li>
+</ul>
+<p>Cons:</p>
+<ul>
+<li>R is a programming language, meaning the initial learning curve is steeper.</li>
+<li>It will take you some time to become familiar with the interface and master the various functions.</li>
+</ul>
+</section>
+<section id="sec-computer" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="sec-computer"><span class="header-section-number">1.4</span> How a computer works</h2>
+<p>As a prerequisite for this course you need some basic knowledge about what a computer is. Have a look at these <a href="https://www.cs.princeton.edu/courses/archive/fall11/cos109/02inside.pdf">slides</a> and this <a href="https://youtu.be/p3q5zWCw8J4">video</a>.</p>
+</section>
+<section id="sec-organization" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="sec-organization"><span class="header-section-number">1.5</span> How the notes are organized</h2>
+<p>Module <a href="#sec-mod-intro" class="quarto-xref"><span>Chapter 1</span></a> (this module) gives a short introduction to the course. The course notes consists of different parts each containing teaching modules about specific topics:</p>
+<ul>
+<li><p><a href="https://bss-osca.github.io/tfa/mod-vba-intro.html#mod-vba-intro">Part I</a> consider tools for analytics using VBA in Excel (mainly programming). Module <a href="https://bss-osca.github.io/tfa/mod-vba-intro.html#mod-vba-intro">original TFA section</a> gives you an introduction to VBA so you can get started programming. In Module <a href="https://bss-osca.github.io/tfa/mod-vba-loops-cond.html#mod-vba-loops-cond">original TFA section</a> loop and conditional statements are introduced and Module <a href="https://bss-osca.github.io/tfa/mod-vba-procedures.html#mod-vba-procedures">original TFA section</a> focus on how to make procedures. Next, we consider advanced data types and usage in Module <a href="https://bss-osca.github.io/tfa/mod-vba-datatypes.html#mod-vba-datatypes">original TFA section</a>. Finally, Module <a href="https://bss-osca.github.io/tfa/mod-vba-random-numbers.html#mod-vba-random-numbers">original TFA section</a> considers generation of random numbers in VBA and how they can be used for simulation.</p></li>
+<li><p><a href="./07_r-install.html#sec-mod-r-install">Part II</a> consider tools for analytics using R. Module <a href="07_r-install.html" class="quarto-xref"><span>Chapter 2</span></a> give advices on how to install R on your laptop. An introduction to R is given in Module <a href="08_r-workflow.html" class="quarto-xref"><span>Chapter 3</span></a>. Loops and conditionals are covered in Module <a href="09_r-loops-cond.html" class="quarto-xref"><span>Chapter 4</span></a>. Module <a href="10_r-functions.html" class="quarto-xref"><span>Chapter 5</span></a> cover how to create functions in R. A introduction to the tidyverse packages are given in Module <a href="11_r-tidyverse-intro.html" class="quarto-xref"><span>Chapter 6</span></a> which also consider how to write reproducible reports. Importing and exporting data are considered in Module <a href="12_r-io.html" class="quarto-xref"><span>Chapter 7</span></a>. In Module <a href="13_r-transform.html" class="quarto-xref"><span>Chapter 8</span></a> ways to transform data is given. Finally, Module <a href="14_r-plot.html" class="quarto-xref"><span>Chapter 9</span></a> look at data visualization in R.</p></li>
+<li><p><a href="https://bss-osca.github.io/tfa/mod-r-dist-fit.html#mod-r-dist-fit">Part III</a> Provides you with some extra topics in R that might be handy when you e.g.&nbsp;write your master thesis. This part is NOT part of syllabus.</p></li>
+</ul>
+<p><!-- * [Part VII](11_r-tidyverse-intro.qmd#sec-mod-r-tidyverse-intro) the focus is on import/export, tidy and transformation of data. Module @sec-mod-r-tidyverse-intro first gives you an introduction to the [tidyverse][tidyverse-main-page] packages and introduces you to literal programming using R Markdown. Next, Module @sec-mod-r-io shows you how to export and import data. Finally, Module @sec-mod-r-transform focuses on transformation of data. --> <!-- * [Part VIII](14_r-plot.qmd#sec-mod-r-plot) considers visualization of data in R (Module @sec-mod-r-plot). --> <!-- * [Part IX](#mod-project) presents the mandatory R project. --> <!-- * [Part X](https://bss-osca.github.io/tfa/mod-r-maps.html#mod-r-maps) contains extra modules useful when coding in R.  --></p>
+<p>The appendix contains different modules that may be helpful for you including hints on <a href="https://bss-osca.github.io/tfa/groups.html#groups">how to work in groups</a>, <a href="https://bss-osca.github.io/tfa/help.html#help">how to get help</a> if you are stuck and <a href="https://bss-osca.github.io/tfa/annotate.html#annotate">how to annotate</a> the course notes.</p>
+</section>
+<section id="sec-ack" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="sec-ack"><span class="header-section-number">1.6</span> Acknowledgements</h2>
+<p>Some of the materials in these notes are taken from various places</p>
+<ul>
+<li>The bookdown skeleton and some notes are based on the <a href="https://stat545.com">Stat545</a> course.</li>
+<li>Some parts in Module <a href="#sec-mod-intro" class="quarto-xref"><span>Chapter 1</span></a> are inspired by <a href="https://r4ds.had.co.nz/introduction.html">Chapter 1</a> in <span class="citation" data-cites="r4ds">Wickham (<a href="references.html#ref-r4ds" role="doc-biblioref">2017</a>)</span>.</li>
+<li>The VBA modules are inspired by the book <span class="citation" data-cites="vba-book">Wøhlk (<a href="references.html#ref-vba-book" role="doc-biblioref">2010</a>)</span>. This also holds for some of the exercises.</li>
+<li>Module <a href="07_r-install.html" class="quarto-xref"><span>Chapter 2</span></a> is inspired by <a href="https://stat545.com/block000_r-rstudio-install.html">Chapter 1</a> in <span class="citation" data-cites="stat545">Bryan (<a href="references.html#ref-stat545" role="doc-biblioref">2017</a>)</span>.</li>
+<li>Module <a href="08_r-workflow.html" class="quarto-xref"><span>Chapter 3</span></a> is using some text and images from <a href="https://moderndive.netlify.app/1-getting-started.html">Chapter 1</a> in <span class="citation" data-cites="moderndrive">Ismay and Kim (<a href="references.html#ref-moderndrive" role="doc-biblioref">2020</a>)</span> and <a href="https://stat545.com/block002_hello-r-workspace-wd-project.html">Chapter 2</a> in <span class="citation" data-cites="stat545">Bryan (<a href="references.html#ref-stat545" role="doc-biblioref">2017</a>)</span>. A few exercises are inspired by <a href="https://rafalab.github.io/dsbook/r-basics.html">Chapter 2</a> in <span class="citation" data-cites="dsbook">Irizarry (<a href="references.html#ref-dsbook" role="doc-biblioref">2020</a>)</span>.</li>
+<li>Notes about git and GitHub in the appendix are based on <span class="citation" data-cites="hgit">Bryan et al. (<a href="references.html#ref-hgit" role="doc-biblioref">2020</a>)</span>.</li>
+<li>Exercise <a href="13_r-transform.html#sec-ex-gapminder1" class="quarto-xref"><span>Section 8.5.1</span></a> is a revision of Chapters 6-7 in <span class="citation" data-cites="stat545">Bryan (<a href="references.html#ref-stat545" role="doc-biblioref">2017</a>)</span>.</li>
+<li>Exercise <a href="13_r-transform.html#sec-ex-babynames1" class="quarto-xref"><span>Section 8.5.2</span></a> is a revision of <a href="https://github.com/rstudio-education/welcome-to-the-tidyverse/blob/master/03-Transform/03-Transform-Exercises.Rmd">Session 3</a> in the <a href="https://github.com/rstudio-education/welcome-to-the-tidyverse">Welcome to the tidyverse</a> course.</li>
+<li>Exercise <a href="14_r-plot.html#sec-ex-gapminder2" class="quarto-xref"><span>Section 9.6.1</span></a> is a revision of <a href="https://rafalab.github.io/dsbook/gapminder.html">Chapter 9</a> in <span class="citation" data-cites="dsbook">Irizarry (<a href="references.html#ref-dsbook" role="doc-biblioref">2020</a>)</span>.</li>
+<li>Exercise <a href="14_r-plot.html#sec-ex-covid19" class="quarto-xref"><span>Section 9.6.3</span></a> is inspired by the COVID19 application <a href="https://raw.githubusercontent.com/rstudio-education/datascience-box/master/course-materials/application-exercises/ae-01b-covid/covid.Rmd">exercise</a> at the <a href="https://github.com/rstudio-education/datascience-box">data science in a box</a> course.</li>
+<li>Exercise <a href="14_r-plot.html#sec-ex-lego" class="quarto-xref"><span>Section 9.6.4</span></a> is inspired by the Lego homework <a href="https://github.com/rstudio-education/datascience-box/blob/master/course-materials/hw-instructions/hw-04/hw-04-legos-instructors.Rmd">exercise</a> at the <a href="https://github.com/rstudio-education/datascience-box">data science in a box</a> course.</li>
+<li>Exercise <a href="13_r-transform.html#sec-ex-fish" class="quarto-xref"><span>Section 8.5.4</span></a> is inspired by the Fisheries application <a href="https://github.com/rstudio-education/datascience-box/blob/master/course-materials/application-exercises/ae-05-fisheries-datajoins/fisheries.Rmd">exercise</a> at the <a href="https://github.com/rstudio-education/datascience-box">data science in a box</a> course.</li>
+</ul>
+<p>I would like to thank all for their inspiration. Also thanks to Solveig for proofreading the draft.</p>
+<p>This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+</section>
+<section id="how-to-cite" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="how-to-cite"><span class="header-section-number">1.7</span> How to cite</h2>
+<p>You can cite these notes using <span class="citation" data-cites="tfa">Nielsen (<a href="references.html#ref-tfa" role="doc-biblioref">2024</a>)</span> (follow the link to see how it is cited).</p>
+</section>
+<section id="sec-ex-intro" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="sec-ex-intro"><span class="header-section-number">1.8</span> Exercises</h2>
+<section id="sec-ex-annotate" class="level3" data-number="1.8.1">
+<h3 data-number="1.8.1" class="anchored" data-anchor-id="sec-ex-annotate"><span class="header-section-number">1.8.1</span> Exercise - How to annotate</h3>
+<p>The online course notes can be annotated using <a href="https://web.hypothes.is/">hypothes.is</a>. You can create both private and public annotations. Collaborative annotation helps people connect to each other and what they’re reading, even when they’re keeping their distance. You may also use public notes to help indicate spell errors, unclear content etc. in the notes.</p>
+<!-- <img src="img/annotate.png" align="right" alt="Hypothes.is icons" title="Hypothes.is icons" style = "float: right; margin: 0 0 0 15px;"> -->
+<ol type="1">
+<li>Sign-up at <a href="https://web.hypothes.is/">hypothes.is</a>. If you are using Chrome you may also install the <a href="https://chrome.google.com/webstore/detail/hypothesis-web-pdf-annota/bjfhmglciegochdpefhhlphglcehbmek">Chrome extension</a>.</li>
+<li>Go back to this page and login in the upper right corner (there should be some icons e.g.&nbsp;<code>&lt;</code>).</li>
+<li>Select some text and try to annotate it using both a private and public annotation (you may delete it again afterwards).</li>
+<li>Go to the <a href="https://bss-osca.github.io/tfa/slides/01_intro-slides.html#9">slides for this module</a> and try to annotate the page with a private comment.</li>
+</ol>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-stat545" class="csl-entry" role="listitem">
+Bryan, J. 2017. <em>STAT 545 - Data Wrangling, Exploration, and Analysis with r</em>. <a href="https://stat545.com/">https://stat545.com/</a>.
+</div>
+<div id="ref-hgit" class="csl-entry" role="listitem">
+Bryan, J., the STAT 545 TAs, and J. Hester. 2020. <em>Happy Git and GitHub for the useR</em>. <a href="https://happygitwithr.com/">https://happygitwithr.com/</a>.
+</div>
+<div id="ref-dsbook" class="csl-entry" role="listitem">
+Irizarry, R. A. 2020. <em>Introduction to Data Science - Data Analysis and Prediction Algorithms with r</em>. <a href="https://rafalab.github.io/dsbook/">https://rafalab.github.io/dsbook/</a>.
+</div>
+<div id="ref-moderndrive" class="csl-entry" role="listitem">
+Ismay, C., and A. Y. Kim. 2020. <em>Statistical Inference via Data Science</em>. ModernDrive. <a href="https://moderndive.netlify.app/">https://moderndive.netlify.app/</a>.
+</div>
+<div id="ref-tfa" class="csl-entry" role="listitem">
+Nielsen, L. R. 2024. <em>Tools for Analytics - Course Notes</em>. <a href="https://bss-osca.github.io/tfa/">https://bss-osca.github.io/tfa/</a>.
+</div>
+<div id="ref-r4ds" class="csl-entry" role="listitem">
+Wickham, H. 2017. <em>R for Data Science</em>. O’Reilly. <a href="https://r4ds.had.co.nz/">https://r4ds.had.co.nz/</a>.
+</div>
+<div id="ref-vba-book" class="csl-entry" role="listitem">
+Wøhlk, S. 2010. <em>VBA Programming in Business Economics</em>. DJØF Publishing.
+</div>
+</div>
+</section>
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -647,6 +916,15 @@ ul.task-list li input[type="checkbox"] {
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./07_r-install.html" class="pagination-link" aria-label="Setting up R">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Setting up R</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 
 
