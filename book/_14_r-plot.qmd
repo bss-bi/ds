@@ -7,7 +7,8 @@ source("setup.R")
 
 {{< include _links.md >}}
 
-```{r, include=FALSE}
+```{r}
+#| include: false
 module_number_prefix <- "14"
 module_number <- as.numeric(module_number_prefix)
 module_name <- "r-plot"
@@ -32,7 +33,7 @@ By the end of this module, you are expected to:
 * Combine multiple plots into a single graphic.
 * Save plots as variables and different image files.
 
-The learning outcomes relate to the [overall learning goals](https://bss-osca.github.io/tfa/lg-course.html#lg-course) number 7, 11-14 and 18 of the course.
+This module contributes to the [course learning goals](99_f_learning-goals.qmd#sec-lg-course) [8](99_f_learning-goals.qmd#sec-lg-8), [11](99_f_learning-goals.qmd#sec-lg-11) and [12](99_f_learning-goals.qmd#sec-lg-12).
 
 <!-- SOLO increasing: identify · memorise · name · do simple procedure · collect data · -->
 <!-- enumerate · describe · interpret · formulate · list · paraphrase · combine · do -->
@@ -56,7 +57,8 @@ You can combine separate ggplots into the same graphic using the _patchwork_ pac
 
 The usage is simple. Plots in two rows:
 
-```{r, include=FALSE}
+```{r}
+#| include: false
 dev.off()
 ```
 
@@ -71,7 +73,8 @@ p1 + p2
 The package provides rich support for arbitrarily complex layouts. Code for nesting three
 plots on top of a third:
 
-```{r, message=FALSE}
+```{r}
+#| message: false
 p3 <- ggplot(mtcars) + geom_smooth(aes(disp, qsec))
 p4 <- ggplot(mtcars) + geom_bar(aes(carb))
 (p1 | p2 | p3) /
@@ -120,7 +123,8 @@ dev.off()        # close device
 
 If you use LaTeX you may use the _tikzDevice_ package to save plots as TikZ.
 
-```{r, include=FALSE}
+```{r}
+#| include: false
 unlink(c("test1.png", "test2.png", "test3.png", "test1.pdf"))
 ```
 
@@ -144,7 +148,8 @@ unlink(c("test1.png", "test2.png", "test3.png", "test1.pdf"))
 * The 'Data visualization with ggplot2' cheatsheet is very useful. Find the newest version in RStudio **Help > Cheatsheets**.
 * A good place to see examples are on the [main reference page](https://ggplot2.tidyverse.org/reference/index.html). Follow the link to the function of interest and have a look at the examples.
 
-```{r, echo=FALSE}
+```{r}
+#| echo: false
 link_slide_file_text(module_number_prefix, module_name)
 ```
 
@@ -155,7 +160,7 @@ link_slide_file_text(module_number_prefix, module_name)
 
 ### Exercise (gapminder) {#sec-ex-gapminder2}
 
-Use the *exercise R Markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 In this exercise, we will demonstrate how relatively simple ggplot2 code can create insightful and aesthetically pleasing plots. As motivation we will create plots that help us better understand trends in world health and economics.
 
@@ -166,7 +171,10 @@ In this exercise, we will demonstrate how relatively simple ggplot2 code can cre
 
 To answer these questions, we will be using the `gapminder` dataset provided in the dslabs package. This dataset was created using a number of spreadsheets available from the Gapminder Foundation. You can access the table like this:
 
-```{r load libraries, message=FALSE, echo=TRUE}
+```{r}
+#| label: "load libraries"
+#| message: false
+#| echo: true
 library(tidyverse)
 library(dslabs)
 data(gapminder)
@@ -185,7 +193,8 @@ When answering these questions without data, the non-European countries are typi
 
 To answer these questions __with data__, we can use __dplyr__. For example, for the first comparison we see that:
 
-```{r, message=FALSE}
+```{r}
+#| message: false
 gapminder |>
   filter(year == 2015 & country %in% c("Sri Lanka","Turkey")) |>
   select(country, infant_mortality)
@@ -193,7 +202,8 @@ gapminder |>
 Turkey has the higher infant mortality rate.
 
 We can use this code on all comparisons and find the following:
-```{r, echo = FALSE}
+```{r}
+#| echo: false
 comp_table <- tibble(comparison = rep(1:5, each = 2),
            country = c("Sri Lanka", "Turkey", "Poland", "South Korea", "Malaysia", "Russia", "Pakistan","Vietnam","Thailand","South Africa"))
 
@@ -205,9 +215,12 @@ tmp <- gapminder |>
 tab <- inner_join(comp_table, tmp, by = "country") |> select(-comparison)
 
 tmp <- bind_cols(slice(tab,seq(1,9,2)), slice(tab,seq(2,10,2)))
-names(tmp) <- c("country", "infant mortality", "country", "infant mortality")
+names(tmp) <- c("country_1", "infant_mortality_1", "country_2", "infant_mortality_2")
 
-knitr::kable(tmp, "html") |>
+knitr::kable(
+  tmp, "html",
+  col.names = c("country", "infant mortality", "country", "infant mortality")
+) |>
     kableExtra::kable_styling(bootstrap_options = "striped", full_width = FALSE)
 
 ```
@@ -235,7 +248,8 @@ Most points fall into two distinct categories:
 :::
 
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 filter(gapminder, year == ___) |>
   ggplot( aes(___, ___, color = ___)) +
   geom_point()
@@ -258,7 +272,8 @@ This plot clearly shows that the majority of countries have moved from the _deve
 :::
 
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 filter(gapminder, ___ %in% c(1962, 2012)) |>
   ggplot(aes(___, ___, col = ___)) +
   geom_point() +
@@ -285,7 +300,8 @@ The plot clearly shows how most Asian countries have improved at a much faster r
 :::
 
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 gapminder |>
   filter(year %in% ___ & continent %in% ___) |>
   ggplot(aes(___)) +
@@ -303,7 +319,9 @@ gapminder |>
 
 The default choice of the range of the axes is important. When not using `facet`, this range is determined by the data shown in the plot. When using `facet`, this range is determined by the data shown in all plots and therefore kept fixed across plots. This makes comparisons across plots much easier. For example, in the above plot, we can see that life expectancy has increased and the fertility has decreased across most countries. We see this because the cloud of points moves. This is not the case if we adjust the scales:
 
-```{r, echo=FALSE, warning=FALSE}
+```{r}
+#| echo: false
+#| warning: false
 filter(gapminder, year%in%c(1962, 2012)) |>
   ggplot(aes(fertility, life_expectancy, col = continent)) +
   geom_point() +
@@ -323,7 +341,8 @@ gapminder |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 gapminder |>
   filter(___) |>
   ggplot(aes(___)) +
@@ -340,7 +359,9 @@ The visualizations above effectively illustrate that data no longer supports the
 
 Time series plots have time in the x-axis and an outcome or measurement of interest on the y-axis. For example, here is a trend plot of United States fertility rates:
 
-```{r fertility-time-series-plot-points, warning=FALSE}
+```{r}
+#| label: "fertility-time-series-plot-points"
+#| warning: false
 gapminder |>
   filter(country == "United States") |>
   ggplot(aes(year, fertility)) +
@@ -376,7 +397,8 @@ The plot clearly shows how South Korea's fertility rate dropped drastically duri
 :::
 
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 gapminder |> filter(country %in% ___) |>
   ggplot(aes(year, fertility, col = ___)) +
   geom_line()
@@ -416,7 +438,8 @@ The GDP values are adjusted for inflation and represent current U.S. dollar, so 
 
 Here is a histogram of per day incomes from 1970:
 
-```{r dollars-per-day-distribution}
+```{r}
+#| label: "dollars-per-day-distribution"
 past_year <- 1970
 gapminder |>
   filter(year == past_year & !is.na(gdp)) |>
@@ -466,7 +489,8 @@ filter(gapminder, year == past_year) |>
 
 Here is the histogram of the transformed values:
 
-```{r population-histogram-log10}
+```{r}
+#| label: "population-histogram-log10"
 gapminder |>
   filter(year == past_year) |>
   ggplot(aes(log10(population))) +
@@ -529,7 +553,8 @@ The plot confirms the west vs the rest dichotomy.
 :::
 
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 gapminder |>
   filter(year == past_year & !is.na(gdp)) |>
   ggplot(aes(dollars_per_day)) +
@@ -556,7 +581,8 @@ gapminder |>
 :::
 
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 gapminder |>
   filter(year == past_year & !is.na(gdp)) |>
   ggplot(aes(group, dollars_per_day)) +
@@ -603,7 +629,8 @@ The income gap between rich and poor countries has narrowed considerably during 
 :::
 
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 gapminder |>
   filter(year %in% ___ & country %in% ___) |>
   ggplot(aes(dollars_per_day)) +
@@ -630,7 +657,8 @@ We now see that the rich countries have become a bit richer, but percentage-wise
 :::
 
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 gapminder |>
   filter(year %in% years & country %in% country_list) |>
   mutate(year = factor(___)) |>
@@ -648,7 +676,8 @@ gapminder |>
 The previous data exploration suggested that the income gap between rich and poor countries has narrowed considerably during the last 40 years.
 We used a series of histograms and boxplots to see this. Let us now shift to density plots. Let us start by noting that density plots for income distribution in `r past_year` and `r present_year` deliver the message that the gap is closing:
 
-```{r income-smooth-density-by-year}
+```{r}
+#| label: "income-smooth-density-by-year"
 gapminder |>
   filter(year %in% years & country %in% country_list) |>
   ggplot(aes(dollars_per_day)) +
@@ -659,7 +688,9 @@ gapminder |>
 
 In the `r past_year` plot, we see two clear modes: poor and rich countries. In `r present_year`, it appears that some of the poor countries have shifted towards the right, closing the gap.
 
-```{r, echo=FALSE, include=FALSE}
+```{r}
+#| echo: false
+#| include: false
 tmp <- gapminder |>
   filter(year == past_year & country %in% country_list) |>
   mutate(group = ifelse(group == "West", "West", "Developing")) |>
@@ -671,7 +702,8 @@ tmp <- gapminder |>
 
 The next message we need to convey is that the reason for this change in distribution is that several poor countries became richer, rather than some rich countries becoming poorer. To do this, we can assign a color to the groups we identified during data exploration.
 
-```{r income-smooth-density-by-year-west-v-developing}
+```{r}
+#| label: "income-smooth-density-by-year-west-v-developing"
 gapminder |>
   filter(year %in% years & country %in% country_list) |>
   ggplot(aes(dollars_per_day, fill = group)) +
@@ -683,7 +715,8 @@ gapminder |>
 Note the default is to have the area represented by each distribution add up to 1, regardless of the size of each group: the number of countries in the 'west' group is `r tmp[1,2]` and in the 'rest' group is `r tmp[1,1]`. We may use count on the y-axis instead:
 
 
-```{r income-smooth-density-counts}
+```{r}
+#| label: "income-smooth-density-counts"
 p <- gapminder |>
   filter(year %in% years & country %in% country_list) |>
   ggplot(aes(dollars_per_day, y = ..count.., fill = group)) +
@@ -728,7 +761,8 @@ We now see that the rich countries have become a bit richer, but percentage-wise
 :::
 
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 gapminder |>
   ggplot(aes(dollars_per_day, fill = group, weight = ___)) +
   scale_x_continuous(trans = "log2", limit = c(0.125, 300)) +
@@ -742,13 +776,14 @@ gapminder |>
 
 ### Exercise (profit) {#sec-ex-profit2}
 
-Use the *exercise R Markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 Consider the dataset profit (provided by the ds package) containing quarterly financial records for each costumer, product, etc.:
 
 ```{r}
 library(ds)
-profit <- read_csv(system.file("extdata", "profit.csv", package = "ds"))
+profit <- read_csv(system.file("extdata", "profit.csv", package = "ds")) |>
+  snake_case_columns()
 library(skimr)
 glimpse(profit)
 skim(profit)
@@ -763,7 +798,8 @@ profit <- profit |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 profit <- profit |>
   mutate(across(where(is.___), as.___))
 ```
@@ -775,17 +811,18 @@ a) Convert all character columns to factor columns.
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 profit |>
-  group_by(`Product Line`) |>
-  summarise(Profit = sum(Profit)) |>
-  ggplot(aes(x = `Product Line`, y = Profit)) +
+  group_by(product_line) |>
+  summarise(profit = sum(profit)) |>
+  ggplot(aes(x = product_line, y = profit)) +
   geom_col()
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 profit |>
   group_by(___) |>
-  summarise(Profit = sum(___)) |>
+  summarise(profit = sum(___)) |>
   ggplot(aes(x = ___, y = ___)) +
   geom_col()
 ```
@@ -797,28 +834,29 @@ b) Group by product line, calculate the total profit and plot profit for each pr
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 profit |>
-  group_by(`Product Line`) |>
-  summarise(Profit = sum(Profit)) |>
-  ggplot(aes(x = reorder(`Product Line`, Profit), y = Profit)) +
+  group_by(product_line) |>
+  summarise(profit = sum(profit)) |>
+  ggplot(aes(x = reorder(product_line, profit), y = profit)) +
   geom_col()
 
 # Alternatively you can reorder the data frame before calling ggplot
 profit |>
-  group_by(`Product Line`) |>
-  summarise(Profit = sum(Profit)) |>
-  arrange(Profit) |>
-  mutate(`Product Line` = factor(`Product Line`, levels = `Product Line`, ordered = TRUE)) |>
-  ggplot(aes(x = reorder(`Product Line`, Profit), y = Profit)) +
+  group_by(product_line) |>
+  summarise(profit = sum(profit)) |>
+  arrange(profit) |>
+  mutate(product_line = factor(product_line, levels = product_line, ordered = TRUE)) |>
+  ggplot(aes(x = reorder(product_line, profit), y = profit)) +
   geom_col() +
   labs(title = "Total profit for each product line")
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint 2"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 profit |>
-  group_by(`Product Line`) |>
-  summarise(Profit = sum(Profit)) |>
-  ggplot(aes(x = reorder(___), y = Profit)) +
+  group_by(product_line) |>
+  summarise(profit = sum(profit)) |>
+  ggplot(aes(x = reorder(___), y = profit)) +
   geom_col()
 ```
 :::
@@ -833,9 +871,9 @@ c) Plot profit for each product line where product line is reordered based on to
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 profit |>
-  group_by(`Product Line`) |>
-  summarise(Profit = sum(Profit)) |>
-  ggplot(aes(x = reorder(`Product Line`, Profit), y = Profit)) +
+  group_by(product_line) |>
+  summarise(profit = sum(profit)) |>
+  ggplot(aes(x = reorder(product_line, profit), y = profit)) +
   geom_col() +
   labs(title = "Total profit for each product line")
 ```
@@ -851,9 +889,9 @@ d) Add a title to the plot using `labs`.
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 profit |>
-  group_by(`Product Line`) |>
-  summarise(Profit = sum(Profit)) |>
-  ggplot(aes(x = reorder(`Product Line`, Profit), y = Profit)) +
+  group_by(product_line) |>
+  summarise(profit = sum(profit)) |>
+  ggplot(aes(x = reorder(product_line, profit), y = profit)) +
   geom_col() +
   labs(title = "Total profit for each product line") +
   xlab("Product line") +
@@ -871,17 +909,18 @@ e) Rotate the x-axis labels 90 degrees.
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 dat <- profit |>
-  group_by(`Product Line`) |>
-  summarise(Profit = sum(Profit))
-dat |> slice_min(Profit)
-dat |> slice_max(Profit)
+  group_by(product_line) |>
+  summarise(profit = sum(profit))
+dat |> slice_min(profit)
+dat |> slice_max(profit)
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat <- profit |>
-  group_by(`Product Line`) |>
-  summarise(Profit = sum(Profit))
+  group_by(product_line) |>
+  summarise(profit = sum(profit))
 dat |> slice_min(___)
 dat |> ___
 ```
@@ -894,11 +933,11 @@ f) Which product line is best and worst?
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 profit |>
-  group_by(`Product Line`, Quarter) |>
-  summarise(Profit = sum(Profit)) |>
-  ggplot(aes(x = reorder(`Product Line`, Profit), y = Profit)) +
+  group_by(product_line, quarter) |>
+  summarise(profit = sum(profit)) |>
+  ggplot(aes(x = reorder(product_line, profit), y = profit)) +
   geom_col() +
-  facet_grid(cols = vars(Quarter)) +
+  facet_grid(cols = vars(quarter)) +
   labs(title = "Total profit for each product line") +
   xlab("Product Line") +
   theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
@@ -907,11 +946,12 @@ profit |>
 Some product lines have quite different earnings in different quarters.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 profit |>
-  group_by(`Product Line`, ___) |>
-  summarise(Profit = sum(Profit)) |>
-  ggplot(aes(x = reorder(`Product Line`, Profit), y = Profit)) +
+  group_by(product_line, ___) |>
+  summarise(profit = sum(profit)) |>
+  ggplot(aes(x = reorder(product_line, profit), y = profit)) +
   geom_col() +
   facet_grid(cols = vars(___)) +
   labs(title = "Total profit for each product line") +
@@ -925,7 +965,7 @@ profit |>
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 profit |>
-  ggplot(aes(y = Profit, x = `Product Line`)) +
+  ggplot(aes(y = profit, x = product_line)) +
   geom_boxplot() +
   labs(title = "Profit for each product line") +
   theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
@@ -934,7 +974,8 @@ profit |>
 The profit varies more for three of the product lines.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 profit |>
   ggplot(aes(y = ___, x = ___)) +
   geom_boxplot() +
@@ -948,9 +989,9 @@ profit |>
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 profit |>
-  group_by(`Customer ID`) |>
-  summarise(Profit = sum(Profit)) |>
-  ggplot(aes(x = reorder(`Customer ID`, Profit), y = Profit)) +
+  group_by(customer_id) |>
+  summarise(profit = sum(profit)) |>
+  ggplot(aes(x = reorder(customer_id, profit), y = profit)) +
   geom_col() +
   labs(title = "Total profit for each customer") +
   theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
@@ -959,11 +1000,12 @@ profit |>
 Lowest and highest total profit is for PBI and WEM, respectively.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 profit |>
   group_by(___) |>
-  summarise(Profit = sum(___)) |>
-  ggplot(aes(x = reorder(___, ___), y = Profit)) +
+  summarise(profit = sum(___)) |>
+  ggplot(aes(x = reorder(___, ___), y = profit)) +
   geom_col() +
   labs(title = "Total profit for each customer") +
   theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
@@ -975,9 +1017,9 @@ profit |>
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 profit |>
-  group_by(`Customer ID`) |>
-  summarise(Profit = mean(Profit)) |>
-  ggplot(aes(x = reorder(`Customer ID`, Profit), y = Profit)) +
+  group_by(customer_id) |>
+  summarise(profit = mean(profit)) |>
+  ggplot(aes(x = reorder(customer_id, profit), y = profit)) +
   geom_col() +
   labs(title = "Mean profit for each customer") +
   theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
@@ -986,11 +1028,12 @@ profit |>
 Since the number of transactions are not the same, the order of customers will not be the same.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 profit |>
-  group_by(`Customer ID`) |>
-  summarise(Profit = ___) |>
-  ggplot(aes(x = reorder(`Customer ID`, Profit), y = Profit)) +
+  group_by(customer_id) |>
+  summarise(profit = ___) |>
+  ggplot(aes(x = reorder(customer_id, profit), y = profit)) +
   geom_col() +
   labs(title = "Mean profit for each customer") +
   theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
@@ -1001,11 +1044,12 @@ profit |>
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 profit |>
-  group_by(`Customer ID`) |>
-  summarise(ctr = n(), `Total Profit` = sum(Profit)) |>
-  ggplot(aes(x = reorder(`Customer ID`, `Total Profit`), y = ctr, fill = `Total Profit`)) +
+  group_by(customer_id) |>
+  summarise(ctr = n(), total_profit = sum(profit)) |>
+  ggplot(aes(x = reorder(customer_id, total_profit), y = ctr, fill = total_profit)) +
   geom_col() +
   labs(title = "Number of transactions (rows) for each customer") +
   xlab("Customer") + ylab("Transactions") +
@@ -1013,11 +1057,12 @@ profit |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 profit |>
-  group_by(`Customer ID`) |>
-  summarise(ctr = ___, `Total Profit` = sum(___)) |>
-  ggplot(aes(x = reorder(___, `Total Profit`), y = ctr, fill = ___)) +
+  group_by(customer_id) |>
+  summarise(ctr = ___, total_profit = sum(___)) |>
+  ggplot(aes(x = reorder(___, total_profit), y = ctr, fill = ___)) +
   geom_col() +
   labs(title = "Number of transactions (rows) for each customer") +
   xlab("Customer") + ylab("Transactions") +
@@ -1031,14 +1076,15 @@ profit |>
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 profit |>
-  ggplot(aes(y = Profit, x = `Customer ID`)) +
+  ggplot(aes(y = profit, x = customer_id)) +
   geom_boxplot() +
   labs(title = "Profit for each customer") +
   theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 profit |>
   ggplot(aes(y = ___, x = ___)) +
   geom_boxplot() +
@@ -1054,7 +1100,7 @@ profit |>
 
 ### Exercise (COVID-19) {#sec-ex-covid19}
 
-Use the *exercise R Markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 Countries around the world are responding to an outbreak of respiratory illness caused by a novel corona virus, COVID-19. The outbreak first started in Wuhan, China, but cases have been identified in a growing number of other locations internationally, including the United States. In this report we explore how the trajectory of the cumulative deaths in a number of countries.
 
@@ -1062,7 +1108,9 @@ The data come from the [**coronavirus** package](https://github.com/RamiKrispin/
 
 First load the following packages:
 
-```{r, warning=FALSE, message=FALSE}
+```{r}
+#| warning: false
+#| message: false
 library(tidyverse)
 library(lubridate)   # package for handling dates
 ```
@@ -1117,7 +1165,8 @@ dat |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint 2"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
   group_by(date, type) |>
   summarise(tot_cases = sum(tot_cases)) |> print() |>
@@ -1131,7 +1180,8 @@ dat |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint 1"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
   group_by(date, ___) |>
   summarise(tot_cases = sum(___))
@@ -1172,7 +1222,8 @@ dat |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint 2"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
   filter(type == "death", country %in% countries) |>
   ggplot(aes(x = ___,
@@ -1188,7 +1239,8 @@ dat |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint 1"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
   filter(type == "___", country %in% ___) |>
 ```
@@ -1228,7 +1280,8 @@ dat <- dat |>
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, warning=FALSE}
+```{r}
+#| warning: false
 dat |>
   filter(date >= max(coronavirus$date) - days(21), type == "confirmed") |>
   ggplot(aes(x = date, y = tot_cases_pop, fill = country)) +
@@ -1237,7 +1290,8 @@ dat |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint 2"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
   filter(date >= max(coronavirus$date) - days(21), type == ___) |>
   ggplot(aes(x = date, y = ___, fill = ___)) +
@@ -1245,7 +1299,8 @@ dat |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint 1"}
-```{r, warning=FALSE}
+```{r}
+#| warning: false
 # Find the date 21 days before the last observation in the snapshot
 max(coronavirus$date) - days(21)
 ```
@@ -1254,7 +1309,8 @@ max(coronavirus$date) - days(21)
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, warning=FALSE}
+```{r}
+#| warning: false
 dat |>
   filter(date >= max(coronavirus$date) - days(14), country == "Denmark", type == "confirmed") |>
   ggplot(aes(x = date, y = tot_cases_pop)) +
@@ -1262,7 +1318,8 @@ dat |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
   filter(date >= ___, country == ___, type == ___) |>
   ggplot(aes(x = date, y = tot_cases_pop)) +
@@ -1274,7 +1331,7 @@ dat |>
 
 ### Exercise (Lego and sales) {#sec-ex-lego}
 
-Use the *exercise R Markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 Consider (simulated) data of Lego sales in 2018 for a sample of customers who bought Legos in the U.S. The dataset is called `lego_sales`. You can find descriptions of each of the variables in the help file for the dataset, which you can access by running the dataset description in `ds-package/DATA-SOURCES.md` in your Console.
 
@@ -1327,7 +1384,7 @@ your visualization answers the question.
 
 *This exercise is a slightly modified version an exam assignment (exam 2021-A3).*
 
-Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 The dataset `companies`, in the `ds` package, lists approx. 1000 of the world's biggest companies, measured by sales, profits, assets and market value. The column/variables are:
 
@@ -1364,7 +1421,8 @@ companies |>
 Based on the plot, the lowest number of companies are in the _Trading companies_ category.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 companies |>
   count(___) |>
   ggplot(aes(x = reorder(___, -n), y = n)) +
@@ -1403,7 +1461,8 @@ companies |>
 Based on the plot the _Drugs & biotechnology_ product category gives the best profit.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 companies |>
   filter(category %in% c(___)) |>
   ggplot(aes(x = ___, y = ___, color = ___)) +
@@ -1459,7 +1518,8 @@ companies |>
 Given the plot above, it can be seen that the highest ratio with respect to the mean and the median is for _Banking_. However, the variation is also highest here.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 companies <- companies |>
   mutate(ratio = ___)
 
@@ -1485,7 +1545,8 @@ companies |>
 
 <!-- Q4 -->
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, warning=FALSE}
+```{r}
+#| warning: false
 continents <- read_csv(system.file("extdata/continents.csv", package = "ds"))
 companies |>
   left_join(continents) |>
@@ -1506,7 +1567,8 @@ companies |>
 By considering the trend lines for _Banking_, it seems that if compare companies with the same marketvalue, then companies in Europe have more assets.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 continents <- read_csv(system.file("extdata/continents.csv", package = "ds"))
 companies |>
   left_join(___) |>
@@ -1550,7 +1612,7 @@ companies |>
 
 *This exercise is a slightly modified version an exam assignment (reexam 2021-A3).*
 
-Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 The dataset `titanic`, given in the appendix, lists approx. 1300 passengers on Titanic. The column/variables are:
 
@@ -1593,7 +1655,8 @@ dat |>
 The main harbor was Southampton.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat <- dat |> mutate(harbor = case_when(
   embarked == "C" ~ "Cherbourg",
   embarked == "Q" ~ "Queenstown",
@@ -1632,7 +1695,8 @@ dat |>
 There where most people in their twenties.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
   ggplot(aes(x = ___)) +
   geom_histogram(binwidth = 2) +
@@ -1666,7 +1730,8 @@ dat |> ggplot(aes(x = age, y = fare, color = sex)) +
 Based on the trend lines females in general pays more than males.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |> ggplot(aes(x = ___, y = ___, color = ___)) +
   geom_point() +
   geom_smooth() +
@@ -1703,7 +1768,8 @@ dat |>
 Based on the plot most people survived at first classs.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
   ggplot(aes(x = ___, fill = as.logical(___))) +
   geom_bar(position="fill") +
@@ -1739,7 +1805,8 @@ dat <- dat |>
 Based on the plot the fare prices at B and C level are more or less the same.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat <- dat |>
   mutate(level = str_sub(cabin, 1, 1))
 
@@ -1762,7 +1829,7 @@ dat <- dat |>
 
 *This exercise is a slightly modified version an exam assignment (reexam 2022-A3).*
 
-Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 Consider COVID-19 data obtained from Our World in Data in the file `covid.csv`. The dataset contains data from different countries. Some of the columns/variables are:
 
@@ -1801,7 +1868,8 @@ dat |>
 The number of cases in July 2020 are low.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
    filter(___) |>
    ggplot(aes(y = ___, x = ___)) +
@@ -1841,7 +1909,8 @@ dat |>
 The highest relative number of deaths are for the United Kingdom.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
    group_by(___) |>
    mutate(total_deaths = cumsum(replace_na(deaths, 0))) |>
@@ -1890,7 +1959,8 @@ dat |>
 The plot showes that Denmark has the highest percentage of vaccinated people and the lowest gap between partly and full vaccinated.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
    filter(___) |>
    mutate(partly = ___,
@@ -1917,7 +1987,8 @@ dat |>
 
    Hint: If you calculated the two percentages in two new columns `partly` and `full`, then the values can be joined to one column using
 
-   ```{r, eval=FALSE}
+   ```{r}
+   #| eval: false
    dat |>
       pivot_longer(cols = c(partly, full))
    ```
@@ -1945,7 +2016,8 @@ dat |>
 In 2021 the mean value of the ICU patients was highest when considering October.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
    filter(___) |>
   ggplot(aes(y = ___)) +
@@ -1988,7 +2060,8 @@ dat |>
 Norway had the lowest number of deaths in 2021.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
    group_by(___) |>
    summarise(deaths = sum(___ , na.rm = TRUE)) |>
@@ -2015,13 +2088,14 @@ dat |>
 
 *This exercise is a slightly modified version an exam assignment (reexam 2022-A3).*
 
-Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 Answer this assignment using the *ggplot2* package in *tidyverse* (you might need dplyr for preparing the datasets you want to plot). We work with the dataset from Assignment 2 which can be read using:
 
 ```{r}
 library(tidyverse)
-dat <- read_csv(system.file("extdata/elections.csv", package = "ds"))
+dat <- read_csv(system.file("extdata/elections.csv", package = "ds")) |>
+  snake_case_columns()
 ```
 
 
@@ -2036,7 +2110,7 @@ dat <- read_csv(system.file("extdata/elections.csv", package = "ds"))
 ```{r}
 dat |>
   group_by(year, party) |>
-  summarise(votes = sum(validVotes)) |>
+  summarise(votes = sum(valid_votes)) |>
   ggplot(aes(y = votes, x = factor(year), fill = party)) +
   geom_col() +
   labs(title = "Total number of votes",
@@ -2048,7 +2122,8 @@ dat |>
 The lowest number of votes was in 2009.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
   group_by(___) |>
   summarise(votes = ___) |>
@@ -2075,10 +2150,10 @@ Which year had the lowest number of votes?
 ```{r}
 dat |>
   group_by(area) |>
-  summarize(electedWomen = sum(electedWomen), electedMen = sum(electedMen)) |>
-  mutate(electedWomenPct = electedWomen/(electedMen + electedWomen)) |>
-  filter(!is.na(electedWomenPct)) |>
-  ggplot(aes(x = reorder(area, electedWomenPct), y = electedWomenPct)) +
+  summarize(elected_women = sum(elected_women), elected_men = sum(elected_men)) |>
+  mutate(elected_women_pct = elected_women/(elected_men + elected_women)) |>
+  filter(!is.na(elected_women_pct)) |>
+  ggplot(aes(x = reorder(area, elected_women_pct), y = elected_women_pct)) +
   geom_col() +
   labs(title = "Relative number of elected women",
        x = "Municipality",
@@ -2090,12 +2165,13 @@ dat |>
 The lowest number elected is in Ærø and the highest is in Gentofte.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
   group_by(___) |>
   summarize(___) |>
-  mutate(electedWomenPct = ___) |>
-  filter(!is.na(electedWomenPct)) |>
+  mutate(elected_women_pct = ___) |>
+  filter(!is.na(elected_women_pct)) |>
   ggplot(aes(x = reorder(___), y = ___)) +
   geom_col() +
   labs(___) +
@@ -2121,7 +2197,7 @@ Which municipality has the lowest/highest percentage of women elected?
 ```{r}
 dat |>
   filter(area %in% c("Herning", "Copenhagen", "Aarhus"), party %in% c("Social Democratic Party", "Conservative Peoples Party", "Liberal Democratic Party")) |>
-  mutate(elected = electedMen + electedWomen) |>
+  mutate(elected = elected_men + elected_women) |>
   ggplot(aes(x = year, y = elected, color = party)) +
   geom_point() +
   geom_line() +
@@ -2137,10 +2213,11 @@ dat |>
 The trend for the Social Democratic Party in Copenhagen is decreasing over the years.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
   filter(area %in% c(___), party %in% c(___)) |>
-  mutate(elected = electedMen + electedWomen) |>
+  mutate(elected = elected_men + elected_women) |>
   ggplot(aes(___)) +
   geom_point() +
   geom_line() +
@@ -2165,10 +2242,10 @@ Consider the Social Democratic Party in Copenhagen. Based on the plot do the ele
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 dat |>
-  mutate(electedW = electedWomen/listedWomen) |>
+  mutate(elected_w = elected_women/listed_women) |>
   group_by(party, year) |>
-  summarize(electedW = mean(electedW, na.rm = T)) |>
-  ggplot(aes(x = reorder(party, electedW), y = electedW, fill = party)) +
+  summarize(elected_w = mean(elected_w, na.rm = T)) |>
+  ggplot(aes(x = reorder(party, elected_w), y = elected_w, fill = party)) +
   geom_col() +
   facet_grid(year ~ .) +
   labs(title = "Releative number of women elected compared to listed.",
@@ -2183,9 +2260,10 @@ dat |>
 For all years the Social Democratic Party has the highest number of the listed women elected.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
-  mutate(electedW = ___) |>
+  mutate(elected_w = ___) |>
   group_by(___) |>
   summarize(___) |>
   ggplot(aes(x = reorder(___), y = ___, fill = ___)) +
@@ -2209,7 +2287,7 @@ Which party seems to get the highest number of the listed women elected?
 ```{r}
 dat |>
   filter(area %in% c("Herning", "Copenhagen", "Aarhus")) |>
-  mutate(personal = personalVotes/validVotes) |>
+  mutate(personal = personal_votes/valid_votes) |>
     ggplot(aes(x = area, y = personal, fill = area)) +
     geom_boxplot() +
     labs(title = "Releative number of personal votes over all the election years.",
@@ -2222,7 +2300,8 @@ dat |>
 Based on the plot Herning has the highest median of personal votes.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
   filter(area %in% c(___)) |>
   mutate(personal = ___) |>
@@ -2243,7 +2322,7 @@ Which municipality has the highest median?
 
 *This exercise is a slightly modified version an exam assignment (reexam 2023-A2).*
 
-Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 Answer this assignment using the *ggplot2* package in *tidyverse* (you may need *dplyr* for preparing the datasets you want to plot).
 
@@ -2302,7 +2381,8 @@ dat |>
 Most orders are in 2018.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
    group_by(order_year, order_id) |>
    summarise(ship = first(___)) |>
@@ -2343,7 +2423,8 @@ res |>
 Most items are used for Ship-13.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
    group_by(ship) |>
    summarize(n = ___) |>
@@ -2366,7 +2447,8 @@ Which ship uses most items?
 * Informative figure title and axis titles are given.
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, warning=FALSE}
+```{r}
+#| warning: false
 res <- dat |>
    group_by(ship, order_date) |>
    summarize(n = sum(quantity))
@@ -2382,7 +2464,8 @@ res |>
 On a specific date must items are used for Ship-13.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
    group_by(___) |>
    summarize(n = ___)
@@ -2431,7 +2514,8 @@ dat |>
 If consider item 601.026.128 it can be seen that prices are very different. By considering item description it can be seen that the item is in fact not a single product, i.e we have a misclassification of item id!
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
    filter(item_id %in% items) |>
    group_by(item_id) |>
@@ -2467,7 +2551,8 @@ Create a visualization showing the cumulative relative total value as a function
 * Informative figure title and axis titles are given.
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, warning=FALSE}
+```{r}
+#| warning: false
 res1 <- dat |>
    mutate(val = price * quantity) |>
    group_by(item_id) |>
@@ -2498,7 +2583,8 @@ res1 |>
 Items in the A class (80% of value) are approx. 7% of the total items.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res1 <- dat |>
    mutate(val = ___) |>
    group_by(___) |>
@@ -2535,7 +2621,10 @@ You have as an analyst been asked to take over the analysis of the `nycflights13
 
 We consider the datasets available from the package `nycflights13` that contains information about every flight that departed from New York City in 2013.
 
-```{r, cache=FALSE, message=FALSE, include=FALSE}
+```{r}
+#| cache: false
+#| message: false
+#| include: false
 library(tidyverse)
 library(nycflights13)
 library(skimr)
@@ -2548,12 +2637,14 @@ library(lubridate)
 
 The datasets in the `nycflights13` package are:
 
-```{r, fig.align='center', echo=FALSE}
+```{r}
+#| fig-align: "center"
+#| echo: false
 res <- data(package = "nycflights13", verbose = T)
 res$results |>
   as_tibble() |>
-  select(Dataset = Item, Description = Title) |>
-  kable() |>
+  select(dataset = Item, description = Title) |>
+  kable(col.names = c("Dataset", "Description")) |>
   kable_styling(position = "center")
 ```
 
@@ -2588,7 +2679,8 @@ dat <- flights |>
 
 Let us first try to do some [mutating joins](13_r-transform.qmd#sec-r-transform-joins) and combine variables from multiple tables. In `flights` we have flight information with an abbreviation for carrier (`carrier`), and in `airlines` we have a mapping between abbreviations and full names (`name`). You can use a join to add the carrier names to the flight data:
 
-```{r, warning = FALSE}
+```{r}
+#| warning: false
 dat <- dat |>
   left_join(airlines) |>
   rename(carrier_name = name) |>
@@ -2649,7 +2741,8 @@ dat <- dat |>
 
 Consider the `weather` data set, which lists hourly meteorological data for LGA, JFK and EWR. We run `skim` to get an overview:
 
-```{r, warning=FALSE}
+```{r}
+#| warning: false
 skim(weather)
 ```
 
@@ -2736,7 +2829,8 @@ dat |>
 Most jobs where done in 2018.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
    group_by(___) |>
    summarise(ship = first(___)) |>
@@ -2778,7 +2872,8 @@ res |>
 Most items are used for `r res$ship[1]`.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
    group_by(___) |>
    summarize(n = n_distinct(___)) |>
@@ -2803,7 +2898,8 @@ res |>
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, warning=FALSE}
+```{r}
+#| warning: false
 res <- dat |>
    group_by(ship, done_date) |>
    summarize(n = sum(item_quantity))
@@ -2819,7 +2915,8 @@ res |>
 On a specific date must items are used for Ship-12.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
    group_by(___) |>
    summarize(n = sum(___))
@@ -2860,7 +2957,8 @@ res |>
 It can be seen that over the years, the demand peak of the Piston Ring is higher that for the O-Ring, i.e. it seems to hold.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
    filter(___)
 res |>
@@ -2907,7 +3005,8 @@ dat |>
 Most often there are less than 100 days between a repeated usage of the item, but there can be over 600 days. The Piston Ring have in general a lower number of days in between than the O-Ring on average.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
    filter(___) |>
    ggplot(aes(y = ___, x = ___, fill = ___)) +

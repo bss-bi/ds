@@ -1,26 +1,36 @@
 project:
   type: book
+  pre-render:
+    - Rscript ../scripts/publish-lecture-templates.R --stage
+  post-render:
+    - Rscript ../scripts/publish-lecture-templates.R
 
 book:
   title: "Data Science"
   subtitle: "Course notes"
-  author: "Lars Relund Nielsen"
+  author:
+    - Lars Relund Nielsen
+    - Lau Abild Holgersen
+    - Benjamin Dybro Liengaard
+  favicon: img/logo.png
   sidebar:
+    logo: img/logo.png
     search: true
   chapters:
     - index.qmd
-    - part: "R"
-      chapters:
-        - 07_r-install.qmd
-        - 08_r-workflow.qmd
-        - 09_r-loops-cond.qmd
-        - 10_r-functions.qmd
-        - 11_r-tidyverse-intro.qmd
-        - 12_r-io.qmd
-        - 13_r-transform.qmd
-        - 14_r-plot.qmd
+    - 01.qmd
+    - 02.qmd
+    - 03.qmd
     - references.qmd
-
+  appendices:
+    - 99-a-r-install.qmd
+    # - 99_a_groups.qmd
+    # - 99_b_annotate.qmd
+    # - 99_c_help.qmd
+    # - 99_d_coding-convention.qmd
+    # - 99_f_learning-goals.qmd
+    # - 99_g_business-analytics.qmd
+    # - 99_h_colophon.qmd
 bibliography: book.bib
 link-citations: true
 

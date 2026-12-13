@@ -5,7 +5,8 @@
 source("setup.R")
 ```
 
-```{r, include=FALSE}
+```{r}
+#| include: false
 module_number_prefix <- "08"
 module_number <- as.numeric(module_number_prefix)
 module_name <- "r-workflow"
@@ -28,14 +29,20 @@ By the end of this module, you are expected to have:
 * Finished your first course on DataCamp.
 * Solved your first exercises.
 
-The learning outcomes relate to the [overall learning goals](https://bss-osca.github.io/tfa/lg-course.html#lg-course) number 2, 5, 6, 8, 11, 13 and 15 of the course.
+This module contributes to the [course learning goals](99_f_learning-goals.qmd#sec-lg-course) [4](99_f_learning-goals.qmd#sec-lg-4) and [12](99_f_learning-goals.qmd#sec-lg-12).
 
 
 ## Working with R at the command line in RStudio
 
 R is a programming language and free software environment. The R language is widely used among statisticians and data miners for data analysis. To run R you need to install it on your laptop or use a cloud version. We will use R via RStudio. First time users often confuse the two. At its simplest, R is like a car's engine while RStudio is like a car's dashboard as illustrated in @fig-r-vs-rstudio-1.
 
-```{r fig-r-vs-rstudio-1, echo=FALSE, fig.align="center", fig.cap="Analogy of difference between R and RStudio.", out.width="95%", purl=FALSE}
+```{r}
+#| label: "fig-r-vs-rstudio-1"
+#| echo: false
+#| fig-align: "center"
+#| fig-cap: "Analogy of difference between R and RStudio."
+#| out-width: "95%"
+#| purl: false
 knitr::include_graphics("img/R_vs_RStudio_1.png")
 ```
 
@@ -66,13 +73,15 @@ Go into the Console, where we interact with the live R process.
 
 Make an assignment and then inspect the object you just created:
 
-```{r start_rbasics}
+```{r}
+#| label: "start_rbasics"
 x <- 3 * 4
 x
 ```
 
 All R statements where you create objects -- "assignments" -- have this form:
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 object_name <- value
 ```
 and in my head I hear, e.g., "x equals 12". You will make lots of assignments and the operator `<-` is a pain to type. Do not be lazy and use `=`, although it would work, because it will just sow confusion later. Instead, utilize RStudio's keyboard shortcut: Alt+- (the minus sign).
@@ -81,7 +90,7 @@ Note that RStudio automatically surrounds `<-` with spaces, which demonstrates a
 
 RStudio offers many handy [keyboard shortcuts][rstudio-key-shortcuts]. Also, check **Tools > Keyboard Shortcuts Help** which brings up a keyboard shortcut reference card.
 
-Object names cannot start with a digit and cannot contain certain other characters such as a comma or a space. You are advised to adopt a [coding convention](https://bss-osca.github.io/tfa/coding-convention.html#coding-convention); some use [snake case][wiki-snake-case] others use [camel case][wiki-camel-case]. Choose the naming convention you like best in your study group. But stick only to one of them.
+Object names cannot start with a digit and cannot contain certain other characters such as a comma or a space. You are advised to adopt a [coding convention](99_d_coding-convention.qmd#sec-coding-convention); some use [snake case][wiki-snake-case] others use [camel case][wiki-camel-case]. Choose the naming convention you like best in your study group. But stick only to one of them.
 
 ```
 this_is_snake_case   # note you do not use capital letters here
@@ -97,7 +106,9 @@ To inspect this, try out RStudio's completion facility: type the first few chara
 
 In VBA you have procedures and functions. In R we only use functions which always return an object. R has a mind-blowing collection of built-in functions that are accessed like so:
 
-```{r, eval = FALSE, tidy = FALSE}
+```{r}
+#| eval: false
+#| tidy: false
 function_name(arg1 = val1, arg2 = val2, ...)
 ```
 
@@ -111,7 +122,8 @@ seq(1, 10)
 
 The above also demonstrates something about how R resolves function arguments. Type seq and press F1 or type:
 
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 ?seq
 ```
 
@@ -148,7 +160,8 @@ rm(yo)
 
 To remove everything:
 
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 rm(list = ls())
 ```
 
@@ -236,7 +249,9 @@ R Markdown provides an easy way to produce a rich, fully-documented reproducible
 
 R code can be stored in a script file with file suffix `.R`. A script file contains a line for each R command to run (think of each line as a command added to the console). Create a new script file **File > New File > R Script**. Let us add some R code to the file:
 
-```{r script, eval=FALSE}
+```{r}
+#| label: "script"
+#| eval: false
 # this is a comment
 a <- 2
 b <- -3
@@ -340,11 +355,14 @@ The interactive DataCamp course gave an introduction to some basic programming c
 A *pipe* (`|>`) sends the result of the left side of the pipe to be the first argument of the function on the right side of the pipe. Use pipes if you have many intermediate assignment operations.
 
 
-```{r end_rbasics, include = FALSE}
+```{r}
+#| label: "end_rbasics"
+#| include: false
 unlink(c("avg_x.txt", "toy_line_plot.pdf"))
 ```
 
-```{r, echo=FALSE}
+```{r}
+#| echo: false
 link_slide_file_text(module_number_prefix, module_name)
 ```
 
@@ -359,7 +377,7 @@ _You are not expected to start solving this exercise before you meet in your gro
 
 You have all been allocated into groups. During the course, you are expected to solve the R exercises in these groups. Before you start, it is a good idea to agree on a set of group rules:
 
-   1) It is a good idea to have a shared place for your code. Have a look at the section [Working in groups](https://bss-osca.github.io/tfa/groups.html#groups) and decide on a place to share your code.
+   1) It is a good idea to have a shared place for your code. Have a look at the section [Working in groups](99_a_groups.qmd#sec-groups) and decide on a place to share your code.
    2) Create a shared folder where you can share your projects.
    3) Agree on a coding convention.
 
@@ -400,7 +418,8 @@ You have all been allocated into groups. During the course, you are expected to 
 
 The pipe `|>` can be used to perform operations sequentially without having to define intermediate objects (Ctrl+Shift+M). Have a look at the dataset `mtcars`:
 
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 head(mtcars)
 ?mtcars
 ```
@@ -421,7 +440,8 @@ mtcars |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 mtcars |>
    select(___, ___, ___, ___)
 ```
@@ -438,7 +458,8 @@ mtcars |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 mtcars |>
    select(mpg, hp, am, gear) |>
    filter(___, ___)
@@ -456,7 +477,8 @@ mtcars |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 mtcars |>
    select(mpg, hp, am, gear) |>
    filter(___ | ___)
@@ -474,7 +496,8 @@ mtcars |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 mtcars |>
    filter(mpg < 20, gear == 4) |>
    select(___, ___)
@@ -493,7 +516,8 @@ dat
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat <- mtcars
 dat <- filter(dat, ___)
 dat <- select(dat, ___)
@@ -512,7 +536,8 @@ When reading and writing to local files, your working directory becomes importan
 
 Set the working directory to the project directory using the menu: **Session > Set Working Directory > To Project Directory**. Now let us create some files:
 
-```{r, eval=FALSE}
+```{r}
+#| eval: false
    library(tidyverse)
    dir.create("subfolder", showWarnings = FALSE)
    write_file("Some text in a file", file = "test1.txt")
@@ -523,18 +548,21 @@ Set the working directory to the project directory using the menu: **Session > S
 
 We can read the file again using:
 
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 read_file("test1.txt")
 ```
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 read_file("subfolder/test2.txt")
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 read_file("subfolder/___")
 ```
 :::
@@ -546,14 +574,16 @@ read_file("subfolder/___")
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 setwd("subfolder")  # done in Q3
 read_file("../test1.txt")
 read_file("test2.txt")
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 setwd("subfolder")  # done in Q3
 read_file("../___")
 read_file("___")
@@ -563,7 +593,8 @@ read_file("___")
 4) Read files `test1.txt` and `test2.txt`. Note that in relative paths `../` means going to the parent folder.  What is different compared to Question 2?
 
 
-```{r, include=FALSE}
+```{r}
+#| include: false
 unlink("subfolder", recursive = TRUE)
 unlink("test1.txt")
 ```
@@ -600,7 +631,8 @@ The answer is b).
 
 3) Look at the result of typing the following code into R:
 
-   ```{r, eval=FALSE}
+   ```{r}
+   #| eval: false
    n <- 1000
    x <- seq(1, n)
    sum(x)
@@ -645,7 +677,8 @@ v[c(1, 6, 4, 15)]
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 v[c(1, ___, ___, ___)]
 ```
 :::
@@ -668,7 +701,8 @@ v[v > 75 | v < 25]
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 v[___ | ___]
 ```
 :::
@@ -691,7 +725,8 @@ v[is.na(v)]
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 v[is.na(___)]
 ```
 :::
@@ -705,7 +740,8 @@ which(v > 75 | v < 25)
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 which(___ | ___)
 ```
 :::
@@ -735,7 +771,8 @@ colSums(m2, na.rm = T)
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 rowSums(___, na.rm = ___)
 colSums(___, na.rm = ___)
 ```
@@ -750,7 +787,8 @@ rbind(m1, c(1, 2, 3, 4))
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 rbind(___, ___)
 ```
 :::
@@ -764,7 +802,8 @@ rbind(c(1, 2, 3, 4), m1)
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 rbind(___, ___)
 ```
 :::
@@ -778,7 +817,8 @@ cbind(m3, c(1, 2, 3, 4))
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 cbind(___, ___)
 ```
 :::
@@ -801,7 +841,8 @@ m1[2:3,1:2]
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 m1[2:3,___]
 ```
 :::
@@ -815,7 +856,8 @@ m1[3, c(1,3,4)]
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 m1[3,___]
 ```
 :::
@@ -838,7 +880,8 @@ m2[is.na(m2)]
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 m2[is.na(___)]
 ```
 :::
@@ -863,7 +906,8 @@ Data frames may be seen as cell blocks in Excel. They are representations of dat
 
 We consider the data frame `mtcars`:
 
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 str(mtcars)
 glimpse(mtcars)
 ?mtcars
@@ -880,7 +924,8 @@ mtcars$hp
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 mtcars[,___]
 mtcars[,"___"]
 mtcars$___
@@ -898,7 +943,8 @@ rownames(mtcars1)[33] <- "Phantom XE"
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 mtcars1 <- rbind(mtcars, ___)
 rownames(mtcars1)[___] <- "Phantom XE"
 ```
@@ -918,7 +964,8 @@ class(mtcars1$col)
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 col <- c(NA, "green", ......)
 mtcars1 <- cbind(mtcars1, ___)
 class(mtcars1$___)
@@ -943,7 +990,8 @@ mtcars1[mtcars1$vs == 0,]
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 mtcars1[mtcars1$___ == 0,]
 ```
 :::
@@ -982,7 +1030,8 @@ class(y)
 One bracket always returns a list again.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 class(___)
 class(___)
 ```
@@ -998,7 +1047,8 @@ lst
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 names(lst) <- c("age", ___, ___, ___)
 lst
 ```
@@ -1032,7 +1082,8 @@ lst$name$last
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 lst$name$___
 ```
 :::
@@ -1078,7 +1129,8 @@ str_detect(str2, "Business")
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 str_detect(str1, ___)
 str_detect(___, ___)
 ```
@@ -1094,7 +1146,8 @@ str5
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 str5 <- str_replace(str2, ___, ___)
 ```
 :::
@@ -1109,7 +1162,8 @@ str5
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 str5 <- str_remove(str5, ___)
 ```
 :::
@@ -1124,7 +1178,8 @@ str5
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 str5 <- str_c(str5, ___, sep= ___)
 ```
 :::
@@ -1139,7 +1194,8 @@ str5
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 str5 <- str_replace(str5, ___, ___)
 ```
 :::
@@ -1156,7 +1212,8 @@ str_replace(str2, "BA", "Business Analytics") |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 str_replace(str2, ___, ___) |>
    str_remove(___) |>
    str_c(___) |>

@@ -34,3 +34,6 @@ provided by their original R packages, recorded in the book's renv.lock.
 
 The saved sink examples ex1.log and ex2.log come from the TFA book. Unrelated
 interactive-session output was removed from ex2.log.
+
+The transformation slides additionally use hotels.csv, copied unchanged from
+inst/extdata/hotels.csv at the same TFA package commit listed above.

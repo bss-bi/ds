@@ -1,0 +1,234 @@
+---
+title: "Welcome to Data Science"
+author: "Lars Relund Nielsen, Lau Abild Holgersen and <br/>Benjamin Dybro Liengaard"
+output:
+  xaringan::moon_reader:
+    css: "slides.css"
+    chakra: "assets/remark.min.js"
+    lib_dir: libs
+    nature:
+      ratio: "16:9"
+      highlightLines: true
+      highlightStyle: solarized-light
+      countIncrementalSlides: false
+editor_options:
+  chunk_output_type: console
+---
+
+```{r}
+#| label: project_root
+#| include: false
+here::i_am("slides/01-a-intro-slides.Rmd")
+```
+
+```{r}
+#| label: shared_setup
+#| child: !expr here::here("slides", "setup.Rmd")
+#| include: false
+```
+
+layout: true
+
+```{r}
+#| label: slide_footer
+#| echo: false
+module_name <- "intro"
+module_number_prefix <- "01-a"
+add_footer(
+  module_number_prefix, module_name,
+  notes_file = "index.html",
+  slide_stem = "01-a-intro"
+)
+```
+
+---
+
+## Learning goals
+
+[AI: Add learning goals for this module]
+
+---
+
+## About us
+
+[AI: Add information about the 3 theachers including contact information, picture (from pure) and email addresses]]
+
+---
+
+## [AI: Cliffhanger example/case so the students can discuss for a few minutes]
+
+---
+
+## What is data science?
+
+[]
+
+---
+
+## Course overview
+
+- Data science helps us use data to understand business problems and support decisions.
+- Start by defining a goal and identifying relevant data sources.
+- Acquire, organise, clean and transform data for analysis.
+- Explore data using summaries and visualisations.
+- Communicate results and document your work.
+- Use R throughout the process.
+
+???
+
+The course focuses on a practical foundation in the data science process.
+Connect examples to different business disciplines, such as marketing, finance
+and accounting. Explain how descriptive analysis supports later modelling.
+
+
+---
+
+## Analytics as a data driven process
+
+.pull-left[
+- **Import** data from relevant sources.
+- **Wrangle** data into a tidy form.
+- **Explore and visualise** to understand the data.
+- **Model** when the business question requires it.
+- **Communicate** results to decision makers.
+- Use **programming** throughout the process.
+]
+
+.pull-right[
+![The analytics process, with programming surrounding import, tidying, exploration, modelling and communication.](img/process.png)
+]
+
+???
+
+Importing can involve files, databases or web APIs. Tidy data has one variable
+per column and one observation per row. Wrangling includes tidying and
+transformation, such as selecting observations and creating variables.
+
+Exploration includes summary statistics and visualisations. A plot can reveal
+patterns, raise new questions or show that more data is needed. Models simplify
+a system using assumptions and can support prediction or decisions.
+
+The process is iterative. You may return to data cleaning after exploration,
+collect more data after modelling, or revise an analysis after feedback from
+decision makers. Programming is the Swiss army knife used across these steps.
+
+The diagram is shared with the course book.
+
+---
+
+## Working with data in R
+
+- Find data that matches a business question.
+- Import data from spreadsheets, databases, surveys and the web.
+- Understand common data formats and store data in a tidy form.
+- Clean and transform data for analysis.
+- Explore data using summaries and visualisations.
+
+???
+
+Relate these tasks to course learning goals 2–8. Course datasets are bundled in
+the local ds package so students can use the examples without retrieving live data.
+
+---
+
+## Programming and reproducible analysis
+
+- Learn R basics, loops, conditionals and functions.
+- Work in RStudio on your laptop and Posit Cloud during lectures.
+- Use tidyverse tools for handling data and ggplot2 for visualisation.
+- Combine code and explanations in Quarto documents.
+- Document results so others can understand and reproduce your work.
+
+???
+
+The course book uses Quarto. Some retained practice templates use R Markdown.
+For Lecture 1, use the Quarto template linked from the book. Later in this lecture,
+we will set up R and RStudio.
+
+---
+
+## Teaching form and style
+
+- Prepare by reading the material and starting the exercises.
+- Attend lectures and tutorials. Some tutorials take the form of study cafés.
+- Continue with exercises in your study group.
+- Bring questions and code you have tried when you ask for help.
+- Practise each week. Learning to program requires writing and running code.
+
+???
+
+The approved course description lists lectures and classroom instruction, with
+some tutorials replaced by study cafés. Use the current course schedule for
+specific dates and locations.
+
+---
+
+## Course notes
+
+.pull-left[
+- Read the [Data Science course book](../index.html).
+- Use the slides linked from the lecture pages and the [slide index](index.html).
+- Annotate the notes using [Hypothes.is](../99_b_annotate.html#sec-annotate).
+- Download the [Lecture 1 template](../downloads/l1.qmd) and write your answers in it.
+]
+
+.pull-right[
+![Data Science course icon](img/logo.png)
+]
+
+???
+
+Open the course book and demonstrate how students can find notes, slides and
+exercise templates. Show how to make a private annotation. The Notes link in the
+footer returns to this lecture's book page.
+
+The slides are adapted from Lars Relund Nielsen's Tools for Analytics course.
+The book introduction contains the acknowledgements and content license.
+
+---
+
+## Groups
+
+- Use your study group to discuss exercises and compare approaches.
+- Try the exercises yourself before meeting the group.
+- Explain your code and reasoning to each other.
+- Meet online or in person, and agree how to share your work.
+- See the book's [group-work guidance](../99_a_groups.html#sec-groups).
+
+???
+
+Agree practical expectations for preparation and collaboration. Encourage
+students to discuss alternative solutions, rather than only sharing answers.
+
+---
+
+## Exam
+
+- Four-hour written exam on your own PC, submitted in WISEflow.
+- Install Device Monitor before the exam.
+- Internet access and generative AI tools are not allowed during the exam.
+- Keep permitted notes and resources available offline.
+- Practise solving the course exercises in R and RStudio.
+- Check the published course description and Brightspace for exam instructions.
+
+???
+
+Source: admin/course-desc/Data Science F27 (A)_godkendt.docx, Exam details,
+final revision view. The approved description specifies all aids, subject to
+no internet access and no generative AI, and requires Device Monitor. E-books
+that need internet access cannot be used. The re-exam has the same format.
+
+The former TFA deck's three-hour R-or-VBA exam does not apply to this course.
+
+---
+
+layout: false
+class: inverse, middle, center
+
+# Happy coding during the course!
+
+```{r}
+#| label: link_definitions
+#| child: !expr slide_links_file
+#| include: false
+```

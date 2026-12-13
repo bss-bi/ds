@@ -1,0 +1,165 @@
+# Introduction to data science and tools {#sec-mod-intro}
+
+```{r}
+#| include: false 
+source("setup.R")
+```
+
+```{r}
+#| include: false
+file_name <- "01.qmd"
+module_number_prefix <- str_split_fixed(file_name, "-", 2)[1]
+module_number <- as.numeric(module_number_prefix)
+module_name <- str_split_fixed(file_name, "-", 2)[2]
+```
+
+
+## Learning outcomes {#sec-intro-lo}
+
+By the end of this module, you are expected to:
+
+* Describe how a computer works.
+* Describe what Data Science (DS) is.
+* Relate DS to Business Analytics (BA).
+* Describe what an algorithm is.
+* Understand how to use AI and how to not use AI in this course.
+
+By the end of this module, you are expected to have:
+
+* Installed R and RStudio on your laptop.
+* Tested R and RStudio on your laptop.
+* Installed some packages on your laptop
+* Signed up on [Posit Cloud][posit-cloud] and tested it.
+
+This module contributes to the [course learning goals](99_f_learning-goals.qmd#sec-lg-course) [4](99_f_learning-goals.qmd#sec-lg-4) and [12](99_f_learning-goals.qmd#sec-lg-12).
+
+
+This module contributes to the [course learning goals](99_f_learning-goals.qmd#sec-lg-course) [1](99_f_learning-goals.qmd#sec-lg-1), [4](99_f_learning-goals.qmd#sec-lg-4), [10](99_f_learning-goals.qmd#sec-lg-10) and [12](99_f_learning-goals.qmd#sec-lg-12).
+
+<!-- SOLO increasing: identify · memorise · name · do simple procedure · collect data · -->
+<!-- enumerate · describe · interpret · formulate · list · paraphrase · combine · do -->
+<!-- algorithms · compare · contrast · explain causes · analyse · relate · derive · -->
+<!-- evaluate · apply · argue · theorise · generalise · hypothesise · solve · reflect -->
+
+
+## What to do before the lecture {#sec-intro-todo}
+
+Before the lecture, you should do the following:
+
+- As a prerequisite for this course you need some basic knowledge about what a computer is. Have a look at these [slides](https://www.cs.princeton.edu/courses/archive/fall11/cos109/02inside.pdf) OR this [video](https://youtu.be/p3q5zWCw8J4).
+
+- Understand what Data Science (DS) is and how it relates to Business Analytics (BA). Read @sec-intro-ds-ba.
+
+- Identify how to use generative AI (and how not to use it) in this course. Read @sec-intro-ai.
+
+- Setup R, RStudio and Quarto on your laptop and install the necessary packages. Follow the instructions in module @sec-apdx-r-install.
+
+
+
+R is an extensible system and many people share useful codes they have developed as a _package_ via CRAN or GitHub. To install a package from CRAN, for example the [dplyr][dplyr-cran] package for data manipulation, one way to do it is in the R console.
+
+```r
+install.packages("dplyr", dependencies = TRUE)
+```
+
+By including `dependencies = TRUE`, we are being explicit and extra careful to install any additional packages the target package, `dplyr` in the example above is dependent on.
+
+<div class = "boxTask">
+
+* Install the package [tidyverse][tidyverse-main-page] which is in fact a bundle of packages by running (note this operation may take a long time):
+
+```r
+install.packages("tidyverse", dependencies = TRUE)
+```
+
+* Check if you have successfully installed tidyverse by loading the package:
+
+```r
+library(tidyverse)
+```
+
+* If your install was unsuccessful try to install the packages who fails one by one.
+</div>
+
+You may also see this short [video][video-packages] explaining what packages are.
+
+```{r}
+#| eval: false
+
+```
+
+
+
+
+### Slides and files needed for the lecture
+
+{{< include _lecture-1-template.qmd >}}
+ 
+
+## What is data science and business analytics? {#sec-intro-ds-ba}
+
+Data science is a field that uses math, statistics, programming, and domain knowledge to find patterns and useful insights in data. Those insights help people and organizations make smarter decisions, automate tasks, and predict future outcomes.
+
+
+The purpose of the course is to provide students with a practical foundation in the data science process as applied to business problems. The course introduces the main stages of working with data, from defining goals and identifying relevant data sources to acquiring, organising, transforming, and exploring data, and communicating results to relevant stakeholders. Particular emphasis is placed on developing students' ability to use programming and data-handling tools to turn raw data into a form that supports analysis and decision making.
+
+The course develops the technical and analytical competences required to work systematically with data across different business disciplines. It provides students with a foundation for courses with data-driven analysis, while strengthening their ability to connect business problems, data, and analytical solutions.
+
+Business Analytics (BA) (or just Analytics) refers to the scientific process of transforming data into insight for making better decisions in business. BA can both be seen as the complete decision making process for solving a business problem and the creation of business value by integration of concepts, methods and data. As a process, it can be characterized by descriptive, predictive, and prescriptive model building using data sources. For a full definition see the [Business Analytics appendix](99_g_business-analytics.qmd#sec-ba).
+
+Within a Business Analytics (BA) framework the course focuses on giving you an introduction to programming, handeling data and doing descriptive analytics. Descriptive analytics categorizes, characterizes, consolidates, and classifies data. Examples are standard reporting and dashboards (key performance indicators (KPIs), what happened or is happening now?) and ad-hoc reporting (how many/often?). Descriptive analytics often serves as a first step in the successful application of predictive or prescriptive analytics. Predictive and prescriptive analytics are covered in other courses of the [programme][bsc-programme].
+
+Analytics may be seen as a data driven process:
+
+```{r}
+#| label: "fig-process"
+#| echo: false
+#| fig-cap: "Analytics as a data driven process."
+knitr::include_graphics("img/process.png")
+```
+
+For doing data driven analytics you first must __import__ your data. That is, take data from a database, file, web API etc. and transform it into a data frame/table. In general raw data may be messy and need to be structured in a __tidy__ way. Tidying your data means storing it in a structured form suitable for analysis. In brief, when your data is __tidy__, each column is a variable, and each row is an observation. Tidy data is important because the consistent structure lets you focus your struggle on questions about the data.
+Once you have tidy data, a common first step is to __transform__ it. Transformation includes narrowing in on observations of interest (e.g. only observations from a specific year or warehouse), creating new variables based on existing variables (e.g. the cost of using the machine that day given idle time). Together, tidying and transforming are called __wrangling__, because
+it can be a hard process to get your data in the right form.
+
+The next step is to do a simple __exploration__ of you data such as calculating a set of summary statistics (like counts, means or KPIs). A good way to get an overview over your data is by __visualization__. A good visualisation will show you things that you did not expect, raise new questions about the data or confirm your hypothesis. A good visualization might also hint that you're asking the wrong question, or you need to collect different data. Exploration and visualization are descriptive analytics and used to answer questions such as: What happened? How many, how often, where? Where exactly is the problem? What actions are needed?
+__Models__ are complementary tools to visualization. Once you have made your questions sufficiently precise, you can use a model to answer them. A model is a description of a system using mathematical concepts and a simplification of the real system. That is, the results of a model are based on a set of assumptions. Models for statistical analysis, forecasting, system behavior are predictive analytics and answer questions like: Why is this happening? What if these trends continue? What will happen next? Models for prescriptive analytics use optimization and other decision modeling techniques to suggest decision options with the goal of improving business performance and answer questions like: What is the best that can happen?
+
+Exploration, visualization and modeling may be seen as different steps which can be used for __analyzing__ the data and answer the overall questions. This course will focus on the two first steps.
+
+Given an analysis, __communication__ is an absolutely critical part. It does not matter how well your models and visualization have led you to understand the data unless you can also communicate your results to decision makers.
+
+Note that analytics is not a one-way process, it is common that you several times have to tidy and transform your data, explore and visualize based on the results of a model, rerun the model based on feedback from the decision makers etc. Common connections are visualized using directed arrows in @fig-process.
+
+Surrounding the process is __programming__. Programming is the Swiss army knife you use during parts of the process. An introduction to programming is given using both VBA in Excel and the programming language and free software environment [R]. Programming focus on writing algorithms. An __algorithm__ is a finite sequence of well-defined instructions to solve a specific problem or to perform a computation. That is, we use a programming language to program an algorithm that solves a specific task, e.g. find the best route, sort words, make a plot, etc.
+
+
+## How to use AI in this course {#sec-intro-ai}
+
+[AI: Include good pratices as a student]
+
+
+
+
+
+## Exercises {#sec-intro-ex}
+
+`r exercises_text()`
+
+### Exercise - How to annotate {#sec-intro-ex-annotate}
+
+The online course notes can be annotated using [hypothes.is]. You can create both private and public annotations. Collaborative annotation helps people connect to each other and what they’re reading, even when they’re keeping their distance. You may also use public notes to help indicate spell errors, unclear content etc. in the notes.
+
+<!-- <img src="img/annotate.png" align="right" alt="Hypothes.is icons" title="Hypothes.is icons" style = "float: right; margin: 0 0 0 15px;"> -->
+
+   1) Sign-up at [hypothes.is]. If you are using Chrome you may also install the [Chrome extension](https://chrome.google.com/webstore/detail/hypothesis-web-pdf-annota/bjfhmglciegochdpefhhlphglcehbmek).
+   2) Go back to this page and login in the upper right corner (there should be some icons e.g. `<`).
+   3) Select some text and try to annotate it using both a private and public annotation (you may delete it again afterwards).
+   4) Go to the [slides for this module](https://bss-osca.github.io/tfa/slides/01_intro-slides.html#9) and try to annotate the page with a private comment.
+
+
+
+
+
+
+{{< include _links.md >}}

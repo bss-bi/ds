@@ -1,0 +1,171 @@
+# Installing R, RStudio and Quarto {#sec-apdx-r-install}
+
+```{r}
+#| include: false
+source("setup.R")
+```
+
+In this course you will use R, RStudio and Quarto on your laptop. These are three
+separate tools:
+
+- **R** runs your code and performs calculations.
+- **RStudio** is the application in which you write code and organise your work.
+- **Quarto** combines text, R code and its results in a document, such as an HTML
+  report.
+
+The instructions below work on both Windows and macOS. Install the tools in the
+order shown, then complete the installation test.
+
+## Install R, RStudio and Quarto {#sec-rinstall}
+
+1. **Install R** from [CRAN][cran]. Choose the latest stable precompiled installer
+   supported by your operating system.
+
+   - **Windows:** choose **Download R for Windows**, then **base**, and download
+     and run the installer. The default installation settings are suitable.
+   - **macOS:** choose **Download R for macOS** and download the installer that
+     matches your Mac and macOS version. Choose **Apple silicon / arm64** for a
+     Mac with an Apple M-series chip, or **Intel / x86_64** for an Intel Mac.
+     You can check your chip under **Apple menu > About This Mac**. Open the
+     downloaded `.pkg` file and follow the instructions.
+
+2. **Install RStudio Desktop** from the [RStudio download page](https://posit.co/download/rstudio-desktop/).
+   Choose the free desktop version for Windows or macOS.
+
+   - **Windows:** run the downloaded installer.
+   - **macOS:** open the downloaded disk image and drag RStudio into
+     **Applications**.
+
+3. **Install Quarto** from the [Quarto download page](https://quarto.org/docs/get-started/).
+   Choose the stable release for your operating system: the `.msi` installer for
+   Windows or the `.pkg` installer for macOS. Run the installer and follow its
+   instructions. Installing the R package called `quarto` does not replace this
+   installation of Quarto itself.
+
+If you already have these tools, update them to current stable versions supported
+by your operating system. Close and reopen RStudio after installing or updating.
+Open RStudio normally; you do not need to configure it to always run as
+administrator.
+
+### Install the course package {#sec-rinstall-packages}
+
+Open RStudio and select the **Console** pane. First install `remotes`, which
+lets you install packages from GitHub. Run this command once:
+
+```{r}
+#| eval: false
+install.packages("remotes")
+```
+
+Then install the Data Science course package, `ds`, from GitHub:
+
+```{r}
+#| eval: false
+remotes::install_github("bss-bi/ds", subdir = "ds-package")
+```
+
+This installs the course datasets and exercise templates, together with the
+required R packages, including `tidyverse` and `rmarkdown`. You do not need to
+install these separately. The installation also brings in `knitr`, which Quarto
+uses to run R code. The first installation may take a few minutes.
+
+If R asks whether to use a personal library, accept it. Use precompiled binary
+packages for dependencies when offered; if asked whether to compile a newer
+source version instead, choose **No**.
+
+Check that the course package is available:
+
+```{r}
+#| eval: false
+library(ds)
+```
+
+If this runs without an error, `ds` is installed. Installing a package is normally
+done once; load the packages you need in each new R session. Keep installation
+commands in the Console rather than in the documents you render.
+
+## Test your installation {#sec-rinstall-test}
+
+### Test R in the Console {#sec-rinstall-test-console}
+
+In the RStudio **Console**, type the following and press Enter:
+
+```{r}
+#| eval: false
+x <- 2 * 4
+x
+```
+
+The result should be:
+
+```text
+[1] 8
+```
+
+This confirms that RStudio can run R code.
+
+### Render a Quarto document {#sec-rinstall-test-quarto}
+
+1. In RStudio, choose **File > New File > Quarto Document...**. Choose the
+   **Knitr** engine (for R code) and **HTML** as the output format, then create
+   the document.
+2. Switch the editor to **Source** mode. Replace the entire example document
+   with the text below, including the lines containing `---` and the code fences.
+3. Save the file as `installation-test.qmd` in a folder where you can save your
+   course work.
+
+````markdown
+---
+title: "Installation test"
+format: html
+---
+
+## My first calculation
+
+```{r}
+x <- 2 * 4
+x
+```
+
+## My first plot
+
+```{r}
+plot(1:5, main = "My first R plot")
+```
+````
+
+Click **Render** above the editor. RStudio should open an HTML preview containing
+both the result `[1] 8` and a plot with five points. Quarto also creates
+`installation-test.html` next to your `.qmd` file. Open that HTML file in a web
+browser to check that you can view the report outside RStudio.
+
+If both the calculation and the plot appear, R, RStudio, Quarto and the R packages
+needed for rendering are working together. The same document and steps work on
+Windows and macOS. See the [Quarto RStudio tutorial](https://quarto.org/docs/get-started/hello/rstudio.html)
+for more examples.
+
+### Create an exercise document {#sec-rinstall-exercise}
+
+{{< include _exercise-template.qmd >}}
+
+### If the test does not work {#sec-rinstall-troubleshooting}
+
+- **The Quarto Document menu or Render button is missing:** check that you have
+  installed current supported versions of RStudio and Quarto, restart RStudio,
+  and check that your file has the `.qmd` extension.
+- **The error mentions a missing `rmarkdown` or `knitr` package:** rerun
+  `install.packages("rmarkdown")` in the RStudio Console, then try **Render** again.
+- **You need more diagnostic information:** open RStudio's **Terminal** tab
+  (next to Console) and run the following command. This is a terminal command,
+  not R code:
+
+  ```bash
+  quarto check knitr
+  ```
+
+  The check should find R and the packages needed to render R code. If the
+  terminal cannot find `quarto`, close and reopen RStudio after installing
+  Quarto, then try again. Share the check output and the full rendering error
+  when asking for help.
+
+{{< include _links.md >}}

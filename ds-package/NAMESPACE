@@ -1,1 +1,2 @@
-# This package distributes files and templates; it exports no functions.
+export(use_lecture)
+export(use_exercise)

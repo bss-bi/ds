@@ -1,0 +1,98 @@
+# Repository instructions
+
+This repository contains the Data Science course for Aarhus BSS and its local
+R data package, `ds`. 
+
+## R
+
+- Format code using tidyverse style.
+- Use snake_case.
+
+## Quarto
+
+- Put chunk options using yaml style, e.g. #| label: fig-scatter or #| eval: false.
+
+## Course notes
+
+- Course notes are given in the `book` folder using `bookdown`.
+- Put shared chapter helpers in `book/setup.R`. Each executable chapter must load
+  its own setup and work in a fresh R session.
+- The root `DESCRIPTION` declares book build dependencies. The installable course
+  package has its own `ds-package/DESCRIPTION`.
+- A Quarto markdown file is created for each lecture. 
+  - First section is "Learning goals".
+  - Next a section "What to do before the lecture"
+  - The last subsection in "What to do before class" is "Files needed for the lecture" with links to the lecture slides and quarto files.
+  - Last section is the exercises.
+- Use Quarto references: `sec-` identifiers for sections and `fig-`/`tbl-` labels
+  for figures and tables. Keep cross-chapter links valid when renaming identifiers.
+  - Use `sec-mod-` for top-level section references and `sec-` for lower-level 
+    section references (here we drop the `mod` prefix). That is, if we use 
+    `sec-mod-intro` at top-level, lower-level references will start with `sec-intro`.
+- Use collapsible warning callouts for hints and solutions:
+
+  ```markdown
+  ::: {.callout-warning collapse="true" title="Solution"}
+  Explanation and, when needed, an R code chunk.
+  :::
+  ```
+
+  Set `title="Hint"` for hints. 
+- Keep incomplete exercise code and intentionally interactive examples
+  unevaluated with `eval: false`. Do not suppress errors globally
+  to make a build succeed.
+  
+## Data and dependencies
+
+- Store course data in `ds-package/inst/extdata` and load CSV files explicitly with
+  `readr::read_csv(system.file("extdata", "file.csv", package = "ds"))`.
+- Document dataset sources and format changes in both
+  `ds-package/DATA-SOURCES.md` and `ds-package/inst/DATA-SOURCES.md`. Preserve
+  bundled license notices.
+- For new rendering dependencies, update the root `DESCRIPTION`, install them in
+  the project environment and run `renv::snapshot()`.
+- Keep the local `ds` package excluded from the renv snapshot. The build installs
+  the current `ds-package/` checkout before rendering.
+
+
+## Validation
+
+Run commands from the repository root unless stated otherwise.
+
+- For executable content or build changes, run `Rscript scripts/render-book.R`.
+  The result is `book/_book/index.html`.
+- For focused chapter changes, render that chapter first; use a full build when
+  changing shared setup, configuration, dependencies or cross-chapter references.
+- Inspect affected output for missing images, broken links, unresolved references
+  and working hint/solution callouts. Preserve intended code execution behaviour.
+- After package changes, install it and verify affected dataset imports. For
+  package code or metadata changes, build `ds-package` with `R CMD build`, then
+  run `R CMD check --no-manual` on the resulting archive in a temporary directory.
+- Documentation-only edits need link/path checks and `git diff --check`; a full
+  book rebuild is unnecessary.
+
+## Publishing and generated files
+
+- `.github/workflows/render_book.yml` restores renv, installs the local package,
+  renders the book and publishes it to `gh-pages` on pushes to `main`.
+- Keep local and CI builds on the same dependency definitions. When changing the
+  R version, keep the workflow and `renv.lock` aligned.
+- After a requested push, check the workflow result and fix build failures before
+  reporting publication as successful.
+- Keep `book/_book/`, `book/.quarto/`, knitr caches, generated figures and package
+  build/check artifacts out of commits on `main`.
+- Preserve unrelated user edits and untracked files.
+
+## Lecture slides
+
+- Use `slides/setup.Rmd` for shared slide helpers and `slides/slides.css` for
+  styling. 
+- Use `here::here()` for project file paths in all slides. Read shared link
+  definitions directly from `book/_links.md`; do not maintain a slide copy.
+- Use `here` package to locate files.
+- Read datasets from the local `ds` package. 
+- `Rscript scripts/render-slides.R` installs the local package and renders the
+  decks and index. `Rscript scripts/render-book.R` builds both book and slides.
+- Do not spend time checking slide layout, taking screenshots or doing visual
+  reviews unless the user explicitly requests it. Validate rendering and relevant
+  links or functionality. Rebuild all decks after shared changes.

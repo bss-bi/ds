@@ -5,3 +5,17 @@
   margin: 1rem 0;
   background: var(--bs-tertiary-bg);
 }
+
+.chapter-number::before {
+  content: "L";
+}
+
+/* Appendix letters in the menu are not lecture numbers. */
+#quarto-sidebar a[href*="99-"] .chapter-number::before,
+#quarto-sidebar a[href*="99_"] .chapter-number::before {
+  content: none;
+}
+
+.chapter-number::after {
+  content: " -";
+}

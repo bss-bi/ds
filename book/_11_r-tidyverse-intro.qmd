@@ -5,7 +5,8 @@
 source("setup.R")
 ```
 
-```{r, include=FALSE}
+```{r}
+#| include: false
 module_number_prefix <- "11"
 module_number <- as.numeric(module_number_prefix)
 module_name <- "r-tidyverse-intro"
@@ -28,7 +29,7 @@ By the end of this module, you are expected to be able to:
 * Explain the ideas behind reproducible reports and literal programming.
 * Create your first RMarkdown document and add some code and text.
 
-The learning outcomes relate to the [overall learning goals](https://bss-osca.github.io/tfa/lg-course.html#lg-course) number 7, 17 and 18 of the course.
+This module contributes to the [course learning goals](99_f_learning-goals.qmd#sec-lg-course) [4](99_f_learning-goals.qmd#sec-lg-4), [6](99_f_learning-goals.qmd#sec-lg-6), [9](99_f_learning-goals.qmd#sec-lg-9), [11](99_f_learning-goals.qmd#sec-lg-11) and [12](99_f_learning-goals.qmd#sec-lg-12).
 
 <!-- SOLO increasing: identify · memorize · name · do simple procedure · collect data · -->
 <!-- enumerate · describe · interpret · formulate · list · paraphrase · combine · do -->
@@ -69,9 +70,9 @@ That is, when we do an Analytics project, we are interested in writing reports c
 
 Some developers have created tools to enable others to write better literate programs. They use a markup language made for authoring. We are going to focus on [RMarkdown][r-markdown]. In RMarkdown documents you can weave R code together with text (written in Markdown) to produce elegantly formatted output.
 
-In fact this book is written in RMarkdown by using
+This book uses Quarto (`.qmd` files), which also combines Markdown text and R code, with
 
-* a set of RMarkdown documents bound together as a collection using the [bookdown][pkg-bookdown] package,
+* a set of Quarto documents combined into a book,
 * rendered to a web page using RStudio,
 * shared on [GitHub],
 * built by [GitHub Actions][github-actions],
@@ -85,7 +86,7 @@ This may seem complicated at first. However, after setup, it makes life much eas
 * keep history of the book source,
 * keep the book source at a single location.
 
-RMarkdown documents are reproducible. Anybody who works with data has at some point heard a colleague say ‘Well, it works on my computer’, expressing dismay at the fact that you cannot reproduce their results. Ultimately, reproducible means that the results can be reproduced given access to the original data, software, and code. In practice it may be hard to make your project totally reproducible. For instance, people may be using a different operating system, other versions of the software, etc. That is, there are different levels of reproducibility. In this course, we will focus on RMarkdown only. See Module @sec-mod-r-tidyverse-intro for more info about levels of reproducibility.
+RMarkdown documents are reproducible. Anybody who works with data has at some point heard a colleague say ‘Well, it works on my computer’, expressing dismay at the fact that you cannot reproduce their results. Ultimately, reproducible means that the results can be reproduced given access to the original data, software, and code. In practice it may be hard to make your project totally reproducible. For instance, people may be using a different operating system, other versions of the software, etc. That is, there are different levels of reproducibility. The exercise template and the course book use Quarto. See Module @sec-mod-r-tidyverse-intro for more info about levels of reproducibility.
 
 An introduction to RMarkdown is given in Chapters [3][datacamp-r-communicating-chap3] and [4][datacamp-r-communicating-chap4] of the [DataCamp] course [Communicating with Data in the Tidyverse][datacamp-r-communicating]. Note that you may skip Chapters 1 and 2 and still understand most of the questions in Chapters 3 and 4 (otherwise just see the solution). You are expected to have completed the chapters before continuing this module!
 
@@ -118,7 +119,8 @@ Note that we can always coerce a data frame to a tibble (`tbl3`) or create it di
 
 Tibbles have a refined print method that shows only the first 10 rows along with the number of columns that will fit on your screen. This makes it much easier to work with large data. In addition to its name, each column reports its type. Hence, your console is not overwhelmed with data. To see a full view of the data, you can use RStudio's built-in data viewer:
 
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 View(tbl3)
 ```
 
@@ -149,7 +151,8 @@ View(tbl3)
 
 * Tibbles have an enhanced `print` method and can have columns that are lists.
 
-```{r, echo=FALSE}
+```{r}
+#| echo: false
 link_slide_file_text(module_number_prefix, module_name)
 ```
 
@@ -158,55 +161,72 @@ link_slide_file_text(module_number_prefix, module_name)
 `r exercises_r_text(project_name_prefix)`
 
 
-### Exercise (your first RMarkdown exercise)
+### Exercise (your first Quarto exercise)
 
-Load the ds package:
+Update the course package first, then create a Quarto exercise document from the
+R Console. Use a different filename if this file already exists.
 
 ```{r}
-# Install the local course package from the ds project:
-# install.packages("ds-package", repos = NULL, type = "source")
-library(ds)
+#| eval: false
+remotes::install_github("bss-bi/ds", subdir = "ds-package")
+ds::use_exercise("first-exercise.qmd")
 ```
 
-The package contains templates for exercises etc. Go to **File > New File > R Markdown...**. In the pop-up box select **From template** in the left column and then **DS Exercise**. Press *Ok* and a new RMarkdown document will be opened.
+If `ds` was already loaded, restart R after updating it. Open the new `.qmd` file
+in RStudio. The [installation appendix](99-a-r-install.qmd#sec-rinstall-exercise)
+also has a download link if you prefer to download the template.
 
-1) Change the meta text (e.g. the title and add your name) in the yaml.
+1) Change the title and add your name in the YAML header.
 
-2) Render/compile the document by pressing the *Knit* button (or Ctrl+Shift+K).
+2) Click **Render**. You should see an HTML document containing the question and
+answer prompts. The code chunks start with `eval: false` so that unfinished code
+is not run during rendering.
+
+3) In the answer chunk for Question 1, add `x <- 2 * 4` followed by `x`, set
+`#| eval: true`, and render the document. Next, add `#| echo: false` to the chunk
+and render again. What has changed?
 
 ::: {.callout-warning collapse="true" title="Solution"}
 
-All the code is now hidden. But not the output.
+The code is hidden, but its output remains visible.
 :::
 
-3) Change `echo = TRUE` to `echo = FALSE` in the first chunk `setup` and render the document. What has happened?
+Put per-chunk options on `#|` lines immediately below the opening fence. Use YAML
+booleans (`true` and `false`) and hyphenated option names such as `fig-asp`. See
+@sec-coding-convention for the book conventions.
 
-You can easily go to a chunk using the navigation in the bottom left of the source window.
+You can go to a chunk using the navigation in the bottom left of the source window.
 
-```{r, out.width="50%", echo=FALSE}
+```{r}
+#| out-width: "50%"
+#| echo: false
 knitr::include_graphics("img/win_chunk_selection.png")
 ```
 
-4) Try to change `fig.asp = 0.25` to e.g. 0.5 in Chunk 10 (and set `eval = TRUE`). What happens? Note: You may need to call `install.packages("ggraph")` if get `Error in library(ggraph) : there is no package called 'ggraph'`.
+4) Replace the answer chunk for Question 2 with the following code and render.
+Then change `fig-asp` from `0.25` to `0.5` and render again. What happens?
 
+````markdown
+```{r}
+#| label: answer-2
+#| eval: true
+#| fig-asp: 0.25
+plot(1:10)
+```
+````
 
+5) Create a new section `## Question 3` and add a question in italic:
+*What is the sum of the numbers from 1 through 10?*
 
-5) Create a new section `## Question 4` and add text in italic: *What is the sum of all setup costs?*
+6) Add a code chunk solving Question 3.
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, eval=FALSE}
-total <- sum(setup_costs)
+```{r}
+sum(1:10)
 ```
 :::
 
-6) Add a code chunk solving Question 4 above.
-
-::: {.callout-warning collapse="true" title="Solution"}
-
-The sum of all setup costs are `sum(setup_costs, na.rm = TRUE)` (sum the setup costs).
-:::
-
-7) Add a line of text with the result.
+7) Add a sentence interpreting the result.
 
 
 ### Exercise (tibbles)

@@ -1,0 +1,10 @@
+_output/
+libs/
+img/logo.png
+img/process.png
+img/*-unnamed-chunk-*
+*_cache/
+*_files/
+*.html
+*.knit.md
+*.utf8.md

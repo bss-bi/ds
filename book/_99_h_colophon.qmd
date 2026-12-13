@@ -1,0 +1,37 @@
+# Colophon {#sec-colophon}
+
+```{r}
+#| include: false
+source("setup.R")
+```
+
+These notes are written in [Quarto](https://quarto.org/) with R, using [RStudio](https://posit.co/products/open-source/rstudio/). The lecture slides use R Markdown and xaringan.
+
+
+This version of the book was built with:
+
+```{r}
+#| echo: false
+lockfile <- jsonlite::read_json("../renv.lock")
+packages <- intersect(c("ds", names(lockfile$Packages)), rownames(installed.packages()))
+session <- devtools::session_info(pkgs = packages)
+session$platform$quarto <- as.character(quarto::quarto_version())
+session$platform
+```
+
+Along with these packages:
+
+```{r}
+#| echo: false
+package_info <- as.data.frame(session$packages)
+package_info$version <- ifelse(
+  is.na(package_info$loadedversion) | !nzchar(package_info$loadedversion),
+  package_info$ondiskversion, package_info$loadedversion)
+columns <- intersect(c("package", "version", "date", "source"), names(package_info))
+DT::datatable(package_info[, columns, drop = FALSE],
+              rownames = FALSE, class = "cell-border stripe",
+              filter = list(position = "top"),
+              options = list(pageLength = 10, autoWidth = TRUE))
+```
+
+{{< include _links.md >}}

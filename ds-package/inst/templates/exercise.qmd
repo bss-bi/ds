@@ -1,0 +1,83 @@
+---
+title: "DS Exercise - Your title"
+author: "Your name / study group"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+execute:
+  echo: true
+---
+
+<!-- Replace the title and author above. Copy the exercise questions from the
+course notes, write your answers below them, and add or remove sections as needed.
+This template works independently of the course book's setup.R and assets. -->
+
+## Introduction {#sec-exercise-introduction}
+
+*Describe the purpose of the exercise and the question you want to investigate.*
+
+## Packages and data {#sec-exercise-data}
+
+Install any missing packages from the R Console, rather than while rendering.
+Load the packages and import the data you need below. Change `eval: false` to
+`eval: true` when a chunk is ready to run during rendering.
+
+```{r}
+#| label: setup
+#| eval: false
+
+# Load the packages you need, for example:
+# library(tidyverse)
+```
+
+```{r}
+#| label: import-data
+#| eval: false
+
+# Import the data for your exercise. For example, for bundled course data:
+# dat <- readr::read_csv(
+#   system.file("extdata", "companies.csv", package = "ds", mustWork = TRUE)
+# )
+```
+
+*Describe your data and any preparation needed for the analysis.*
+
+## Question 1 {#sec-exercise-question-1}
+
+*Copy the first exercise question here.*
+
+### Answer
+
+*Write your answer and explain your approach.*
+
+```{r}
+#| label: answer-1
+#| eval: false
+
+# Write your code here.
+```
+
+*Interpret your results here.*
+
+## Question 2 {#sec-exercise-question-2}
+
+*Copy the next exercise question here.*
+
+### Answer
+
+*Write your answer and explain your approach.*
+
+```{r}
+#| label: answer-2
+#| eval: false
+
+# Write your code here.
+```
+
+*Interpret your results here.*
+
+## Conclusion {#sec-exercise-conclusion}
+
+*Summarise your findings, limitations and any questions for your study group.*

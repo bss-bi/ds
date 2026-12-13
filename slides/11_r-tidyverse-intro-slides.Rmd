@@ -1,0 +1,85 @@
+---
+title: "Introduction to tidyverse and RMarkdown"
+author: "Lars Relund Nielsen"
+output:
+  xaringan::moon_reader:
+    css: "slides.css"
+    chakra: "assets/remark.min.js"
+    lib_dir: libs
+    nature:
+      ratio: "16:9"
+      highlightLines: true
+      highlightStyle: solarized-light
+      countIncrementalSlides: false
+editor_options:
+  chunk_output_type: console
+---
+
+```{r}
+#| label: project_root
+#| include: false
+here::i_am("slides/11_r-tidyverse-intro-slides.Rmd")
+```
+
+```{r, child = here::here("slides", "setup.Rmd"), echo=FALSE}
+```
+
+
+layout: true
+
+```{r, echo=FALSE}
+module_name <- "r-tidyverse-intro"
+module_number_prefix <- "11"
+module_number <- as.numeric(module_number_prefix)
+add_footer(module_number_prefix, module_name, r_cloud_id = 6689205)
+knitr::opts_chunk$set(fig.path = slide_figure_path(str_c(module_name, "-")))
+```
+
+---
+
+
+## The tidyverse package
+
+.midi[
+
+The [tidyverse][tidyverse-main-page] is a collection of R packages designed for data science. All packages share an underlying design philosophy, grammar, and data structures. The main packages are loaded using `library(tidyverse)`. We focus on
+
+  * [readr][tidyverse-readr] provides a fast and friendly way to read rectangular data (like csv files).
+  * [dplyr][tidyverse-dplyr] provides a grammar of data manipulation, providing a consistent set of verbs that solve the most common data manipulation challenges.
+  * [ggplot2][tidyverse-ggplot2] is a system for declaratively creating graphics.
+  * [tidyr][tidyverse-tidyr] provides a set of functions that help you get to tidy data. Tidy data is data with a consistent form: in brief, every variable goes in a column, and every row is an observation.
+  * [tibble][tidyverse-tibble] is a modern re-imagining of the data frame, keeping what time has proven to be effective, and throwing out what has not.
+
+Small introductions (with examples) to the packages are given on their documentation pages.
+]
+
+---
+
+## Writing reproducible reports
+
+  - Reproducible means that the results can be reproduced given access to the original data, software, and code.
+  - In practice it may be hard to make your project totally reproducible. There are different levels of reproducibility.
+  - [Literate programming][wiki-literate-programming] is a programming paradigm focusing on weaving code together with text as documentation.
+  - Want to write reports containing both R code for importing data, wrangling and analysis with comments about the code, plots, analysis, results, etc.
+  - Focus on [RMarkdown][r-markdown]. In RMarkdown, you can weave R code together with text (written in Markdown) to produce rendered output in html, pdf or Word.
+  - Very useful when you have to write reports in your study!
+  - This may seem complicated at first. However, after setup, it makes life much easier, since don't have to copy/paste anymore.
+
+---
+
+## Example
+
+Create a Quarto file with `ds::use_exercise("exercise-1.qmd")` in the R Console. Choose a new filename for each exercise, open the file in RStudio and click **Render**.
+
+The template is included in the installed `ds` package.
+
+First, let us try to knit the document in different formats.
+
+
+
+
+
+
+
+```{r links, child=slide_links_file, include=FALSE}
+```

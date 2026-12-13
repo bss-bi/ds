@@ -5,7 +5,8 @@
 source("setup.R")
 ```
 
-```{r, include=FALSE}
+```{r}
+#| include: false
 module_number_prefix <- "12"
 module_number <- as.numeric(module_number_prefix)
 module_name <- "r-io"
@@ -30,7 +31,7 @@ By the end of this module, you are expected to be able to:
 * Save data using R's native format.
 * Read and write to a json file.
 
-The learning outcomes relate to the [overall learning goals](https://bss-osca.github.io/tfa/lg-course.html#lg-course) number 7 and 13 of the course.
+This module contributes to the [course learning goals](99_f_learning-goals.qmd#sec-lg-course) [2](99_f_learning-goals.qmd#sec-lg-2), [3](99_f_learning-goals.qmd#sec-lg-3), [5](99_f_learning-goals.qmd#sec-lg-5), [6](99_f_learning-goals.qmd#sec-lg-6) and [12](99_f_learning-goals.qmd#sec-lg-12).
 
 <!-- SOLO increasing: identify · memorize · name · do simple procedure · collect data · -->
 <!-- enumerate · describe · interpret · formulate · list · paraphrase · combine · do -->
@@ -112,7 +113,8 @@ write_excel_csv2(dat, csv_file)
 
 The CSV file can now be opened correctly in Excel.
 
-```{r, include=FALSE}
+```{r}
+#| include: false
 unlink(c("testing.csv", "testing_semicolon.csv"))
 ```
 
@@ -127,7 +129,8 @@ xlsx_file <- system.file("extdata/datasets.xlsx", package = "readxl")
 
 It is always a good idea to have a look at the file before you import from it. You can open it from R by using:
 
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 browseURL(xlsx_file)
 ```
 
@@ -167,7 +170,8 @@ writeData(wb, sheet = "trees", x = dat)
 saveWorkbook(wb, file = "test.xlsx", overwrite = TRUE)
 ```
 
-```{r, include=FALSE}
+```{r}
+#| include: false
 unlink(c("test.xlsx", "test1.xlsx", "test2.xlsx"))
 ```
 
@@ -176,7 +180,9 @@ unlink(c("test.xlsx", "test1.xlsx", "test2.xlsx"))
 
 You can read and write to plain text files using the [readr][tidyverse-readr] package. However, mostly you want to write to a text file because you want to save some kind of log file when you run your script. Here `sink` is an excellent function to use, since it redirects your R output. To see the output without messages, errors and warnings use:
 
-```{r, error=TRUE, eval=FALSE}
+```{r}
+#| error: true
+#| eval: false
 sink(file = "ex1.log", split = TRUE)  # open the file for output
 cat("This is a string\n... and on a new line\n\n")
 print("This is another string")
@@ -192,13 +198,17 @@ sink()  # close the file again
 
 The book displays a saved example log. To inspect your own file, run `cat(read_file("ex1.log"))`:
 
-```{r, comment="", echo=FALSE}
+```{r}
+#| comment: ""
+#| echo: false
 cat(read_file(system.file("extdata", "ex1.log", package = "ds")))
 ```
 
 Note that messages, errors and warnings are not included in the output. If you want to include it use:
 
-```{r, error=TRUE, eval=FALSE}
+```{r}
+#| error: true
+#| eval: false
 zz <- file("ex2.log", open = "wt")
 sink(zz, type = "output")   # open the file for output
 sink(zz, type = "message")  # open the same file for messages, errors and warnings
@@ -216,7 +226,9 @@ sink()  # close the file for messages, errors and warnings
 
 That is, we call sink two times. Let us have a look at the content of the file:
 
-```{r, comment="", echo=FALSE}
+```{r}
+#| comment: ""
+#| echo: false
 cat(read_file(system.file("extdata", "ex2.log", package = "ds")))
 ```
 
@@ -237,7 +249,8 @@ readRDS("test.rds")
 
 Note we here have saved a non tabular R object (a list).
 
-```{r, include=FALSE}
+```{r}
+#| include: false
 unlink("test.rds")
 ```
 
@@ -258,11 +271,14 @@ lst
 
 The content of the json file look likes:
 
-```{r, comment="", echo=FALSE}
+```{r}
+#| comment: ""
+#| echo: false
 cat(read_file("test.json"))
 ```
 
-```{r, include=FALSE}
+```{r}
+#| include: false
 unlink("test.json")
 ```
 
@@ -294,7 +310,8 @@ unlink("test.json")
 
 * Json is an open standard text file format, and data interchange format. It can be used to store non tabular data in text format. It is often used for data-exchange in web-api's.
 
-```{r, echo=FALSE}
+```{r}
+#| echo: false
 link_slide_file_text(module_number_prefix, module_name)
 ```
 
@@ -305,7 +322,7 @@ link_slide_file_text(module_number_prefix, module_name)
 
 ### Exercise (Statistikbanken)
 
-Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 You can use the [API](https://api.statbank.dk/console) from [Statistikbanken](https://www.statistikbanken.dk/) to download a lot of data sets. Let us consider airports in Denmark (data set with table id FLYV41):
 
@@ -318,7 +335,8 @@ url <- "https://api.statbank.dk/v1/data/FLYV41/CSV?lang=en&LUFTHAVN=*&Tid=*&Tran
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 url <- 'https://api.statbank.dk/v1/data/FLYV41/CSV?lang=en&LUFTHAVN=*&Tid=*&Transport=*'
 dat <- read_csv2(url)
 dat
@@ -328,7 +346,8 @@ dat
 
 
    3) Try to retrieve information and get an overview over the data by running:
-      ```{r, eval=FALSE}
+      ```{r}
+      #| eval: false
       library(jsonlite)
       url <- "https://api.statbank.dk/v1/tableinfo/FLYV41?lang=en"
       lst <- read_json(url, simplifyVector = T)
@@ -338,7 +357,8 @@ dat
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 info <- function(tab_id) {
    url <- str_c("https://api.statbank.dk/v1/tableinfo/", tab_id, "?lang=en")
    lst <- read_json(url, simplifyVector = T)
@@ -348,7 +368,8 @@ info("FLYV41")
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint 2"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 info <- function(tab_id) {
    url <- str_c(___)
    lst <- read_json(___)
@@ -365,7 +386,8 @@ You can modify the code in Question 3 to return only parts of the list.
    4) Create a function `info(tab_id)` that returns a list with components `description`, `unit` and `variables` from the information for a data set with table id `tab_id`.
 
    5) Information about all the data sets can be retrieved using:
-      ```{r, eval=FALSE}
+      ```{r}
+      #| eval: false
       url <- "https://api.statbank.dk/v1/tables?lang=en"
       lst <- jsonlite::read_json(url, simplifyVector = T)
       View(lst)
@@ -375,7 +397,8 @@ You can modify the code in Question 3 to return only parts of the list.
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 get_data <- function(tab_id, col_id = NULL) {
    url <- str_c("https://api.statbank.dk/v1/tableinfo/", tab_id, "?lang=en")
    lst <- read_json(url, simplifyVector = T)
@@ -392,7 +415,8 @@ get_data("FLYV41")
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 get_data <- function(tab_id, col_id = NULL) {
    url <- ___
    lst <- ___
@@ -409,6 +433,7 @@ get_data("FLYV41")
 :::
    6) Given the information about variables in a data set we can construct the url to retrieve the data in csv format:
       ```{r}
+      #| eval: false
       tab_id <- "FLYV41"
       url <- str_c("https://api.statbank.dk/v1/tableinfo/", tab_id, "?lang=en")
       lst <- read_json(url, simplifyVector = T)
@@ -422,7 +447,8 @@ get_data("FLYV41")
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat <- get_data("FOLK1A", c(2, 3, 5))
 dat
 write_csv(dat, "test.csv")
@@ -433,14 +459,16 @@ write_csv(dat, "test.csv")
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 library(openxlsx)
 write.xlsx(dat, "test.xlsx", sheetName = "FOLK1A")
 
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 library(openxlsx)
 write.xlsx(___)
 
@@ -459,10 +487,10 @@ tuple nurse {
 }
 
 tuple shift {
-   string departmentName;
+   string department_name;
    string day;
-   int startTime;
-   int endTime;
+   int start_time;
+   int end_time;
 }
 ```
 
@@ -506,7 +534,8 @@ cat(read_file("test.dat"))
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 file = "test.dat"
 write_lines("nurses = {", file)
 write_lines(___, ___, append = TRUE)
@@ -528,7 +557,8 @@ Load datasets
 library(ds)
 library(tidyverse)
 nurses <- read_csv(system.file("extdata/nurses.csv", package = "ds"))
-shifts <- read_csv(system.file("extdata/shifts.csv", package = "ds"))
+shifts <- read_csv(system.file("extdata/shifts.csv", package = "ds")) |>
+  snake_case_columns()
 ```
 
 
@@ -539,7 +569,8 @@ nurses |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint 2"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 nurses |>
    mutate(across(where(___), ~str_c('___', .x, '___')))
 ```
@@ -572,7 +603,8 @@ nurses |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 nurses |>
    mutate(across(where(is.character), ~str_c('"', .x, '"'))) |>
    unite("tuple", everything(), sep = ___, remove = ___)
@@ -591,7 +623,8 @@ nurses |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 nurses |>
    mutate(across(where(is.character), ~str_c('"', .x, '"'))) |>
    unite("tuple", everything(), sep = ", ", remove = FALSE) |>
@@ -613,7 +646,8 @@ nurses |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 nurses |>
    mutate(across(where(is.character), ~str_c('"', .x, '"'))) |>
    unite("tuple", everything(), sep = ", ", remove = FALSE) |>
@@ -645,7 +679,8 @@ cat(read_file("test.dat"))  # to have a look
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint 2"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 write_tuple <- function(dat, file) {
    write_lines("nurses = {", file, sep = "\n   ")
    tuples <- dat |>
@@ -659,7 +694,8 @@ cat(read_file("test.dat"))  # to have a look
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint 1"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 write_tuple <- function(dat, file) {
    write_lines(___)
    ___
@@ -735,6 +771,7 @@ cat(read_file("test.dat"))  # to have a look
 9) Write `nurses` and `shifts` to a single data file.
 
 
-```{r, include=FALSE}
+```{r}
+#| include: false
 unlink("test.dat")
 ```

@@ -4,6 +4,7 @@
 .Ruserdata
 /book/_book/
 /book/.quarto/
+/book/downloads/
 .httr-oauth
 .DS_Store
 **temp

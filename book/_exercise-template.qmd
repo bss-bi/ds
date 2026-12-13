@@ -1,0 +1,22 @@
+::: {.callout-note title="Quarto exercise template"}
+
+<a href="downloads/exercise.qmd" download="exercise.qmd">Download the Quarto exercise template</a>
+and save it in your course project. Alternatively, update the course package
+first and create the same file from the R Console:
+
+```{r}
+#| eval: false
+remotes::install_github("bss-bi/ds", subdir = "ds-package")
+ds::use_exercise()
+```
+
+If needed, install `remotes` once with `install.packages("remotes")`. If `ds` was
+already loaded, restart R after updating it. Use a different filename for each
+exercise, for example `ds::use_exercise("exercise-2.qmd")`. Existing files are
+never overwritten.
+
+Open the `.qmd` file in RStudio, replace the title and author, and add the exercise
+questions and your answers. Click **Render** to create an HTML document. Set a
+code chunk's `eval` option to `true` when its code is ready to run during rendering.
+
+:::

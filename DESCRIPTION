@@ -6,11 +6,13 @@ License: GPL (>= 3)
 Imports:
     babynames,
     conflicted,
+    countdown,
     devtools,
     dslabs,
     DT,
     gapminder,
     geodist,
+    here,
     htmltools,
     jsonlite,
     kableExtra,
@@ -23,4 +25,5 @@ Imports:
     renv,
     rmarkdown,
     skimr,
-    tidyverse
+    tidyverse,
+    xaringan

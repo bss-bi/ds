@@ -40,7 +40,7 @@ jobs:
       - name: Restore R packages
         uses: r-lib/actions/setup-renv@v2
 
-      - name: Install course data package and render book
+      - name: Install course data package and render book and slides
         run: Rscript scripts/render-book.R
 
       - name: Publish rendered book

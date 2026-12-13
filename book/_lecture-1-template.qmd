@@ -1,0 +1,21 @@
+::: {.callout-note title="Lecture 1 template"}
+
+<a href="downloads/l1.qmd" download="l1.qmd">Download the Quarto template for Lecture 1</a>
+and save it in your course project. It contains exercise questions and space for
+your answers for L1a and L1b.
+
+Alternatively, update the course package from GitHub first, then create the same
+file from the R Console:
+
+```{r}
+#| eval: false
+remotes::install_github("bss-bi/ds", subdir = "ds-package")
+ds::use_lecture(1)
+```
+
+If needed, install `remotes` once with `install.packages("remotes")`. If `ds` was
+already loaded, restart R after updating it. The function saves `l1.qmd` in your
+current working directory and will not overwrite an existing file. Open it in
+RStudio, write your answers and use **Render** to create an HTML document.
+
+:::

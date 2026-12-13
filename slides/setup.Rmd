@@ -1,0 +1,65 @@
+```{r setup, include=FALSE}
+here::i_am("slides/setup.Rmd")
+source(here::here("scripts", "prepare-slide-assets.R"), local = TRUE)
+slide_render_dir <- knitr::opts_knit$get("output.dir")
+if (is.null(slide_render_dir)) slide_render_dir <- getwd()
+slide_render_dir <- normalizePath(slide_render_dir)
+prepare_slide_assets(here::here(), slide_render_dir)
+slide_links_file <- here::here("book", "_links.md")
+
+# Resolve images inside the staged deck when publishing, so HTML stays portable.
+slide_image_path <- function(filename) {
+  if (identical(slide_render_dir, here::here("slides", "_output"))) {
+    here::here("slides", "_output", "img", filename)
+  } else {
+    here::here("slides", "img", filename)
+  }
+}
+
+# knitr embeds fig.path in the HTML, so express the here-based path relatively.
+slide_figure_path <- function(prefix = "figure-") {
+  absolute_path <- slide_image_path(prefix)
+  output_prefix <- paste0(slide_render_dir, "/")
+  if (!startsWith(absolute_path, output_prefix)) {
+    stop("Figure output must be inside the slide rendering directory.")
+  }
+  substring(absolute_path, nchar(output_prefix) + 1L)
+}
+
+options(htmltools.dir.version = FALSE, dplyr.print_min = 6,
+        dplyr.print_max = 6, width = 78)
+knitr::opts_chunk$set(echo = TRUE, fig.width = 6, fig.asp = 0.5,
+                     fig.path = slide_figure_path(), out.width = "100%",
+                     fig.align = "center", dpi = 300, message = FALSE)
+set.seed(1234)
+library(countdown)
+library(tidyverse)
+library(htmltools)
+library(kableExtra)
+library(conflicted)
+conflict_prefer("filter", "dplyr", quiet = TRUE)
+conflict_prefer("select", "dplyr", quiet = TRUE)
+conflict_prefer("lag", "dplyr", quiet = TRUE)
+options(dplyr.summarise.inform = FALSE, readr.show_col_types = FALSE)
+
+add_footer <- function(module_number_prefix, module_name, r_cloud_id = NA,
+                       notes_file = NULL, slide_stem = NULL) {
+  stem <- if (is.null(slide_stem)) {
+    paste0(module_number_prefix, "_", module_name)
+  } else {
+    slide_stem
+  }
+  if (is.null(notes_file)) notes_file <- paste0(stem, ".html")
+  links <- list(
+    tags$a(href = paste0("../", notes_file), target = "_blank", "Notes"),
+    " | ", tags$a(href = paste0(stem, "-slides.html"), "Slides"),
+    " | ", tags$a(href = paste0("https://github.com/bss-bi/ds/blob/main/slides/",
+                               stem, "-slides.Rmd"), target = "_blank", "Source"))
+  if (!is.na(r_cloud_id)) {
+    links <- c(links, list(" | ", tags$a(
+      href = paste0("https://rstudio.cloud/spaces/426101/content/", r_cloud_id),
+      target = "_blank", "TFA practice project")))
+  }
+  tags$div(class = "my-footer", tags$span(do.call(tagList, links)))
+}
+```

@@ -10,3 +10,6 @@ if (is.null(quarto::quarto_path())) {
 }
 install.packages("ds-package", repos = NULL, type = "source")
 quarto::quarto_render("book", output_format = "html")
+
+source("scripts/render-slides.R")
+render_slides()

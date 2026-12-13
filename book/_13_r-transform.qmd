@@ -7,7 +7,8 @@ source("setup.R")
 
 {{< include _links.md >}}
 
-```{r, include=FALSE}
+```{r}
+#| include: false
 module_number_prefix <- "13"
 module_number <- as.numeric(module_number_prefix)
 module_name <- "r-transform"
@@ -34,7 +35,7 @@ By the end of this module, you are expected to be able to:
 * Transform data.
 * Clean data.
 
-The learning outcomes relate to the [overall learning goals](https://bss-osca.github.io/tfa/lg-course.html#lg-course) number 7, 11-14 and 18 of the course.
+This module contributes to the [course learning goals](99_f_learning-goals.qmd#sec-lg-course) [4](99_f_learning-goals.qmd#sec-lg-4), [6](99_f_learning-goals.qmd#sec-lg-6), [7](99_f_learning-goals.qmd#sec-lg-7) and [12](99_f_learning-goals.qmd#sec-lg-12).
 
 <!-- SOLO increasing: identify · memorise · name · do simple procedure · collect data · -->
 <!-- enumerate · describe · interpret · formulate · list · paraphrase · combine · do -->
@@ -178,7 +179,8 @@ df1 |> semi_join(df2, by = "x") |> nrow()
 
 * The 'Data transformation with dplyr' cheatsheet is very useful. Find the newest version in RStudio **Help > Cheatsheets**.
 
-```{r, echo=FALSE}
+```{r}
+#| echo: false
 link_slide_file_text(module_number_prefix, module_name)
 ```
 
@@ -188,15 +190,21 @@ link_slide_file_text(module_number_prefix, module_name)
 
 ### Exercise (gapminder) {#sec-ex-gapminder1}
 
-Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 The gapminder data set provides values for life expectancy, GDP per capita, and population, every five years, from 1952 to 2007 for 142 countries. The data can be loaded using the gapminder package:
 
-```{r message = FALSE, warning = FALSE}
+```{r}
+#| message: false
+#| warning: false
 library(gapminder)
 data(gapminder, package = "gapminder")
+gapminder <- gapminder |>
+  rename(life_exp = lifeExp, gdp_per_cap = gdpPercap)
 gapminder
 ```
+
+We rename the original package columns `lifeExp` and `gdpPercap` to `life_exp` and `gdp_per_cap` for our analysis. The package data is unchanged.
 
 Let us try to examine the dataset (use pipes `|>` as much as possible).
 
@@ -256,7 +264,8 @@ gapminder |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 gapminder |>
   distinct(___) |>
   pull(___) |>
@@ -273,7 +282,7 @@ gapminder |>
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 gapminder |>
-  filter(lifeExp < 29)
+  filter(life_exp < 29)
 ```
 :::
 
@@ -305,7 +314,7 @@ gapminder |>
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 gapminder |>
-  select(year, lifeExp)
+  select(year, life_exp)
 ```
 :::
 
@@ -315,7 +324,7 @@ gapminder |>
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 gapminder |>
-  select(country, gdpPercap)
+  select(country, gdp_per_cap)
 ```
 :::
 
@@ -326,15 +335,16 @@ gapminder |>
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 gapminder |>
-   filter((gdpPercap > 40000 & continent == "Europe") | (gdpPercap < 500 & continent == "Africa")) |>
+   filter((gdp_per_cap > 40000 & continent == "Europe") | (gdp_per_cap < 500 & continent == "Africa")) |>
    # print(n=Inf) |>   # if want to see the intermediate results
-   select(continent, country, gdpPercap) # |> print(n=Inf)
+   select(continent, country, gdp_per_cap) # |> print(n=Inf)
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 gapminder |>
-   filter((gdpPercap > ___ & continent == ___) | (___)) |>
+   filter((gdp_per_cap > ___ & continent == ___) | (___)) |>
    # print(n=Inf) |>   # if want to see the intermediate results
    select(continent, ___, ___) # |> print(n=Inf)
 ```
@@ -346,7 +356,7 @@ gapminder |>
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 gapminder |>
-  mutate(gdp = pop * gdpPercap)
+  mutate(gdp = pop * gdp_per_cap)
 ```
 :::
 
@@ -360,32 +370,34 @@ In general GDP numbers are large and abstract. Let us try to calculate relative 
 ```{r}
 mean_dk <- gapminder |>
   filter(country == "Denmark") |>
-  pull(gdpPercap) |>
+  pull(gdp_per_cap) |>
   mean()
 dat <- gapminder |>
-  mutate(gdpPercapRel = gdpPercap/mean_dk)
+  mutate(gdp_per_cap_rel = gdp_per_cap/mean_dk)
 ```
 
 The relative GDP per capita numbers are, in general, well below 1. We see that most of the countries covered by this dataset have substantially lower GDP per capita, relative to Denmark, across the entire time period.
 :::
 ::: {.callout-warning collapse="true" title="Hint 2"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat <- gapminder |>
-  mutate(gdpPercapRel = ___)
+  mutate(gdp_per_cap_rel = ___)
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint 1"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 mean_dk <- gapminder |>
   filter(country == "Denmark") |>
   pull(___) |>
   mean()
 ```
 
-First you must calculate the mean of Danish `gdpPercap` and next use that to add a new column `gdpPercapRel`.
+First you must calculate the mean of Danish `gdp_per_cap` and next use that to add a new column `gdp_per_cap_rel`.
 :::
 
-   (@) Use `mutate` to calculate GDP per capita relative to mean GDP per capita in Denmark over the whole period (`gdpPercap` divided by the mean of Danish `gdpPercap`). Have a look at the calculated data. Does the numbers seem reasonable? I perceive Denmark to be a "high GDP" country, so I predict that the distribution of `gdpPercapRel` is located below 1, possibly even well below.
+   (@) Use `mutate` to calculate GDP per capita relative to mean GDP per capita in Denmark over the whole period (`gdp_per_cap` divided by the mean of Danish `gdp_per_cap`). Have a look at the calculated data. Does the numbers seem reasonable? I perceive Denmark to be a "high GDP" country, so I predict that the distribution of `gdp_per_cap_rel` is located below 1, possibly even well below.
 
 
    (@) Use `arrange` to order
@@ -404,7 +416,7 @@ gapminder |>
 ```{r}
 gapminder |>
   filter(year == 2007) |>
-  arrange(lifeExp)
+  arrange(life_exp)
 ```
 :::
 
@@ -415,7 +427,7 @@ gapminder |>
 ```{r}
 gapminder |>
   filter(year == 2007) |>
-  arrange(desc(lifeExp))
+  arrange(desc(life_exp))
 ```
 :::
 
@@ -484,7 +496,7 @@ gapminder |>
 ```{r}
 gapminder |>
   group_by(continent) |>
-  summarize(avg_lifeExp = mean(lifeExp))
+  summarize(avg_life_exp = mean(life_exp))
 ```
 :::
 
@@ -496,7 +508,7 @@ gapminder |>
 gapminder |>
   filter(continent == "Asia") |>
   group_by(year) |>
-  summarize(min_lifeExp = min(lifeExp), max_lifeExp = max(lifeExp))
+  summarize(min_life_exp = min(life_exp), max_life_exp = max(life_exp))
 ```
 :::
 
@@ -508,19 +520,20 @@ gapminder |>
 ```{r}
 gapminder |>
   group_by(country) |>                 # group by country
-  select(country, year, lifeExp) |>    # select relevant columns
+  select(country, year, life_exp) |>    # select relevant columns
   arrange(year, .by_group = TRUE) |>   # make sure that data is sorted correct
-  mutate(lifeExp_gain = lifeExp - first(lifeExp)) |>
+  mutate(life_exp_gain = life_exp - first(life_exp)) |>
   filter(year < 1963)                   # just for nice printing
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 gapminder |>
   group_by(country) |>                 # group by country
-  select(country, year, lifeExp) |>    # select relevant columns
+  select(country, year, life_exp) |>    # select relevant columns
   arrange(year, .by_group = TRUE) |>   # make sure that data is sorted correct
-  mutate(lifeExp_gain = ___) |>        # define new variable
+  mutate(life_exp_gain = ___) |>        # define new variable
   filter(year < 1963)                   # just for nice printing
 ```
 
@@ -535,9 +548,9 @@ The `first` function may be helpful to extract the first value from a vector in 
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 gapminder |>
-  select(country, year, continent, lifeExp) |>
+  select(country, year, continent, life_exp) |>
   group_by(continent, country) |>
-  mutate(le_delta = lifeExp - lag(lifeExp)) |>
+  mutate(le_delta = life_exp - lag(life_exp)) |>
   summarize(worst_le_delta = min(le_delta, na.rm = TRUE)) |>
   slice_min(worst_le_delta) |>
   arrange(worst_le_delta)
@@ -546,17 +559,18 @@ gapminder |>
 Mostly you are seeing what genocide looks like in dry statistics on average life expectancy.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 gapminder |>
-  select(country, year, continent, lifeExp) |>             # select relevant columns
+  select(country, year, continent, life_exp) |>             # select relevant columns
   group_by(continent, country) |>                          # group
-  mutate(le_delta = ___) |>                                # within country, take (lifeExp in year i) - (lifeExp in year i - 1)
+  mutate(le_delta = ___) |>                                # within country, take (life_exp in year i) - (life_exp in year i - 1)
   summarize(worst_le_delta = min(___, na.rm = TRUE)) |>    # find lowest value
   slice_min(worst_le_delta) |>                             # find min in each continent
   arrange(worst_le_delta)                                   # arrange
 ```
 
-The `lag` function is useful to select the value in the previous row. Positive values of `le_delta` means lifeExp went up, negative means it went down. Break the code into pieces, starting at the top, and inspect the intermediate results. These commands are built up gradually, with lots of errors and refinements along the way.
+The `lag` function is useful to select the value in the previous row. Positive values of `le_delta` means life_exp went up, negative means it went down. Break the code into pieces, starting at the top, and inspect the intermediate results. These commands are built up gradually, with lots of errors and refinements along the way.
 :::
 
   (@) Which country experienced the sharpest 5-year drop in life expectancy in each continent? Recall that the Gapminder data only has data every five years, e.g. for 1952, 1957, etc. So this really means looking at life expectancy changes between adjacent timepoints.
@@ -567,7 +581,7 @@ The `lag` function is useful to select the value in the previous row. Positive v
 
 ### Exercise (babynames) {#sec-ex-babynames1}
 
-Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 The package babynames contains the dataset `babynames` provided by the U.S. Social Security Administration. For each year from 1880 to 2017, the number of children of each sex given each name. All names with more than 5 uses are given (source: http://www.ssa.gov/oact/babynames/limits.html).
 
@@ -671,7 +685,8 @@ babynames |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 babynames |>
   filter(___) |>
   select(name, n) |>
@@ -702,7 +717,8 @@ babynames |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 babynames ___
   filter(____) ___
   ____(total = ___, first = ___)
@@ -721,7 +737,8 @@ babynames |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 babynames |>
   _______(name, sex) |>
   _______(total = _____(n)) |>
@@ -754,7 +771,8 @@ babynames |>
 The same results if you use `n` since in the same order.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 babynames |>
   group_by(___, ___) |>
   ___(rank = ___(desc(___))) |>
@@ -779,24 +797,27 @@ babynames |>
 
 ### Exercise (profit) {#sec-ex-profit1}
 
-```{r, eval=FALSE, include=FALSE}
+```{r}
+#| eval: false
+#| include: false
 lines <- read_lines("test.txt", n_max = 3)
 cat(lines, sep = "\n")
-dat <- read_csv("test.txt")
+dat <- read_csv("test.txt") |>
+  snake_case_columns()
 write_csv(dat, "profit_char.csv")
 skim(dat)
 
 dat <- read_csv(
   "profit_char.csv",
-  col_types = cols(Quarter = col_number(),
-  Channel = col_character(),
-  `Customer ID` = col_character(),
-  Country = col_character(),
-  `Product Line` = col_character(),
-  Revenue = col_number(),
-  `Product Cost` = col_number(),
-  `Customer Service Cost` = col_number(),
-  Profit = col_number())
+  col_types = cols(quarter = col_number(),
+  channel = col_character(),
+  customer_id = col_character(),
+  country = col_character(),
+  product_line = col_character(),
+  revenue = col_number(),
+  product_cost = col_number(),
+  customer_service_cost = col_number(),
+  profit = col_number())
                 )
 
 write_csv(dat, "profit_full.csv")
@@ -805,40 +826,42 @@ skim(dat)
 
 # make messy
 set.seed(42)
-dat <- read_csv("test.txt")
+dat <- read_csv("test.txt") |>
+  snake_case_columns()
 idx <- sample(1:nrow(dat), round(runif(1)*500), replace = F)
-dat$Quarter[idx] <- str_replace(dat$Quarter[idx], "Q", "")
+dat$quarter[idx] <- str_replace(dat$quarter[idx], "Q", "")
 idx <- sample(1:nrow(dat), round(runif(1)*500), replace = F)
-dat$Quarter[idx] <- str_replace(dat$Quarter[idx], "Q", "q")
+dat$quarter[idx] <- str_replace(dat$quarter[idx], "Q", "q")
 
 idx <- sample(1:nrow(dat), round(runif(1)*100), replace = F)
-dat$Revenue[idx] <- ""
+dat$revenue[idx] <- ""
 idx <- sample(1:nrow(dat), round(runif(1)*50), replace = F)
-dat$Revenue[idx] <- "?"
+dat$revenue[idx] <- "?"
 idx <- sample(1:nrow(dat), round(runif(1)*50), replace = F)
-dat$Revenue[idx] <- "unknown"
+dat$revenue[idx] <- "unknown"
 idx <- sample(1:nrow(dat), round(runif(1)*50), replace = F)
-dat$Revenue[idx] <- "Unknown"
+dat$revenue[idx] <- "Unknown"
 
 idx <- sample(1:nrow(dat), round(runif(1)*100), replace = F)
-dat$`Customer Service Cost`[idx] <- "NA"
+dat$customer_service_cost[idx] <- "NA"
 idx <- sample(1:nrow(dat), round(runif(1)*100), replace = F)
-dat$`Customer Service Cost`[idx] <- "?"
+dat$customer_service_cost[idx] <- "?"
 
 idx <- sample(1:nrow(dat), round(runif(1)*100), replace = F)
-dat$`Product Cost`[idx] <- ""
+dat$product_cost[idx] <- ""
 
 write_csv(dat, "profit_raw.csv")
 ```
 
-Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 Consider the dataset profit containing quarterly financial records for each costumer, product, etc.:
 
 ```{r}
 library(skimr)
 path <- system.file("extdata/profit_raw.csv", package = "ds")
-profit <- read_csv(path)
+profit <- read_csv(path) |>
+  snake_case_columns()
 skim(profit)
 ```
 
@@ -848,10 +871,10 @@ Note that it seems that the dataset need to be cleaned. All columns are strings 
 View(profit)
 ```
 
-First focus on column `Quarter` which currently has `r profit |> distinct(Quarter) |> nrow()` distinct values:
+First focus on column `quarter` which currently has `r profit |> distinct(quarter) |> nrow()` distinct values:
 
 ```{r}
-profit |> distinct(Quarter)
+profit |> distinct(quarter)
 ```
 
 You would like it to be a numeric with values 1-4.
@@ -859,16 +882,17 @@ You would like it to be a numeric with values 1-4.
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 profit <- profit |>
-  mutate(Quarter = str_remove(Quarter, "q") |> str_remove("Q") |> as.numeric())
-profit |> distinct(Quarter)
+  mutate(quarter = str_remove(quarter, "q") |> str_remove("Q") |> as.numeric())
+profit |> distinct(quarter)
 
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 profit <- profit |>
-  mutate(Quarter = str_remove(___, "q") |> str_remove(___) |> as.numeric())
-profit |> distinct(Quarter)
+  mutate(quarter = str_remove(___, "q") |> str_remove(___) |> as.numeric())
+profit |> distinct(quarter)
 ```
 :::
 
@@ -877,26 +901,26 @@ profit |> distinct(Quarter)
 Let us look at the next columns:
 
 ```{r}
-profit |> distinct(Channel) |> pull()
-profit |> distinct(`Customer ID`) |> pull()
-profit |> distinct(Country) |> pull()
-profit |> distinct(`Product Line`) |> pull()
+profit |> distinct(channel) |> pull()
+profit |> distinct(customer_id) |> pull()
+profit |> distinct(country) |> pull()
+profit |> distinct(product_line) |> pull()
 ```
 
-These seem to be okay. The last columns should be numbers. Let us consider `Revenue`.
+These seem to be okay. The last columns should be numbers. Let us consider `revenue`.
 
 ```{r}
-profit |> distinct(Revenue) |> pull() |> head(n = 100)
+profit |> distinct(revenue) |> pull() |> head(n = 100)
 ```
 
 Most values start with a dollar sign. Let us have a look at the other ones:
 
 ```{r}
-profit |> filter(!str_starts(Revenue, fixed("$")))
+profit |> filter(!str_starts(revenue, fixed("$")))
 na_values <- profit |>
-  filter(!str_starts(Revenue, fixed("$"))) |>
-  distinct(Revenue) |>
-  pull(Revenue)
+  filter(!str_starts(revenue, fixed("$"))) |>
+  distinct(revenue) |>
+  pull(revenue)
 na_values
 ```
 
@@ -905,50 +929,55 @@ The expression is a bit complex. Let us break it up. Function `fixed` just retur
 Note that different strings have been used to indicate `NA` values (`r na_values`). Let us first use a single value to indicate `NA` (a question mark):
 ```{r}
 profit <- profit |>
-  mutate(Revenue = str_replace_all(Revenue, c("unknown" = "?", "Unknown" = "?")))
+  mutate(revenue = str_replace_all(revenue, c("unknown" = "?", "Unknown" = "?")))
 ```
 
 Next, we replace all `?` with `NA`:
 ```{r}
 profit <- profit |>
-  mutate(Revenue = na_if(Revenue, "?"))
+  mutate(revenue = na_if(revenue, "?"))
 profit |> # check
-  filter(!str_starts(Revenue, fixed("$")))
+  filter(!str_starts(revenue, fixed("$")))
 ```
 
 Finally, we remove all dollar signs:
 
 ```{r}
 profit <- profit |>
-  mutate(Revenue = str_remove(Revenue, fixed("$ ")) |> as.numeric())
+  mutate(revenue = str_remove(revenue, fixed("$ ")) |> as.numeric())
 profit
 ```
 
 As one pipe:
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 profit <- profit |>
-  mutate(Revenue = str_replace_all(Revenue, c("unknown" = "?", "Unknown" = "?"))) |>
-  mutate(Revenue = na_if(Revenue, "?")) |>
-  mutate(Revenue = str_remove(Revenue, fixed("$ ")) |> as.numeric())
+  mutate(revenue = str_replace_all(revenue, c("unknown" = "?", "Unknown" = "?"))) |>
+  mutate(revenue = na_if(revenue, "?")) |>
+  mutate(revenue = str_remove(revenue, fixed("$ ")) |> as.numeric())
 ```
 
 
-  2) Convert the remaining columns to numeric like shown for `Revenue` above.
+  2) Convert the remaining columns to numeric like shown for `revenue` above.
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, message=FALSE}
-profit <- read_csv(path)
+```{r}
+#| message: false
+profit <- read_csv(path) |>
+  snake_case_columns()
 profit <- profit |>
-  mutate(across(Revenue:Profit, ~str_replace_all(.x, c("unknown" = "?", "Unknown" = "?")) )) |>
-  mutate(across(Revenue:Profit, ~na_if(.x, "?") )) |>
-  mutate(across(Revenue:Profit, ~str_remove(.x, fixed("$ ")) |> as.numeric() ))
+  mutate(across(revenue:profit, ~str_replace_all(.x, c("unknown" = "?", "Unknown" = "?")) )) |>
+  mutate(across(revenue:profit, ~na_if(.x, "?") )) |>
+  mutate(across(revenue:profit, ~str_remove(.x, fixed("$ ")) |> as.numeric() ))
 profit
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 profit <- read_csv(path) |>
+  snake_case_columns() |>
   mutate(across(___:___, ~str_replace_all(.x, c("unknown" = "?", "Unknown" = "?")) )) |>
   mutate(across(___:___, ~na_if(.x, "?") )) |>
   mutate(across(___:___, ~str_remove(.x, fixed("$ ")) |> as.numeric() ))
@@ -959,12 +988,14 @@ profit
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, message=FALSE}
+```{r}
+#| message: false
 profit <- read_csv(path) |>
-  mutate(Quarter = str_remove(Quarter, "q") |> str_remove("Q") |> as.numeric()) |>
-  mutate(across(Revenue:Profit, ~str_replace_all(.x, c("unknown" = "?", "Unknown" = "?")) )) |>
-  mutate(across(Revenue:Profit, ~na_if(.x, "?") )) |>
-  mutate(across(Revenue:Profit, ~str_remove(.x, fixed("$ ")) |> as.numeric() ))
+  snake_case_columns() |>
+  mutate(quarter = str_remove(quarter, "q") |> str_remove("Q") |> as.numeric()) |>
+  mutate(across(revenue:profit, ~str_replace_all(.x, c("unknown" = "?", "Unknown" = "?")) )) |>
+  mutate(across(revenue:profit, ~na_if(.x, "?") )) |>
+  mutate(across(revenue:profit, ~str_remove(.x, fixed("$ ")) |> as.numeric() ))
 skim(profit)
 ```
 :::
@@ -976,17 +1007,18 @@ skim(profit)
 ::: {.callout-warning collapse="true" title="Solution"}
 ```{r}
 profit <- profit |>
-  mutate(Profit_calc = Revenue - `Product Cost` - `Customer Service Cost`, Diff = abs(Profit - Profit_calc)) |>
-  mutate(Profit = if_else(Diff > 0 & Diff <= 1, Profit_calc, Profit, missing = Profit) )
-profit |> filter(Diff == 1, is.na(Profit_calc))  # check
+  mutate(profit_calc = revenue - product_cost - customer_service_cost, diff = abs(profit - profit_calc)) |>
+  mutate(profit = if_else(diff > 0 & diff <= 1, profit_calc, profit, missing = profit) )
+profit |> filter(diff == 1, is.na(profit_calc))  # check
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 profit <- profit |>
-  mutate(Profit_calc = Revenue - `Product Cost` - `Customer Service Cost`, Diff = abs(___)) |>
-  mutate(Profit = if_else(Diff > 0 & Diff <= 1, ___, Profit, Profit) )
-profit |> filter(Diff == 1, is.na(Profit_calc))  # check
+  mutate(profit_calc = revenue - product_cost - customer_service_cost, diff = abs(___)) |>
+  mutate(profit = if_else(diff > 0 & diff <= 1, ___, profit, profit) )
+profit |> filter(diff == 1, is.na(profit_calc))  # check
 ```
 :::
 
@@ -997,44 +1029,46 @@ profit |> filter(Diff == 1, is.na(Profit_calc))  # check
 ```{r}
 profit <- profit |>
   rowwise() |>
-  mutate(c_na = sum(is.na(c_across(Revenue:Profit)))) |>
-  mutate(Revenue = if_else(is.na(Revenue) & c_na == 1, Profit + `Product Cost` + `Customer Service Cost`, Revenue, Revenue),
-         `Product Cost` = if_else(is.na(`Product Cost`) & c_na == 1, - Profit + Revenue - `Customer Service Cost`, `Product Cost`),
-         `Customer Service Cost` = if_else(is.na(`Customer Service Cost`) & c_na == 1, - Profit + Revenue - `Product Cost`, `Customer Service Cost`)) |>
-  select(Quarter:Profit)
+  mutate(c_na = sum(is.na(c_across(revenue:profit)))) |>
+  mutate(revenue = if_else(is.na(revenue) & c_na == 1, profit + product_cost + customer_service_cost, revenue, revenue),
+         product_cost = if_else(is.na(product_cost) & c_na == 1, - profit + revenue - customer_service_cost, product_cost),
+         customer_service_cost = if_else(is.na(customer_service_cost) & c_na == 1, - profit + revenue - product_cost, customer_service_cost)) |>
+  select(quarter:profit)
 
 # check - do numbers match
 profit |>
-  mutate(Profit_calc = Revenue - `Product Cost` - `Customer Service Cost`, Diff = abs(Profit - Profit_calc)) |>
-  filter(Diff > 0)
+  mutate(profit_calc = revenue - product_cost - customer_service_cost, diff = abs(profit - profit_calc)) |>
+  filter(diff > 0)
 
 # check - find NA values
 profit |>
   rowwise() |>
-  mutate(c_na = sum(is.na(c_across(Revenue:Profit)))) |>
+  mutate(c_na = sum(is.na(c_across(revenue:profit)))) |>
   filter(c_na > 0)
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint 2"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 profit <- profit |>
   rowwise() |>
-  mutate(c_na = sum(is.na(c_across(Revenue:Profit)))) |>
-  mutate(Revenue = if_else(is.na(___) & c_na == 1, ___, Revenue, Revenue),
-         `Product Cost` = if_else(is.na(___) & c_na == 1, ___, `Product Cost`),
-         `Customer Service Cost` = if_else(is.na(___) & c_na == 1, ___, `Customer Service Cost`)) |>
-  select(Quarter:Profit)
+  mutate(c_na = sum(is.na(c_across(revenue:profit)))) |>
+  mutate(revenue = if_else(is.na(___) & c_na == 1, ___, revenue, revenue),
+         product_cost = if_else(is.na(___) & c_na == 1, ___, product_cost),
+         customer_service_cost = if_else(is.na(___) & c_na == 1, ___, customer_service_cost)) |>
+  select(quarter:profit)
 ```
 
 You can check you calculations using your code from Question 5.
 :::
 ::: {.callout-warning collapse="true" title="Hint 1"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 # To find the number of missing values (`NA`) you can create a new column
 # counting the number of missing values:
 profit <- profit |>
   rowwise() |>
-  mutate(ct_na = sum(is.na(c_across(Revenue:Profit)))) |>
+  mutate(ct_na = sum(is.na(c_across(revenue:profit)))) |>
   ungroup()
 profit |> filter(ct_na >= 1)
 ```
@@ -1042,17 +1076,18 @@ profit |> filter(ct_na >= 1)
 Recall that profit = revenue - product costs - customer service cost; that is, if a single value of these are missing then the value can be calculated using the other ones.
 :::
 
-   6) Recalculate values in columns `Revenue` to `Profit` if possible.
+   6) Recalculate values in columns `revenue` to `profit` if possible.
 
 
 
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, message=FALSE}
+```{r}
+#| message: false
 profit |>
-  group_by(Quarter) |>
-  slice_max(Profit, n = 2)
+  group_by(quarter) |>
+  slice_max(profit, n = 2)
 ```
 :::
 
@@ -1061,21 +1096,24 @@ profit |>
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, message=FALSE}
+```{r}
+#| message: false
 profit |>
-  group_by(Quarter, `Customer ID`) |>
-  summarise(Profit = sum(Profit)) |>
-  slice_max(Profit, n = 2)
+  group_by(quarter, customer_id) |>
+  summarise(profit = sum(profit)) |>
+  slice_max(profit, n = 2)
 ```
 
 The results are not the same since use another group by.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, message=FALSE, eval=FALSE}
+```{r}
+#| message: false
+#| eval: false
 profit |>
-  group_by(___, `Customer ID`) |>
-  summarise(Profit = ___) |>
-  slice_max(Profit, n = 2)
+  group_by(___, customer_id) |>
+  summarise(profit = ___) |>
+  slice_max(profit, n = 2)
 ```
 :::
 
@@ -1083,11 +1121,12 @@ profit |>
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, message=FALSE}
+```{r}
+#| message: false
 profit |>
-  group_by(`Product Line`) |>
-  summarise(Profit = sum(Profit)) |>
-  slice_max(Profit)
+  group_by(product_line) |>
+  summarise(profit = sum(profit)) |>
+  slice_max(profit)
 # ... repeat
 
 # Using a function
@@ -1095,10 +1134,10 @@ summarise_profit  <- function(data, group_var, summarise_var) {
   data |>
     group_by(across({{ group_var }})) |>
     summarise(across({{ summarise_var }}, sum)) |>
-    slice_max(Profit)
+    slice_max(profit)
 }
-summarise_profit(profit, `Product Line`, Profit)
-summarise_profit(profit, `Customer ID`, Profit)
+summarise_profit(profit, product_line, profit)
+summarise_profit(profit, customer_id, profit)
 # ... repeat
 
 # Using purrr package to get a single tibble (if interested in the purrr package)
@@ -1108,8 +1147,8 @@ max_profit <- map_df(
   ~{
       tmp <- profit |>
         group_by(.data[[.x]]) |>
-        summarise(Profit = sum(Profit), .groups = "drop") |>
-        slice_max(Profit)
+        summarise(profit = sum(profit), .groups = "drop") |>
+        slice_max(profit)
       tibble(by = .x,
         best = as.character(tmp[[1,1]]),
         profit = tmp[[1,2]]
@@ -1120,11 +1159,13 @@ max_profit
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, message=FALSE, eval=FALSE}
+```{r}
+#| message: false
+#| eval: false
 profit |>
   group_by(___) |>
-  summarise(Profit = ___) |>
-  slice_max(Profit)
+  summarise(profit = ___) |>
+  slice_max(profit)
 # ... repeat
 ```
 :::
@@ -1134,11 +1175,12 @@ profit |>
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, message=FALSE}
+```{r}
+#| message: false
 profit |>
-  group_by(`Customer ID`) |>
-  distinct(Country) |>
-  count(`Customer ID`)
+  group_by(customer_id) |>
+  distinct(country) |>
+  count(customer_id)
 ```
 :::
 
@@ -1147,9 +1189,10 @@ profit |>
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, message=FALSE}
+```{r}
+#| message: false
 profit |>
-  arrange(desc(Profit), desc(Revenue))
+  arrange(desc(profit), desc(revenue))
 ```
 :::
 
@@ -1159,23 +1202,26 @@ profit |>
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, message=FALSE}
+```{r}
+#| message: false
 profit |>
-  group_by(`Product Line`) |>
-  summarise(cost = sum(`Product Cost` + `Customer Service Cost`)) |>
+  group_by(product_line) |>
+  summarise(cost = sum(product_cost + customer_service_cost)) |>
   # print() |>   # if want a peek before slicing
   slice_max(cost)
 
 profit |>
-  group_by(`Product Line`) |>
-  summarise(cost = sum(`Product Cost`)) |>
+  group_by(product_line) |>
+  summarise(cost = sum(product_cost)) |>
   slice_min(cost)
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, message=FALSE, eval=FALSE}
+```{r}
+#| message: false
+#| eval: false
 profit |>
-  group_by(`Product Line`) |>
+  group_by(product_line) |>
   summarise(cost = sum(___)) |>
   # print() |>   # if want a peek before slicing
   slice_max(___)
@@ -1190,23 +1236,26 @@ profit |>
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, message=FALSE}
+```{r}
+#| message: false
 profit |>
-  mutate(cust_cost_new = `Customer Service Cost` * 1.05,
-         profit_new = Revenue - cust_cost_new - `Product Cost`) |>
-  group_by(`Product Line`) |>
-  summarise(cust_cost = sum(`Customer Service Cost`), profit = sum(Profit),
+  mutate(cust_cost_new = customer_service_cost * 1.05,
+         profit_new = revenue - cust_cost_new - product_cost) |>
+  group_by(product_line) |>
+  summarise(cust_cost = sum(customer_service_cost), profit = sum(profit),
             cust_cost_new = sum(cust_cost_new), profit_new = sum(profit_new),
             profit_decrease = profit_new - profit)
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, message=FALSE, eval=FALSE}
+```{r}
+#| message: false
+#| eval: false
 profit |>
   mutate(cust_cost_new = ___ * 1.05,
          profit_new = ___) |>
-  group_by(`Product Line`) |>
-  summarise(cust_cost = sum(___), profit = sum(Profit),
+  group_by(product_line) |>
+  summarise(cust_cost = sum(___), profit = sum(profit),
             cust_cost_new = ___, profit_new = ___,
             profit_decrease = ___)
 ```
@@ -1221,7 +1270,7 @@ rm(profit)
 
 ### Exercise (fisheries) {#sec-ex-fish}
 
-Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 The dataset called `fisheries` contains world fisheries harvest for 2005. The tonnage from capture and aquaculture is listed by country.
 
@@ -1242,7 +1291,7 @@ continents
 
 Some mean statistics:
 
-```{r }
+```{r}
 fisheries |>
   summarise(across(where(is.numeric), \(x) mean(x, na.rm = TRUE)))
 ```
@@ -1260,7 +1309,8 @@ fisheries |> filter(is.na(continent))   # same result - countries not belonging 
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint 2"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 fisheries |>
   anti_join(___)      # countries not belonging to a continent
 fisheries <- fisheries |>
@@ -1286,7 +1336,8 @@ fisheries <- fisheries |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 fisheries <- ___ |>
   filter(___)
 ```
@@ -1310,7 +1361,8 @@ fisheries |> filter(is.na(continent))
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 fisheries |> filter(is.na(continent))
 fisheries <- ___ |>
   mutate(continent = case_when(
@@ -1336,7 +1388,8 @@ fisheries <- fisheries |>
 The percentage of fish harvest done using aquaculture.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 fisheries <- ___ |>
   mutate(___)
 ```
@@ -1353,7 +1406,8 @@ fisheries |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 fisheries |>                  # start with the fisheries data frame
   ___ |>                      # group by continent
   ___(mean_ap = ___)           # calculate mean aquaculture
@@ -1372,7 +1426,8 @@ fisheries_summary_continent <- fisheries |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 fisheries_summary_continent <- fisheries |>    # start with the fisheries data frame
   ___ |>                                       # group by continent
   ___(mean_ap = ___, min_ap = ___, ___)         # calculate mean aquaculture
@@ -1390,7 +1445,8 @@ fisheries_summary_continent |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 fisheries_summary_continent |>      # start with the fisheries_summary_continent data frame
   ___                                # order in descending order of mean_ap
 ```
@@ -1424,7 +1480,7 @@ An example plot
 
 *This exercise is a slightly modified version an exam assignment (exam 2021-A2).*
 
-Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 The dataset `companies`, in the `ds` package, lists approx. 1000 of the world's biggest companies, measured by sales, profits, assets and market value. The column/variables are:
 
@@ -1467,7 +1523,8 @@ skim(companies)
 From the output we can see that there are 1002 different companies (one for each row) 27 different product categories and 42 different countries.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 library(skimr)
 skim(___)
 ```
@@ -1490,7 +1547,8 @@ dat <- companies |>
 The 3 biggest companies are listed in the `name` column.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 companies |>
    slice_max(___)
 ```
@@ -1511,7 +1569,8 @@ dat <- companies |>
 The company with highest profit for each country is listed above. In Denmark the company is Den Danske Bank.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat <- companies |>
   group_by(___) |>
   slice_max(___) |>
@@ -1535,7 +1594,8 @@ dat <- companies |>
 The 4 product categories that have the highest total market value are given in the `category` column.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat <- companies |>
   group_by(___) |>
   summarise(__) |>
@@ -1560,7 +1620,8 @@ dat <- companies |>
 The companies can be seen above. The company with lowest value is Novo-Nordisk (or TDC Group).
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat <- companies |>
   filter(___) |>
   mutate(___) |>
@@ -1576,7 +1637,7 @@ dat <- companies |>
 
 *This exercise is a slightly modified version an exam assignment (reexam 2021-A2).*
 
-Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 The dataset `titanic`, given in the appendix, lists approx. 1300 passengers on Titanic. The column/variables are:
 
@@ -1611,7 +1672,8 @@ dat
 We use `if_else` to set the new column.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat <- dat |>
   mutate(male = if_else(___))
 dat
@@ -1631,7 +1693,8 @@ skim(dat)
 From the output we can consider 1309 persons of which approx 64% are males. Approx. 38% of the passangers survived.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 library(skimr)
 ___
 ```
@@ -1658,7 +1721,8 @@ res <- dat |>
 The survival rate for women and men are 73 and 19 percent, respectively.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
   group_by(___) |>
   count() |>
@@ -1682,7 +1746,8 @@ res <- dat |>
 95 childern survived.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
   filter(___) |>
   nrow() |>
@@ -1705,7 +1770,8 @@ res <- dat |>
 There seems to be a big difference in survival rate between first class (62%) and third class (26%).
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
   group_by(___) |>
   summarise(rate = ___) |>
@@ -1728,7 +1794,8 @@ res <- dat |>
 The survival rate when entered the lifeboat was high. Only 1.85% died.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
   filter(___) |>
   summarise(rate = ___) |>
@@ -1749,7 +1816,8 @@ dat |>
 Only a single person survived.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
   filter(str_detect(___))
 ```
@@ -1762,7 +1830,7 @@ dat |>
 
 *This exercise is a slightly modified version an exam assignment (reexam 2022-A2).*
 
-Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 Consider COVID-19 data obtained from Our World in Data in the file `covid.csv`. The dataset contains data from different countries. Some of the columns/variables are:
 
@@ -1802,7 +1870,8 @@ res2 <- dat |>
 We have a total of 4 countries with data from 2020-01-27 to 2021-11-24.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res1 <- dat |>
    distinct(___) |>
   print()
@@ -1828,7 +1897,8 @@ res <- dat |>
 The number of confirmed cases was 3810.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
    filter(___) |>
   print()
@@ -1856,7 +1926,8 @@ res2 <- res1 |>
 The total number of deaths in Norway up to 10th October 2021 is 871.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res1 <- dat |>
    group_by(___) |>
    mutate(total_cases = cumsum(replace_na(cases, 0)),
@@ -1876,30 +1947,32 @@ res2 <- res1 |>
 
 <!-- Q4 -->
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, warning = FALSE}
+```{r}
+#| warning: false
 res1 <- dat |>
    group_by(country, month, year, population) |>
    summarize(tests = max(tests, na.rm = TRUE) - min(tests, na.rm = TRUE)) |>
    ungroup() |>
-   mutate(testsCap = tests/population) |>
+   mutate(tests_cap = tests/population) |>
    arrange(desc(year), month) |>
    print()
 
 res2 <- res1 |>
    filter(year == 2021, month == 3) |>
-   arrange(desc(testsCap)) |>
+   arrange(desc(tests_cap)) |>
    print()
 ```
 
 The highest number of tests per capita in March 2021 was in Denmark.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res1 <- dat |>
    group_by(___) |>
    summarize(tests = max(___, na.rm = TRUE) - min(___, na.rm = TRUE)) |>
    ungroup() |>
-   mutate(testsCap = ___) |>
+   mutate(tests_cap = ___) |>
    arrange(desc(___), month) |>
    print()
 
@@ -1927,7 +2000,8 @@ res <- dat |>
 The highest number of ICU patients on a given day was in January (4077 patients).
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
    filter(___) |>
    group_by(___) |>
@@ -1944,25 +2018,26 @@ res <- dat |>
 
 *This exercise is a slightly modified version an exam assignment (exam 2022-A2).*
 
-Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 The dataset in the file `elections.csv` lists election votes for municipal elections in Denmark. The column/variables are:
 
 * `area`: municipality,
 * `party`: political party,
 * `year`: election year,
-* `validVotes`: Number of (valid) votes,
-* `personalVotes`: total number of personal votes,
-* `listedMen`: men listed,
-* `listedWomen`: women listed,
-* `electedMen`: elected men,
-* `electedWomen`: elected women.
+* `valid_votes`: Number of (valid) votes,
+* `personal_votes`: total number of personal votes,
+* `listed_men`: men listed,
+* `listed_women`: women listed,
+* `elected_men`: elected men,
+* `elected_women`: elected women.
 
 You can read the dataset file into the dataset `dat` using
 
 ```{r}
 library(tidyverse)
-dat <- read_csv(system.file("extdata/elections.csv", package = "ds"))
+dat <- read_csv(system.file("extdata/elections.csv", package = "ds")) |>
+  snake_case_columns()
 ```
 
 Use the *dplyr* package in _tidyverse_ to calculate relevant summary tables (data frames) and answer the following questions.
@@ -1980,7 +2055,8 @@ res <- dat |>
 We have a total of 99 municipalities.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
   filter(year == ___) |>
   distinct(___) |>
@@ -1996,7 +2072,7 @@ res <- dat |>
 ```{r}
 res <- dat |>
   group_by(year) |>
-  summarize(votes = sum(validVotes)) |>
+  summarize(votes = sum(valid_votes)) |>
   arrange(desc(votes)) |>
   print()
 ```
@@ -2004,7 +2080,8 @@ res <- dat |>
 The highest number of votes was in 2017.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
   group_by(___) |>
   summarize(votes = ___) |>
@@ -2020,9 +2097,9 @@ res <- dat |>
 ```{r}
 res <- dat |>
   filter(year == 2017) |>
-  mutate(elected = electedMen + electedWomen) |>
+  mutate(elected = elected_men + elected_women) |>
   group_by(party) |>
-  summarize(votes = sum(validVotes), elected = sum(elected)) |>
+  summarize(votes = sum(valid_votes), elected = sum(elected)) |>
   arrange(desc(votes)) |>
   print()
 ```
@@ -2030,7 +2107,8 @@ res <- dat |>
 The highest number of votes was given to the Social Democratic Party (1029326 votes) who got 842 elected.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
   filter(___) |>
   mutate(elected = ___) |>
@@ -2048,21 +2126,22 @@ res <- dat |>
 ```{r}
 res <- dat |>
   group_by(year) |>
-  summarize(listedWomen = sum(listedWomen), listedMen = sum(listedMen)) |>
-  mutate(listedWomenPct = listedWomen/(listedMen + listedWomen)) |>
-  arrange(listedWomenPct) |>
+  summarize(listed_women = sum(listed_women), listed_men = sum(listed_men)) |>
+  mutate(listed_women_pct = listed_women/(listed_men + listed_women)) |>
+  arrange(listed_women_pct) |>
   print()
 ```
 
 The listed women is approx. 31. That is, listed women is lower than listed men. This percentage seems to be almost constant over the years (but increasing very slowly).
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
   group_by(___) |>
-  summarize(listedWomen = ___, listedMen = ___) |>
-  mutate(listedWomenPct = ___) |>
-  arrange(listedWomenPct) |>
+  summarize(listed_women = ___, listed_men = ___) |>
+  mutate(listed_women_pct = ___) |>
+  arrange(listed_women_pct) |>
   print()
 ```
 :::
@@ -2075,21 +2154,22 @@ res <- dat |>
 res <- dat |>
   filter(year == 2017) |>
   group_by(area) |>
-  mutate(votesPct = validVotes/sum(validVotes)) |>
+  mutate(votes_pct = valid_votes/sum(valid_votes)) |>
   filter(party == "Liberal Democratic Party") |>
-  select(area, party, votesPct) |>
-  arrange(desc(votesPct)) |>
+  select(area, party, votes_pct) |>
+  arrange(desc(votes_pct)) |>
   print()
 ```
 
 The Liberal Democratic Party got must relative votes in Herning.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
   filter(___) |>
   group_by(___) |>
-  mutate(votesPct = ___) |>
+  mutate(votes_pct = ___) |>
   filter(party == ___) |>
   select(___) |>
   arrange(desc(___)) |>
@@ -2104,7 +2184,7 @@ res <- dat |>
 
 *This exercise is a slightly modified version an exam assignment (reexam 2023-A1).*
 
-Use the *exercise R markdown template* to solve this exercise (**File > New File > R Markdown...**, select **From template** and then **DS Exercise**).
+Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
 
 Consider the dataset in the file `orders.csv` with purchase orders for a group of ships.
 
@@ -2135,7 +2215,8 @@ Use the *dplyr* package in _tidyverse_ to calculate relevant summary tables (tib
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, warning=FALSE}
+```{r}
+#| warning: false
 # load packages
 library(tidyverse)
 library(skimr)
@@ -2168,7 +2249,8 @@ dat |>
 I count the number of suppliers per order id. Since there is only a single supplier per order id, orders are sent from a single supplier as expected. Similar for delivery place.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 dat |>
    count(order_id, supplier) |>
    count(___) |>
@@ -2196,7 +2278,8 @@ res <- dat |>
 The highest delivery cost is 1585508 for order 356418604501.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
    group_by(order_id) |>
    summarise(
@@ -2226,7 +2309,8 @@ res3 <- res1 |>
 The supplier most used is Supplier-447. The delivery place used most is Delivery Place-105.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res1 <- dat |>
    group_by(order_id) |>
    summarise(
@@ -2258,7 +2342,8 @@ res1 <- dat |>
 The most costly item is 601.003.004 a Cylinder Liner IMO Number 1848265-3.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res1 <- dat |>
    mutate(val = ___) |>
    group_by(___) |>
@@ -2280,7 +2365,8 @@ res1 <- res1 |>
 ```
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res1 <- res1 |>
    ungroup() |>
    mutate(pct = ___, cum_pct = cumsum(___)) |>
@@ -2308,7 +2394,8 @@ res2 <- dat |>
 The item is used at 7 ships (most on ship Ship-12).
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 item <- res1$item_id[1]
 res2 <- dat |>
    filter(___) |>
@@ -2353,7 +2440,8 @@ Use the *dplyr* package in _tidyverse_ to calculate relevant summary tables (tib
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, warning=FALSE}
+```{r}
+#| warning: false
 library(tidyverse)
 lines <- read_lines(path, n_max = 3)
 lines
@@ -2371,7 +2459,8 @@ Use the `read_lines` function to have a look at the csv file.
 
 
 ::: {.callout-warning collapse="true" title="Solution"}
-```{r, warning=FALSE}
+```{r}
+#| warning: false
 library(skimr)
 skim(dat)
 ```
@@ -2406,7 +2495,8 @@ res3 <- res2 |>
 We have a total of 463 jobs, the number of jobs for each ship can be seen using res2 with and average of 72.44 jobs per ship.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res1 <- dat |>
    distinct(___) |>
    ___ |>
@@ -2443,7 +2533,8 @@ res2 <- dat |>
 The range and average of unique items considered can be seen using `res1` and the range and average of items used can be seen using `res2`. Note some jobs don't use the allocated item.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res1 <- dat |>
    distinct(___) |>
    count(___) |>
@@ -2474,7 +2565,8 @@ res <- dat |>
 Ship-10 have a lot of jobs where the items scheduled in a job, have not been used.
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
    filter(___) |>
    group_by(__) |>
@@ -2499,7 +2591,8 @@ res <- dat |>
 Item 601.003.013 a Sealing Ring is used most
 :::
 ::: {.callout-warning collapse="true" title="Hint"}
-```{r, eval=FALSE}
+```{r}
+#| eval: false
 res <- dat |>
    group_by(___) |>
    summarize(n = ___, item_name = first(___)) |>

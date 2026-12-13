@@ -27,7 +27,6 @@
 [dplyr-cran]: https://CRAN.R-project.org/package=dplyr
 [debug-in-r]: https://rstats.wtf/debugging-r-code.html
 
-[excel-vs-r]: https://www.jessesadler.com/post/excel-vs-r/
 
 [google-form]: https://forms.gle/s39GeDGV9AzAXUo18
 [GitHub]: https://github.com/
@@ -49,7 +48,6 @@
 
 [Peergrade]: https://peergrade.io
 [peergrade-signup]: https://app.peergrade.io/join
-[point-and-click]: https://en.wikipedia.org/wiki/Point_and_click
 [pkg-bookdown]: https://bookdown.org/yihui/bookdown/
 [pkg-openxlsx]: https://ycphs.github.io/openxlsx/index.html
 [pkg-ropensci-writexl]: https://docs.ropensci.org/writexl/
@@ -73,6 +71,9 @@
 [rstudio-workbench]: https://www.rstudio.com/wp-content/uploads/2014/04/rstudio-workbench.png
 [r-markdown]: https://rmarkdown.rstudio.com/
 [ropensci-writexl]: https://docs.ropensci.org/writexl/
+
+[r4ds-intro]: https://r4ds.hadley.nz/intro.html
+
 [r4ds-pipes]: https://r4ds.had.co.nz/pipes.html
 [r4ds-factors]: https://r4ds.had.co.nz/factors.html
 [r4ds-strings]: https://r4ds.had.co.nz/strings.html
@@ -82,7 +83,7 @@
 [stat-545-functions-part1]: https://stat545.com/functions-part1.html
 [stat-545-functions-part2]: https://stat545.com/functions-part2.html
 [stat-545-functions-part3]: https://stat545.com/functions-part3.html
-[slides]: https://bss-osca.github.io/tfa/slides/
+[slides]: slides/index.html
 [slides-welcome]: https://bss-osca.github.io/tfa/slides/00-tfa_welcome.html
 [slides-m1-3]: https://bss-osca.github.io/tfa/slides/01-welcome_r_part.html
 [slides-m4-5]: https://bss-osca.github.io/tfa/slides/02-programming.html
@@ -90,6 +91,7 @@
 [slides-m9]: https://bss-osca.github.io/tfa/slides/04-plot.html
 [slides-m83]: https://bss-osca.github.io/tfa/slides/05-joins.html
 
+[tfa]: https://bss-osca.github.io/tfa/
 [tidyverse-main-page]: https://www.tidyverse.org
 [tidyverse-packages]: https://www.tidyverse.org/packages/
 [tidyverse-core]: https://www.tidyverse.org/packages/#core-tidyverse
@@ -104,17 +106,6 @@
 [tidyverse-readxl]: https://readxl.tidyverse.org
 [tutorial-markdown]: https://commonmark.org/help/tutorial/
 
-[Udemy]: https://www.udemy.com/
-
-[vba-yt-course1]: https://www.youtube.com/playlist?list=PLpOAvcoMay5S_hb2D7iKznLqJ8QG_pde0
-[vba-course1-hello]: https://youtu.be/f42OniDWaIo
-
-[vba-yt-course2]: https://www.youtube.com/playlist?list=PL3A6U40JUYCi4njVx59-vaUxYkG0yRO4m
-[vba-course2-devel-tab]: https://youtu.be/awEOUaw9q58
-[vba-course2-devel-editor]: https://youtu.be/awEOUaw9q58
-[vba-course2-devel-project]: https://youtu.be/fp6PTbU7bXo
-[vba-course2-devel-properties]: https://youtu.be/ks2QYKAd9Xw
-[vba-course2-devel-hello]: https://youtu.be/EQ6tDWBc8G4
 
 [video-install]: https://vimeo.com/415501284
 [video-rstudio-intro]: https://vimeo.com/416391353
