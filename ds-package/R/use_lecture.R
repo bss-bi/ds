@@ -9,7 +9,7 @@ use_lecture <- function(lecture, path = ".") {
     stop("'path' must be an existing directory.", call. = FALSE)
   }
 
-  filename <- sprintf("l%.0f.qmd", lecture)
+  filename <- sprintf("%02.0f-template.qmd", lecture)
   template <- system.file("lectures", filename, package = "ds")
   if (!nzchar(template)) {
     stop(

@@ -31,8 +31,7 @@ layout: true
 module_name <- "r-install"
 module_number_prefix <- "07"
 module_number <- as.numeric(module_number_prefix)
-add_footer(module_number_prefix, module_name, r_cloud_id = 6689201,
-           notes_file = "01-b-r-intro.html")
+add_footer("99-a-r-install.qmd")
 knitr::opts_chunk$set(fig.path = slide_figure_path(str_c(module_name, "-")))
 ```
 

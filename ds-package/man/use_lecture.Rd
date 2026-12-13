@@ -9,12 +9,12 @@ use_lecture(lecture, path = ".")
   \item{path}{An existing directory in which to create the file. Defaults to the current working directory.}
 }
 \description{
-Copies a bundled Quarto lecture template, with exercise questions and space for answers, into your project.
+Copies a bundled Quarto lecture template, with Your turn sections and space for answers, into your project.
 }
 \details{
-The file is named \file{l1.qmd} for lecture 1, for example. Existing files are
+The file is named \file{01-template.qmd} for lecture 1, for example. Existing files are
 never overwritten. Update the course package from GitHub to obtain new or revised
-templates. Only lecture 1 is currently bundled.
+templates. Templates are bundled for lectures with Your turn slides.
 }
 \value{The absolute path of the copied file, invisibly.}
 \examples{

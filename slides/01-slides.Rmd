@@ -1,5 +1,5 @@
 ---
-title: "Welcome to Data Science"
+title: "L1 - Welcome to Data Science"
 author: "Lars Relund Nielsen, Lau Abild Holgersen and <br/>Benjamin Dybro Liengaard"
 output:
   xaringan::moon_reader:
@@ -18,7 +18,7 @@ editor_options:
 ```{r}
 #| label: project_root
 #| include: false
-here::i_am("slides/01-a-intro-slides.Rmd")
+here::i_am("slides/01-slides.Rmd")
 ```
 
 ```{r}
@@ -32,36 +32,118 @@ layout: true
 ```{r}
 #| label: slide_footer
 #| echo: false
-module_name <- "intro"
-module_number_prefix <- "01-a"
-add_footer(
-  module_number_prefix, module_name,
-  notes_file = "index.html",
-  slide_stem = "01-a-intro"
-)
+add_footer("01.qmd")
 ```
 
 ---
 
 ## Learning goals
 
-[AI: Add learning goals for this module]
+By the end of this module, you should be able to:
+
+- Describe how a computer works.
+- Explain what Data Science is and how it relates to Business Analytics.
+- Explain how to use AI to support learning within the course rules.
+- Install and test R, RStudio and Quarto on your laptop.
+- Install the `ds` course package and its dependencies.
 
 ---
 
 ## About us
 
-[AI: Add information about the 3 theachers including contact information, picture (from pure) and email addresses]]
+.pull-third.teacher-profile.center[
+
+.left[
+#### Lars Relund Nielsen
+
+Professor<br/>
+[larsrn@econ.au.dk](mailto:larsrn@econ.au.dk)<br/>
+Office: 1816-448<br/>
+[AU Pure profile](https://pure.au.dk/portal/en/persons/larsrn@econ.au.dk/)
+]
+
+![Lars Relund Nielsen](img/teachers/lars_relund_nielsen.jpg)
+]
+
+.pull-third.teacher-profile.center[
+
+.left[
+#### Lau Abild Holgersen
+
+Assistant Professor<br/>
+[lholgersen@econ.au.dk](mailto:lholgersen@econ.au.dk)<br/>
+Office: 1816-450<br/>
+[AU Pure profile](https://pure.au.dk/portal/en/persons/lholgersen@econ.au.dk/)
+]
+
+![Lau Abild Holgersen](img/teachers/lau_abild_holgersen.jpg)
+]
+
+.pull-third.teacher-profile.center[
+
+.left[
+#### Benjamin Dybro Liengaard
+
+Associate Professor<br/>
+[benlien@econ.au.dk](mailto:benlien@econ.au.dk)<br/>
+Office: 1816-446<br/>
+[AU Pure profile](https://pure.au.dk/portal/en/persons/benlien@econ.au.dk/)
+]
+
+![Benjamin Dybro Liengaard](img/teachers/benjamin_dybro_liengaard.jpg)
+]
 
 ---
 
-## [AI: Cliffhanger example/case so the students can discuss for a few minutes]
+## Your turn - Which campaign should we repeat?
+
+An online shop tested two email campaigns. The manager wants more sales.
+
+| Campaign | Emails delivered | Orders |
+|:---------|-----------------:|-------:|
+| A | 10,000 | 400 |
+| B | 2,000 | 120 |
+
+*Fictional data for discussion.*
+
+.question[
+Discuss with your neighbour for three minutes:
+
+1. Which campaign would you recommend, and why?
+2. What else would you need to know before deciding?
+3. Which data sources could help you answer those questions?
+]
+
+???
+
+Let students discuss before taking a few suggestions. A has more orders, while
+B has a higher orders-per-email rate (6% versus 4%). Neither alone tells us
+which campaign to repeat. Clarify whether the goal is total orders, revenue,
+profit or long-term customer value.
+
+Ask whether the recipients were comparable and randomly assigned. Could
+discounts, repeat customers, returns, campaign costs or the measurement period
+explain the difference? A higher observed rate does not establish causality.
+
+Possible sources include email delivery logs, order records, product margins
+and customer records. These need to be joined, checked and summarised before
+we can communicate a useful recommendation. Return to this case when presenting
+the data science process; there is no single justified winner from this table.
 
 ---
 
 ## What is data science?
 
-[]
+Data science combines programming, statistical thinking and knowledge of a
+problem to learn from data.
+
+- Start with a question, rather than a tool.
+- Collect, organise and check relevant data.
+- Explore patterns and assess what the evidence supports.
+- Communicate the findings and their limitations.
+
+Business Analytics applies these ideas to business questions and decisions,
+such as choosing an email campaign.
 
 ---
 
@@ -169,7 +251,7 @@ specific dates and locations.
 - Read the [Data Science course book](../index.html).
 - Use the slides linked from the lecture pages and the [slide index](index.html).
 - Annotate the notes using [Hypothes.is](../99_b_annotate.html#sec-annotate).
-- Download the [Lecture 1 template](../downloads/l1.qmd) and write your answers in it.
+- Download the [Lecture 1 template](../downloads/01-template.qmd) and write your answers in it.
 ]
 
 .pull-right[
@@ -179,7 +261,7 @@ specific dates and locations.
 ???
 
 Open the course book and demonstrate how students can find notes, slides and
-exercise templates. Show how to make a private annotation. The Notes link in the
+exercise templates. Show how to make a private annotation. The Lecture link in the
 footer returns to this lecture's book page.
 
 The slides are adapted from Lars Relund Nielsen's Tools for Analytics course.
@@ -205,20 +287,11 @@ students to discuss alternative solutions, rather than only sharing answers.
 ## Exam
 
 - Four-hour written exam on your own PC, submitted in WISEflow.
-- Install Device Monitor before the exam.
+- Device Monitor is used.
 - Internet access and generative AI tools are not allowed during the exam.
 - Keep permitted notes and resources available offline.
 - Practise solving the course exercises in R and RStudio.
-- Check the published course description and Brightspace for exam instructions.
 
-???
-
-Source: admin/course-desc/Data Science F27 (A)_godkendt.docx, Exam details,
-final revision view. The approved description specifies all aids, subject to
-no internet access and no generative AI, and requires Device Monitor. E-books
-that need internet access cannot be used. The re-exam has the same format.
-
-The former TFA deck's three-hour R-or-VBA exam does not apply to this course.
 
 ---
 

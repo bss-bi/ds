@@ -6,7 +6,11 @@ if (!grepl("^(/|[A-Za-z]:[/\\\\])", output_dir)) {
   output_dir <- file.path(book_dir, output_dir)
 }
 template_dir <- file.path(dirname(book_dir), "ds-package", "inst", "lectures")
-templates <- list.files(template_dir, pattern = "^l[0-9]+\\.qmd$", full.names = TRUE)
+if ("--stage" %in% commandArgs(trailingOnly = TRUE)) {
+  source(file.path(dirname(book_dir), "scripts", "generate-lecture-templates.R"))
+  generate_lecture_templates(dirname(book_dir))
+}
+templates <- list.files(template_dir, pattern = "^[0-9]{2}-template\\.qmd$", full.names = TRUE)
 if (length(templates) == 0L) {
   stop("No lecture templates found in ", template_dir)
 }
@@ -21,6 +25,9 @@ if ("--stage" %in% commandArgs(trailingOnly = TRUE)) {
   download_dir <- file.path(output_dir, "downloads")
 }
 dir.create(download_dir, recursive = TRUE, showWarnings = FALSE)
+# Remove obsolete lecture downloads, leaving unrelated files alone.
+old <- list.files(download_dir, "^(l[0-9]+|[0-9]{2}-template)\\.qmd$", full.names = TRUE)
+unlink(old[!basename(old) %in% basename(templates)])
 if (!all(file.copy(templates, download_dir, overwrite = TRUE))) {
   stop("Could not publish all lecture templates to ", download_dir)
 }

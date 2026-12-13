@@ -31,9 +31,9 @@ render_slides <- function() {
   }
   source(file.path(root, "scripts/prepare-slide-assets.R"), local = TRUE)
   prepare_slide_assets(root, output_dir)
-  decks <- sort(list.files(output_dir, pattern = "^[0-9]{2}[-_].*-slides\\.Rmd$"))
-  module_decks <- grep("^(0[7-9]|1[0-4])_", decks, value = TRUE)
-  if (length(module_decks) != 8L) stop("Expected eight R module slide decks.")
+  decks <- sort(list.files(output_dir,
+                            pattern = "^[0-9]{2}([_-].+)?-slides\\.Rmd$"))
+  if (!length(decks)) stop("No numbered slide decks found.")
   for (deck in c(decks, "index.Rmd")) {
     message("Rendering slides: ", deck)
     rmarkdown::render(file.path(output_dir, deck),
@@ -46,7 +46,7 @@ render_slides <- function() {
   unlink(destination, recursive = TRUE)
   dir.create(destination, showWarnings = FALSE)
   assets <- list.files(output_dir, full.names = TRUE)
-  # Sources remain available through GitHub footer links; publish only HTML/assets.
+  # Publish HTML and assets; editable sources remain in the repository.
   assets <- assets[!grepl("\\.(Rmd|md)$", assets)]
   if (!all(file.copy(assets, destination, recursive = TRUE, overwrite = TRUE))) {
     stop("Cannot copy rendered slides into book output.")
@@ -55,6 +55,8 @@ render_slides <- function() {
 }
 
 if (sys.nframe() == 0L) {
+  source("scripts/generate-lecture-templates.R")
+  generate_lecture_templates()
   install.packages("ds-package", repos = NULL, type = "source")
   render_slides()
 }

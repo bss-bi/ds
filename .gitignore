@@ -12,4 +12,6 @@
 Rprof.out
 **.bak
 *.bin
-tmp.pdf
+tmp.*
+tmp_files
+ReadMe.html

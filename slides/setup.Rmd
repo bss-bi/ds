@@ -42,24 +42,10 @@ conflict_prefer("select", "dplyr", quiet = TRUE)
 conflict_prefer("lag", "dplyr", quiet = TRUE)
 options(dplyr.summarise.inform = FALSE, readr.show_col_types = FALSE)
 
-add_footer <- function(module_number_prefix, module_name, r_cloud_id = NA,
-                       notes_file = NULL, slide_stem = NULL) {
-  stem <- if (is.null(slide_stem)) {
-    paste0(module_number_prefix, "_", module_name)
-  } else {
-    slide_stem
-  }
-  if (is.null(notes_file)) notes_file <- paste0(stem, ".html")
-  links <- list(
-    tags$a(href = paste0("../", notes_file), target = "_blank", "Notes"),
-    " | ", tags$a(href = paste0(stem, "-slides.html"), "Slides"),
-    " | ", tags$a(href = paste0("https://github.com/bss-bi/ds/blob/main/slides/",
-                               stem, "-slides.Rmd"), target = "_blank", "Source"))
-  if (!is.na(r_cloud_id)) {
-    links <- c(links, list(" | ", tags$a(
-      href = paste0("https://rstudio.cloud/spaces/426101/content/", r_cloud_id),
-      target = "_blank", "TFA practice project")))
-  }
-  tags$div(class = "my-footer", tags$span(do.call(tagList, links)))
+add_footer <- function(lecture_file) {
+  lecture_page <- sub("\\.qmd$", ".html", lecture_file)
+  tags$div(class = "my-footer", tags$span(
+    tags$a(href = paste0("../", lecture_page), target = "_blank", "Lecture")
+  ))
 }
 ```

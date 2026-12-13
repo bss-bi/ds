@@ -19,20 +19,13 @@ module_name <- str_split_fixed(file_name, "-", 2)[2]
 By the end of this module, you are expected to:
 
 * Describe how a computer works.
-* Describe what Data Science (DS) is.
-* Relate DS to Business Analytics (BA).
-* Describe what an algorithm is.
+* Describe what Data Science (DS) is and relate DS to Business Analytics (BA).
 * Understand how to use AI and how to not use AI in this course.
-
-By the end of this module, you are expected to have:
-
-* Installed R and RStudio on your laptop.
-* Tested R and RStudio on your laptop.
+* Installed and tested R, RStudio and Quarto on your laptop.
 * Installed some packages on your laptop
-* Signed up on [Posit Cloud][posit-cloud] and tested it.
+
 
 This module contributes to the [course learning goals](99_f_learning-goals.qmd#sec-lg-course) [4](99_f_learning-goals.qmd#sec-lg-4) and [12](99_f_learning-goals.qmd#sec-lg-12).
-
 
 This module contributes to the [course learning goals](99_f_learning-goals.qmd#sec-lg-course) [1](99_f_learning-goals.qmd#sec-lg-1), [4](99_f_learning-goals.qmd#sec-lg-4), [10](99_f_learning-goals.qmd#sec-lg-10) and [12](99_f_learning-goals.qmd#sec-lg-12).
 
@@ -54,42 +47,10 @@ Before the lecture, you should do the following:
 
 - Setup R, RStudio and Quarto on your laptop and install the necessary packages. Follow the instructions in module @sec-apdx-r-install.
 
-
-
-R is an extensible system and many people share useful codes they have developed as a _package_ via CRAN or GitHub. To install a package from CRAN, for example the [dplyr][dplyr-cran] package for data manipulation, one way to do it is in the R console.
-
-```r
-install.packages("dplyr", dependencies = TRUE)
-```
-
-By including `dependencies = TRUE`, we are being explicit and extra careful to install any additional packages the target package, `dplyr` in the example above is dependent on.
-
-<div class = "boxTask">
-
-* Install the package [tidyverse][tidyverse-main-page] which is in fact a bundle of packages by running (note this operation may take a long time):
-
-```r
-install.packages("tidyverse", dependencies = TRUE)
-```
-
-* Check if you have successfully installed tidyverse by loading the package:
-
-```r
-library(tidyverse)
-```
-
-* If your install was unsuccessful try to install the packages who fails one by one.
-</div>
-
-You may also see this short [video][video-packages] explaining what packages are.
-
-```{r}
-#| eval: false
-
-```
-
-
-
+- Open RStudio and create an R project `ds` for the course where you can store your work. 
+  - Open RStudio and do *File > New Project > New Directory > New Project*. In the dialog box, enter `ds` as the directory name and select a location (e.g. `~/ds/`) on your laptop (do not use network folders such as OneDrive). Click `Create Project`.
+  - Create two subfolders `exercises` and `lectures` inside you project.
+  
 
 ### Slides and files needed for the lecture
 
@@ -134,12 +95,68 @@ Note that analytics is not a one-way process, it is common that you several time
 Surrounding the process is __programming__. Programming is the Swiss army knife you use during parts of the process. An introduction to programming is given using both VBA in Excel and the programming language and free software environment [R]. Programming focus on writing algorithms. An __algorithm__ is a finite sequence of well-defined instructions to solve a specific problem or to perform a computation. That is, we use a programming language to program an algorithm that solves a specific task, e.g. find the best route, sort words, make a plot, etc.
 
 
-## How to use AI in this course {#sec-intro-ai}
 
-[AI: Include good pratices as a student]
+## How to use AI during the course and how not to use AI {#sec-intro-ai}
+
+AI can help you understand programming, investigate errors and get feedback on your work. However, asking useful questions and judging the answers requires a basic understanding of programming. You need to learn to crawl before you can walk. This is what the course is designed to help you do. You will learn programming concepts and how to use them in R. 
+If AI solve your exercises, you will miss understanding how the code works. Completing an exercise and learning from it are not necessarily the same thing.
+
+**Your goal is to solve problems independently. Hence the written exam does not allow AI.** However, **you may use AI during the course to strengthen the skills you will need at the exam.** 
+
+We recommend that you use AI to as a tutor to get hints and explanations, not complete solutions. You should always try to solve the problem yourself first, and then ask for help if you are stuck. Note you will not be able to use AI during the exam, so you should be able to solve similar problems without AI assistance at the exam. As a result **turn off AI code assistance in RStudio** (update RStudio to the latest version):
+
+1. Open *Tools > Global Options > Assistant*.
+2. Set *Use code assistant* to *(None)*.
+3. Click *Apply*, then *OK*.
+
+The separate *Posit Assistant chat* must also remain unused. Selecting *(None)* for code assistance does not remove that chat feature. If you have already installed it, follow [Posit’s instructions for disabling or removing Posit Assistant](https://docs.posit.co/ide/user/ide/guide/tools/posit-ai.html#hiding-posit-assistant-features), or ask the teaching team for help.
+
+RStudio’s ordinary completion of existing function and argument names is different from AI-generated suggestions and can remain enabled.
+
+
+**Use AI though a webbrowser.** During this course we recommend that you only ask questions through a chat in a separate web browser, note however that at the exam, *all AI use is prohibited*, including AI chat in a browser.
+
+Use the following routine when working on exercises:
+
+1. *Try the exercise yourself.* Read the relevant notes, write some code and run it.
+2. *Identify where you are stuck.* What did you expect? What happened instead?
+3. *Try to debug the problem yourself.* Using breakpoints, print statements, or other debugging techniques. 
+3. *Ask for a hint or explanation.* Include your attempt and the exact error message, if there is one.
+4. *Check the response.* Modify your code, inspect the output and understand why it works.
+5. *Close the AI chat.* Solve a similar problem independently.
+
+If AI provides code, work through it line by line before using it. Ask about anything you cannot explain. Avoid copying a complete answer into your exercise document and moving on. AI answers can contain errors you are responsible for understanding the code and conclusions you use.
+
+Ask questions that help you learn. A useful starting prompt is:
+
+> Act as an R tutor. Here is my attempt to solve ... and what I do not understand. Give me one hint at a time, using concepts covered in the Data Science course. Ask me to explain my reasoning before continuing. Do not provide the complete solution.
+
+Then add your code, the result you expected, the result you obtained and what you find difficult.
+
+The examples below show how to turn requests for finished answers into opportunities to learn.
+
+| Situation | Prompt to avoid | Better learning prompt |
+|---|---|---|
+| Understanding a loop | “Solve this loop exercise for me.” | “Here is my loop. Ask me to predict the value of `x` after each iteration, then check my reasoning.” |
+| Debugging code | “Fix my code and give me the correct version.” | “Here is my code, the error message and my expected result. Explain the likely cause and give me one hint before showing a correction.” |
+| Working with data | “Write the complete solution to this data-cleaning assignment.” | “My join produces more rows than I expected. What should I investigate about the join keys? Give me one hint at a time.” |
+| Interpreting a plot | “Write my interpretation of this plot.” | “Here is my interpretation. Identify claims the plot does not support and ask questions that help me improve it.” |
+| Preparing for the exam | “Give me answers to memorise for the exam.” | “Create a similar R exercise without its solution. Wait for my attempt before giving feedback.” |
+
+For each lecture, ask yourself:
+
+- Can I explain the important steps in my solution?
+- Can I check whether the result is reasonable?
+- Can I solve a similar exercise without AI?
+
+If you still need AI to guide every step, return to the examples, ask for a smaller hint or bring your question to a tutorial. That identifies something useful to practise before the exam.
 
 
 
+
+### Create an exercise document {#sec-rinstall-exercise}
+
+{{< include _exercise-template.qmd >}}
 
 
 ## Exercises {#sec-intro-ex}

@@ -41,6 +41,7 @@ R data package, `ds`.
 - Keep incomplete exercise code and intentionally interactive examples
   unevaluated with `eval: false`. Do not suppress errors globally
   to make a build succeed.
+- Use emph for e.g. *File > New Project > New Directory > New Project* and not bold.
   
 ## Data and dependencies
 

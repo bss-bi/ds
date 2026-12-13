@@ -31,7 +31,7 @@ layout: true
 module_name <- "r-transform"
 module_number_prefix <- "13"
 module_number <- as.numeric(module_number_prefix)
-add_footer(module_number_prefix, module_name, r_cloud_id = 6689207)
+add_footer("_13_r-transform.qmd")
 knitr::opts_chunk$set(fig.path = slide_figure_path(str_c(module_name, "-")))
 ```
 
@@ -153,7 +153,7 @@ hotels
 
 ## Examples and code
 
-Use the examples in the [course notes](../13_r-transform.html). The original TFA practice project is also linked below.
+Use the examples in the [course notes](../_13_r-transform.html).
 
 ---
 
@@ -166,7 +166,7 @@ class: center, title-slide, middle, inverse
 ---
 
 ```{r, echo=FALSE}
-add_footer(module_number_prefix, module_name, r_cloud_id = 6689207)
+add_footer("_13_r-transform.qmd")
 ```
 
 ## Mutating joins
@@ -184,7 +184,7 @@ While mutating joins are primarily used to add new variables, they can also gene
 ---
 
 ```{r, echo=FALSE}
-add_footer(module_number_prefix, module_name, r_cloud_id = 6689207)
+add_footer("_13_r-transform.qmd")
 ```
 
 ## Setup
@@ -205,7 +205,7 @@ band_instruments
 ---
 
 ```{r, echo=FALSE}
-add_footer(module_number_prefix, module_name, r_cloud_id = 6689207)
+add_footer("_13_r-transform.qmd")
 ```
 
 ## `inner_join()`
@@ -225,7 +225,7 @@ knitr::include_graphics(slide_image_path("inner-join.gif"))
 ---
 
 ```{r, echo=FALSE}
-add_footer(module_number_prefix, module_name, r_cloud_id = 6689207)
+add_footer("_13_r-transform.qmd")
 ```
 
 ## `left_join()`
@@ -245,7 +245,7 @@ knitr::include_graphics(slide_image_path("left-join.gif"))
 ---
 
 ```{r, echo=FALSE}
-add_footer(module_number_prefix, module_name, r_cloud_id = 6689207)
+add_footer("_13_r-transform.qmd")
 ```
 
 ## `right_join()`
@@ -265,7 +265,7 @@ knitr::include_graphics(slide_image_path("right-join.gif"))
 ---
 
 ```{r, echo=FALSE}
-add_footer(module_number_prefix, module_name, r_cloud_id = 6689207)
+add_footer("_13_r-transform.qmd")
 ```
 
 ## `full_join()`

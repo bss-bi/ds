@@ -73,7 +73,7 @@ If R asks whether to use a personal library, accept it. Use precompiled binary
 packages for dependencies when offered; if asked whether to compile a newer
 source version instead, choose **No**.
 
-Check that the course package is available:
+Check that the course package is available by loading it:
 
 ```{r}
 #| eval: false
@@ -81,14 +81,11 @@ library(ds)
 ```
 
 If this runs without an error, `ds` is installed. Installing a package is normally
-done once; load the packages you need in each new R session. Keep installation
-commands in the Console rather than in the documents you render.
+done once; load the packages you need in each new R session. You may also see this short [video][video-packages] explaining what packages are.
 
 ## Test your installation {#sec-rinstall-test}
 
-### Test R in the Console {#sec-rinstall-test-console}
-
-In the RStudio **Console**, type the following and press Enter:
+First, test R in the RStudio **Console**, type the following and press Enter:
 
 ```{r}
 #| eval: false
@@ -104,49 +101,21 @@ The result should be:
 
 This confirms that RStudio can run R code.
 
-### Render a Quarto document {#sec-rinstall-test-quarto}
+Next, render a Quarto document 
 
-1. In RStudio, choose **File > New File > Quarto Document...**. Choose the
+   1. In RStudio, choose **File > New File > Quarto Document...**. Choose the
    **Knitr** engine (for R code) and **HTML** as the output format, then create
    the document.
-2. Switch the editor to **Source** mode. Replace the entire example document
-   with the text below, including the lines containing `---` and the code fences.
-3. Save the file as `installation-test.qmd` in a folder where you can save your
-   course work.
-
-````markdown
----
-title: "Installation test"
-format: html
----
-
-## My first calculation
-
-```{r}
-x <- 2 * 4
-x
-```
-
-## My first plot
-
-```{r}
-plot(1:5, main = "My first R plot")
-```
-````
-
-Click **Render** above the editor. RStudio should open an HTML preview containing
-both the result `[1] 8` and a plot with five points. Quarto also creates
-`installation-test.html` next to your `.qmd` file. Open that HTML file in a web
-browser to check that you can view the report outside RStudio.
+   2. Switch the editor to **Source** mode. Save the file as `installation-test.qmd` in a folder where you can save your
+   course work. Click **Render** above the editor. RStudio should open an HTML preview containing
+   both the result. Quarto also creates
+   `installation-test.html` next to your `.qmd` file. Open that HTML file in a web
+   browser to check that you can view the report outside RStudio.
 
 If both the calculation and the plot appear, R, RStudio, Quarto and the R packages
 needed for rendering are working together. The same document and steps work on
-Windows and macOS. See the [Quarto RStudio tutorial](https://quarto.org/docs/get-started/hello/rstudio.html)
-for more examples.
+Windows and macOS. 
 
-### Create an exercise document {#sec-rinstall-exercise}
-
-{{< include _exercise-template.qmd >}}
 
 ### If the test does not work {#sec-rinstall-troubleshooting}
 

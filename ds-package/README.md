@@ -25,13 +25,18 @@ Create the Lecture 1 Quarto file in your current project:
 ds::use_lecture(1)
 ```
 
-This copies `l1.qmd`, containing exercise questions and space for answers for L1a
-and L1b. Open it in RStudio and use **Render** to create an HTML document. Existing
-files are never overwritten. Use `path = "an/existing/directory"` to choose another
-destination. Only Lecture 1 is currently included.
+This copies `01-template.qmd`, containing the Your turn sections from the Lecture 1
+slides and space for answers. Open it in RStudio and use **Render** to create an
+HTML document. Existing files are never overwritten. Use
+`path = "an/existing/directory"` to choose another destination. Templates are included for lectures with Your turn slides.
 
-The editable source is `inst/lectures/l1.qmd`. The website publishes this same
-file as a download; add future templates as `inst/lectures/l2.qmd`, etc.
+Instructors edit `slides/NN-slides.Rmd` in the repository. The build generates
+`inst/lectures/NN-template.qmd` from slides whose first heading starts with
+`Your turn`, preserving that heading and omitting presenter notes. Run
+`Rscript scripts/generate-lecture-templates.R` from the repository root before a
+manual package installation, and commit the updated generated templates. The
+book and slide build scripts do this automatically before installing ds. The
+website publishes the same files as downloads.
 
 Import CSV files explicitly:
 

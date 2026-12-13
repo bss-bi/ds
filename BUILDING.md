@@ -58,22 +58,39 @@ and its RStudio menu registration have been removed.
 
 ## Lecture and exercise templates
 
-The editable Quarto starter for L1a and L1b is
-`ds-package/inst/lectures/l1.qmd`. It contains exercise questions, answer prompts
-and unevaluated R chunks. It must render independently of the book's `setup.R`
-and assets. Students can copy it using `ds::use_lecture(1)` after updating the
-course package, or download the same file from either Lecture 1 page.
+Lecture templates are generated from the slide sources. Add a heading starting
+with `Your turn` (for example `## Your turn - Compare two campaigns`) to each
+slide to include. Only the first heading of a slide selects it; a `.your-turn[...]`
+box alone does not. Keep student-facing content before `???`; presenter notes,
+including solutions, are excluded. Write xaringan wrappers on their own lines.
 
-The Quarto hooks in `scripts/publish-lecture-templates.R` stage the package's
-`inst/lectures/l*.qmd` files and `inst/templates/exercise.qmd` in `book/downloads/`
-before link checking and copy them
-to `book/_book/downloads/` after rendering. Both directories are ignored. The
-hooks run for the full build and direct Quarto book renders/previews. The
-download link is raw HTML so that Quarto does not rewrite the `.qmd` URL as a
-chapter link. Keep one source copy in the package; add future templates as
-`l2.qmd`, etc., and add the matching
-download/instructions to the relevant lecture pages. Reinstall the package and
-rerender the book after editing a template.
+Run `Rscript scripts/generate-lecture-templates.R` to generate the tracked package
+files, such as `ds-package/inst/lectures/01-template.qmd`. Edit the slides, never
+these generated files, and commit updated templates so GitHub package installs
+include the latest content. Decks with the same two-digit lecture number are
+combined in filename order. Decks without matching slides produce no template.
+
+The generator preserves Your turn headings, questions, tables and code, converts
+question boxes to Quarto callouts, removes countdown chunks and reveal markers,
+and adds Your answer sections. Code starts unevaluated. Keep countdowns in their
+own chunks and use YAML chunk options for expressions. Local Markdown images
+are embedded in the QMD; relative navigation links target the course website.
+Inline R must be replaced with student-facing text in selected slides. Selected
+code must work without the slide setup; use course data from the ds package.
+
+The full book build and standalone slide build regenerate templates before
+installing the local package. Quarto's pre-render hook also regenerates them for
+direct book renders/previews. A direct book preview refreshes website downloads;
+reinstall ds to refresh an already installed package. The hooks in
+`scripts/publish-lecture-templates.R` stage `inst/lectures/NN-template.qmd` and
+`inst/templates/exercise.qmd` in ignored `book/downloads/`, then publish them to
+`book/_book/downloads/`. The package and website use the same generated files.
+
+Students use `ds::use_lecture(1)` to create `01-template.qmd`, or download that
+same file from the lecture page. Existing student files are never overwritten.
+Add download links for future lectures using the matching `NN-template.qmd`
+filename. The QMD download links use raw HTML to prevent chapter-link rewriting.
+Run `Rscript scripts/test-lecture-templates.R` to check the extraction rules.
 
 The general exercise source is `ds-package/inst/templates/exercise.qmd`.
 `ds::use_exercise()` copies it to `exercise.qmd`, or accepts a custom filename such
@@ -91,13 +108,17 @@ publishing. Generated HTML, figures and caches are not committed on main.
 
 ## Slide sources and builds
 
-The introductory deck is `slides/01-a-intro-slides.Rmd`. The eight R module decks
-live in `slides/07_*` through `slides/14_*` as `.Rmd` files using
-`xaringan::moon_reader`. The build and index discover numbered decks whose names
-end in `-slides.Rmd`, supporting both `01-a-` and `07_` prefixes.
+The introductory deck is `slides/01-slides.Rmd`. Decks are `.Rmd` files using
+`xaringan::moon_reader`. The build and index discover numbered decks such as
+`01-slides.Rmd`, `01-a-intro-slides.Rmd` and `07_r-install-slides.Rmd`.
+Files beginning with `_` are excluded; there is no fixed deck count.
 Edit `slides/setup.Rmd` for shared R setup
-and footer links, and `slides/slides.css` for styling. Pass `notes_file` and
-`slide_stem` to `add_footer()` when chapter and deck filenames differ. The build
+and footer links, and `slides/slides.css` for styling. Use
+`add_footer("01.qmd")` to show a single Lecture link to `../01.html` in the book.
+The argument is the lecture's source filename relative to `book/`; it must be
+included in the book configuration for the HTML page to be published.
+Footer links are relative to the published `book/_book/slides/` directory.
+The build
 reuses `book/_links.md`, the current `book/img/logo.png` and `book/img/process.png`.
 Keep file copying and publishing in the build scripts. The hotel-booking example
 uses `hotels.csv` from the local `ds` package.
@@ -112,19 +133,19 @@ The script copies finished HTML, styles, runtime libraries and images to
 `book/_book/slides/`; the slide index is `book/_book/slides/index.html`.
 Book-only preview/render commands do not rebuild the slide decks: run the slide
 script afterwards if necessary. Build the book once before using the slide
-footers' local Notes links.
+footers' local Lecture links.
 
 For live editing, save the source deck and run this from the repository root:
 
 ```r
 xaringan::inf_mr(
-  moon = "slides/01-a-intro-slides.Rmd",
+  moon = "slides/01-slides.Rmd",
   cast_from = ".",
   quiet = TRUE
 )
 ```
 
-From the `slides/` directory, use `moon = "01-a-intro-slides.Rmd"` instead.
+From the `slides/` directory, use `moon = "01-slides.Rmd"` instead.
 All decks establish the project root with `here::i_am()` and resolve shared
 setup, links and image paths with `here::here()`. The shared setup reads
 `book/_links.md` directly, both for source previews and

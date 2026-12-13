@@ -11,8 +11,8 @@ local({
   on.exit(unlink(lecture_dir, recursive = TRUE))
 
   result <- withVisible(use_lecture(1, path = lecture_dir))
-  copied_file <- file.path(lecture_dir, "l1.qmd")
-  template <- system.file("lectures", "l1.qmd", package = "ds", mustWork = TRUE)
+  copied_file <- file.path(lecture_dir, "01-template.qmd")
+  template <- system.file("lectures", "01-template.qmd", package = "ds", mustWork = TRUE)
   stopifnot(
     !result$visible,
     identical(result$value, normalizePath(copied_file, winslash = "/")),

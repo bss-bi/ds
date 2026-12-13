@@ -31,7 +31,7 @@ layout: true
 module_name <- "r-tidyverse-intro"
 module_number_prefix <- "11"
 module_number <- as.numeric(module_number_prefix)
-add_footer(module_number_prefix, module_name, r_cloud_id = 6689205)
+add_footer("_11_r-tidyverse-intro.qmd")
 knitr::opts_chunk$set(fig.path = slide_figure_path(str_c(module_name, "-")))
 ```
 

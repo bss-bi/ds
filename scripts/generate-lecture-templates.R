@@ -1,0 +1,250 @@
+# Extract student-facing "Your turn" slides without executing any slide code.
+template_marker <- "<!-- Generated from slides by scripts/generate-lecture-templates.R. Do not edit. -->"
+
+split_lecture_slides <- function(lines) {
+  if (length(lines) && trimws(lines[1]) == "---") {
+    end <- which(trimws(lines[-1]) == "---")[1] + 1L
+    if (is.na(end)) stop("Unclosed slide YAML header.")
+    lines <- lines[-seq_len(end)]
+  }
+  slides <- list()
+  slide <- character()
+  fence <- NULL
+  notes <- FALSE
+  for (line in c(lines, "---")) {
+    trimmed <- trimws(line)
+    if (is.null(fence) && trimmed == "---") {
+      slides[[length(slides) + 1L]] <- slide
+      slide <- character()
+      notes <- FALSE
+      next
+    }
+    if (is.null(fence) && trimmed == "???") notes <- TRUE
+    if (!notes) slide <- c(slide, line)
+    if (grepl("^(`{3,}|~{3,})", trimmed)) {
+      marker <- regmatches(trimmed, regexpr("^(`{3,}|~{3,})", trimmed))
+      if (is.null(fence)) {
+        fence <- marker
+      } else if (substr(marker, 1, 1) == substr(fence, 1, 1) &&
+                 nchar(marker) >= nchar(fence) && trimmed == marker) {
+        fence <- NULL
+      }
+    }
+  }
+  if (!is.null(fence)) stop("Unclosed code fence in slide source.")
+  slides
+}
+
+lecture_url <- function(url, source, root, image = FALSE) {
+  if (grepl("^([[:alpha:]][[:alnum:]+.-]*:|//|#)", url)) return(url)
+  if (image) {
+    path <- file.path(dirname(source), utils::URLdecode(url))
+    if (!file.exists(path)) stop("Missing slide image: ", path)
+    return(knitr::image_uri(path))
+  }
+  relative <- if (startsWith(url, "/")) "" else substring(dirname(source), nchar(root) + 2L)
+  parts <- character()
+  for (part in strsplit(paste(relative, url, sep = "/"), "/", fixed = TRUE)[[1]]) {
+    if (part == "..") {
+      if (!length(parts)) stop("Link leaves the course website: ", url)
+      parts <- head(parts, -1L)
+    } else if (!part %in% c("", ".")) {
+      parts <- c(parts, part)
+    }
+  }
+  paste0("https://bss-bi.github.io/ds/", paste(parts, collapse = "/"))
+}
+
+convert_lecture_links <- function(line, source, root) {
+  pattern <- "!?\\[[^]\\n]*\\]\\(([^[:space:]()]+)([[:space:]]+\"[^\"]*\")?\\)"
+  matches <- gregexpr(pattern, line, perl = TRUE)[[1]]
+  if (matches[1] < 0L) return(line)
+  lengths <- attr(matches, "match.length")
+  for (i in rev(seq_along(matches))) {
+    link <- substr(line, matches[i], matches[i] + lengths[i] - 1L)
+    url <- sub(pattern, "\\1", link, perl = TRUE)
+    replacement <- lecture_url(url, source, root, startsWith(link, "!"))
+    link <- sub(url, replacement, link, fixed = TRUE)
+    line <- paste0(substr(line, 1L, matches[i] - 1L), link,
+                   substring(line, matches[i] + lengths[i]))
+  }
+  line
+}
+
+convert_lecture_chunk <- function(chunk) {
+  header <- trimws(chunk[1])
+  if (!grepl("^(`{3,}|~{3,})\\{r([ ,}]|$)", header)) return(chunk)
+  marker <- regmatches(header, regexpr("^(`{3,}|~{3,})", header))
+  body <- chunk[-c(1L, length(chunk))]
+  code <- body[!grepl("^\\s*#\\|", body)]
+  expressions <- tryCatch(parse(text = code), error = function(e) NULL)
+  is_timer <- function(expr) {
+    is.call(expr) && (identical(expr[[1]], as.name("countdown")) ||
+      identical(expr[[1]], quote(countdown::countdown)))
+  }
+  timers <- vapply(as.list(expressions), is_timer, logical(1))
+  if (any(timers)) {
+    if (length(timers) != 1L) stop("Put countdowns in their own slide chunk.")
+    return(character())
+  }
+  options <- sub("^(`{3,}|~{3,})\\{r\\s*,?\\s*", "", header)
+  options <- sub("\\}\\s*$", "", options)
+  yaml <- character()
+  if (nzchar(options)) {
+    parsed <- tryCatch(as.list(parse(text = paste0("alist(", options, ")"))[[1]])[-1],
+                       error = function(e) stop("Cannot parse slide chunk options: ", options))
+    keys <- names(parsed)
+    if (is.null(keys)) keys <- rep("", length(parsed))
+    option_names <- c(fig.width = "fig-width", fig.height = "fig-height",
+                      fig.cap = "fig-cap", fig.path = "fig-path",
+                      out.width = "out-width", out.height = "out-height")
+    for (i in seq_along(parsed)) {
+      key <- keys[i]
+      value <- parsed[[i]]
+      if (!nzchar(key) && i == 1L) {
+        key <- "label"
+        value <- as.character(value)
+      }
+      if (key == "eval") next
+      if (!nzchar(key) || !is.atomic(value) || length(value) != 1L) {
+        stop("Use #| YAML options for non-literal chunk options: ", options)
+      }
+      if (key %in% names(option_names)) key <- unname(option_names[key])
+      yaml <- c(yaml, paste0("#| ", key, ": ", jsonlite::toJSON(value, auto_unbox = TRUE)))
+    }
+  }
+  # A student document must render even before incomplete code is filled in.
+  body <- body[!grepl("^\\s*#\\|\\s*eval\\s*:", body)]
+  c(paste0(marker, "{r}"), "#| eval: false", yaml, body, tail(chunk, 1L))
+}
+
+convert_lecture_slide <- function(slide, source, root) {
+  result <- character()
+  wrappers <- character()
+  i <- 1L
+  while (i <= length(slide)) {
+    line <- slide[i]
+    trimmed <- trimws(line)
+    if (grepl("^(`{3,}|~{3,})", trimmed)) {
+      marker <- regmatches(trimmed, regexpr("^(`{3,}|~{3,})", trimmed))
+      end <- i + 1L
+      while (end <= length(slide) && !grepl(
+        paste0("^\\s*", substr(marker, 1, 1), "{", nchar(marker), ",}\\s*$"), slide[end])) {
+        end <- end + 1L
+      }
+      if (end > length(slide)) stop("Unclosed code fence in selected slide.")
+      result <- c(result, convert_lecture_chunk(slide[i:end]))
+      i <- end + 1L
+      next
+    }
+    if (trimmed == "--" || grepl("^(class|name|layout|template|count|background-image):", trimmed)) {
+      i <- i + 1L
+      next
+    }
+    if (grepl("^\\.[[:alnum:]_.-]+\\[\\s*$", trimmed)) {
+      classes <- strsplit(sub("\\[$", "", trimmed), ".", fixed = TRUE)[[1]]
+      callout <- if (any(classes %in% c("question", "your-turn", "instructions"))) {
+        ".callout-note"
+      } else if ("alert" %in% classes) {
+        ".callout-warning"
+      } else ""
+      # Use a distinct fence length for each nesting level.
+      fence <- paste(rep(":", 3L + length(wrappers)), collapse = "")
+      wrappers <- c(wrappers, if (nzchar(callout)) fence else "")
+      if (nzchar(callout)) result <- c(result, paste0(fence, " {", callout, "}"))
+    } else if (trimmed == "]" && length(wrappers)) {
+      close <- tail(wrappers, 1L)
+      if (nzchar(close)) result <- c(result, close)
+      wrappers <- head(wrappers, -1L)
+    } else {
+      if (grepl("^\\.[[:alnum:]_.-]+\\[", trimmed)) {
+        stop("Put xaringan wrapper openings on their own lines: ", source)
+      }
+      if (grepl('<img[^>]+src=["\u0027](?![[:alpha:]][[:alnum:]+.-]*:|//)', line, perl = TRUE)) {
+        stop("Use Markdown syntax for local images in selected slides: ", source)
+      }
+      if (grepl("`r[[:space:]]", line)) {
+        stop("Replace inline R with student-facing text in selected slides: ", source)
+      }
+      result <- c(result, convert_lecture_links(line, source, root))
+    }
+    i <- i + 1L
+  }
+  if (length(wrappers)) stop("Unclosed xaringan wrapper in selected slide: ", source)
+  c(result, "", "### Your answer", "", "*Write your answer here.*", "",
+    "```{r}", "#| eval: false", "", "# Write your code here, if needed.", "```", "")
+}
+
+first_slide_heading <- function(block) {
+  fence <- NULL
+  for (line in trimws(block)) {
+    if (grepl("^(`{3,}|~{3,})", line)) {
+      marker <- regmatches(line, regexpr("^(`{3,}|~{3,})", line))
+      if (is.null(fence)) {
+        fence <- marker
+      } else if (line == marker && startsWith(marker, substr(fence, 1, 1)) &&
+                 nchar(marker) >= nchar(fence)) fence <- NULL
+    } else if (is.null(fence) && grepl("^#{1,6}[[:space:]]+", line)) return(line)
+  }
+  ""
+}
+
+generate_lecture_templates <- function(root = here::here()) {
+  root <- normalizePath(root, winslash = "/", mustWork = TRUE)
+  sources <- sort(list.files(file.path(root, "slides"),
+    pattern = "^[0-9]{2}([_-].+)?-slides\\.Rmd$", full.names = TRUE))
+  output_dir <- file.path(root, "ds-package", "inst", "lectures")
+  dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+  lectures <- list()
+  for (source in sources) {
+    blocks <- split_lecture_slides(readLines(source, warn = FALSE, encoding = "UTF-8"))
+    for (block in blocks) {
+      heading <- first_slide_heading(block)
+      if (!grepl("^#{1,6}[[:space:]]+Your turn\\b", heading, ignore.case = TRUE)) next
+      number <- substr(basename(source), 1L, 2L)
+      lectures[[number]] <- c(lectures[[number]], convert_lecture_slide(block, source, root))
+    }
+  }
+  generated <- character()
+  for (number in names(lectures)) {
+    content <- c("---", paste0('title: "Lecture ', as.integer(number), ' - Your turn"'),
+      'author: "Your name / study group"', "format:", "  html:", "    toc: true",
+      "    toc-depth: 2", "    embed-resources: true", "execute:", "  echo: true",
+      "  eval: false", "---", "", template_marker, "",
+      "Save this file in your course project and replace the author above with your name.",
+      "Write your answers below each Your turn section. Use **Render** in RStudio",
+      "to create an HTML document. Run code interactively while working; change",
+      "`eval: false` to `eval: true` in a chunk when it is ready to run during rendering.", "",
+      lectures[[number]])
+    # Include shared reference definitions used by the selected material.
+    definitions <- readLines(file.path(root, "book", "_links.md"), warn = FALSE)
+    for (definition in definitions[grepl("^\\[[^]]+\\]:", definitions)]) {
+      id <- sub("^\\[([^]]+)\\]:.*", "\\1", definition)
+      if (any(grepl(paste0("[", tolower(id), "]"), tolower(content), fixed = TRUE))) {
+        url <- sub("^\\[[^]]+\\]:[[:space:]]*([^[:space:]]+).*", "\\1", definition)
+        definition <- sub(url, lecture_url(url, file.path(root, "slides", "source.Rmd"), root),
+                          definition, fixed = TRUE)
+        content <- c(content, definition)
+      }
+    }
+    target <- file.path(output_dir, paste0(number, "-template.qmd"))
+    if (file.exists(target) && !template_marker %in% readLines(target, warn = FALSE)) {
+      stop("Refusing to overwrite a hand-written template: ", target)
+    }
+    if (!file.exists(target) || !identical(readLines(target, warn = FALSE), content)) {
+      writeLines(content, target, useBytes = TRUE)
+    }
+    generated <- c(generated, target)
+  }
+  existing <- list.files(output_dir, "^[0-9]{2}-template\\.qmd$", full.names = TRUE)
+  for (stale in setdiff(existing, generated)) {
+    if (template_marker %in% readLines(stale, warn = FALSE)) unlink(stale)
+  }
+  message("Generated ", length(generated), " lecture template(s) from Your turn slides.")
+  invisible(generated)
+}
+
+if (sys.nframe() == 0L) {
+  here::i_am("scripts/generate-lecture-templates.R")
+  generate_lecture_templates()
+}

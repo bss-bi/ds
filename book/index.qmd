@@ -25,16 +25,6 @@ The curriculum is organized in lectures and exercises. Below you will find a lis
 </div>
 
 
-## How the notes are organized {#sec-organization}
-
-Each teaching module gives a you an overvies of what to read and corresponding exercises.
-
-Module @sec-mod-intro (this module) gives a short introduction to the course. The course notes consists of different parts each containing teaching modules about specific topics:
-
-The appendix contains different modules that may be helpful for you.
-
-
-
 ## Acknowledgements {#sec-ack}
 
 Some of the materials in these notes are taken from various places
