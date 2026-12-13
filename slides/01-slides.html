@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="" xml:lang="">
   <head>
-    <title>Introduction to tidyverse and RMarkdown</title>
+    <title>L1 - Welcome to Data Science</title>
     <meta charset="utf-8" />
-    <meta name="author" content="Lars Relund Nielsen" />
+    <meta name="author" content="Lars Relund Nielsen, Lau Abild Holgersen and  Benjamin Dybro Liengaard" />
     <script src="libs/header-attrs/header-attrs.js"></script>
     <link rel="stylesheet" href="slides.css" type="text/css" />
   </head>
@@ -12,14 +12,13 @@
 class: center, middle, inverse, title-slide
 
 .title[
-# Introduction to tidyverse and RMarkdown
+# L1 - Welcome to Data Science
 ]
 .author[
-### Lars Relund Nielsen
+### Lars Relund Nielsen, Lau Abild Holgersen and <br/>Benjamin Dybro Liengaard
 ]
 
 ---
-
 
 
 
@@ -31,61 +30,274 @@ layout: true
 
 <div class="my-footer">
 <span>
-<a href="../11_r-tidyverse-intro.html" target="_blank">Notes</a>
- | 
-<a href="11_r-tidyverse-intro-slides.html">Slides</a>
- | 
-<a href="https://github.com/bss-bi/ds/blob/main/slides/11_r-tidyverse-intro-slides.Rmd" target="_blank">Source</a>
- | 
-<a href="https://rstudio.cloud/spaces/426101/content/6689205" target="_blank">TFA practice project</a>
+<a href="../01.html" target="_blank">Lecture</a>
 </span>
 </div>
 
 ---
 
+## Learning goals
 
-## The tidyverse package
+By the end of this module, you should be able to:
 
-.midi[
+- Describe how a computer works.
+- Explain what Data Science is and how it relates to Business Analytics.
+- Explain how to use AI to support learning within the course rules.
+- Install and test R, RStudio and Quarto on your laptop.
+- Install the `ds` course package and its dependencies.
 
-The [tidyverse][tidyverse-main-page] is a collection of R packages designed for data science. All packages share an underlying design philosophy, grammar, and data structures. The main packages are loaded using `library(tidyverse)`. We focus on
+---
 
-  * [readr][tidyverse-readr] provides a fast and friendly way to read rectangular data (like csv files).
-  * [dplyr][tidyverse-dplyr] provides a grammar of data manipulation, providing a consistent set of verbs that solve the most common data manipulation challenges.
-  * [ggplot2][tidyverse-ggplot2] is a system for declaratively creating graphics.
-  * [tidyr][tidyverse-tidyr] provides a set of functions that help you get to tidy data. Tidy data is data with a consistent form: in brief, every variable goes in a column, and every row is an observation.
-  * [tibble][tidyverse-tibble] is a modern re-imagining of the data frame, keeping what time has proven to be effective, and throwing out what has not.
+## About us
 
-Small introductions (with examples) to the packages are given on their documentation pages.
+.pull-third.teacher-profile.center[
+
+.left[
+#### Lars Relund Nielsen
+
+Professor&lt;br/&gt;
+[larsrn@econ.au.dk](mailto:larsrn@econ.au.dk)&lt;br/&gt;
+Office: 1816-448&lt;br/&gt;
+[AU Pure profile](https://pure.au.dk/portal/en/persons/larsrn@econ.au.dk/)
+]
+
+![Lars Relund Nielsen](img/teachers/lars_relund_nielsen.jpg)
+]
+
+.pull-third.teacher-profile.center[
+
+.left[
+#### Lau Abild Holgersen
+
+Assistant Professor&lt;br/&gt;
+[lholgersen@econ.au.dk](mailto:lholgersen@econ.au.dk)&lt;br/&gt;
+Office: 1816-450&lt;br/&gt;
+[AU Pure profile](https://pure.au.dk/portal/en/persons/lholgersen@econ.au.dk/)
+]
+
+![Lau Abild Holgersen](img/teachers/lau_abild_holgersen.jpg)
+]
+
+.pull-third.teacher-profile.center[
+
+.left[
+#### Benjamin Dybro Liengaard
+
+Associate Professor&lt;br/&gt;
+[benlien@econ.au.dk](mailto:benlien@econ.au.dk)&lt;br/&gt;
+Office: 1816-446&lt;br/&gt;
+[AU Pure profile](https://pure.au.dk/portal/en/persons/benlien@econ.au.dk/)
+]
+
+![Benjamin Dybro Liengaard](img/teachers/benjamin_dybro_liengaard.jpg)
 ]
 
 ---
 
-## Writing reproducible reports
+## Your turn - Which campaign should we repeat?
 
-  - Reproducible means that the results can be reproduced given access to the original data, software, and code.
-  - In practice it may be hard to make your project totally reproducible. There are different levels of reproducibility.
-  - [Literate programming][wiki-literate-programming] is a programming paradigm focusing on weaving code together with text as documentation.
-  - Want to write reports containing both R code for importing data, wrangling and analysis with comments about the code, plots, analysis, results, etc.
-  - Focus on [RMarkdown][r-markdown]. In RMarkdown, you can weave R code together with text (written in Markdown) to produce rendered output in html, pdf or Word.
-  - Very useful when you have to write reports in your study!
-  - This may seem complicated at first. However, after setup, it makes life much easier, since don't have to copy/paste anymore.
+An online shop tested two email campaigns. The manager wants more sales.
+
+| Campaign | Emails delivered | Orders |
+|:---------|-----------------:|-------:|
+| A | 10,000 | 400 |
+| B | 2,000 | 120 |
+
+*Fictional data for discussion.*
+
+.question[
+Discuss with your neighbour for three minutes:
+
+1. Which campaign would you recommend, and why?
+2. What else would you need to know before deciding?
+3. Which data sources could help you answer those questions?
+]
+
+???
+
+Let students discuss before taking a few suggestions. A has more orders, while
+B has a higher orders-per-email rate (6% versus 4%). Neither alone tells us
+which campaign to repeat. Clarify whether the goal is total orders, revenue,
+profit or long-term customer value.
+
+Ask whether the recipients were comparable and randomly assigned. Could
+discounts, repeat customers, returns, campaign costs or the measurement period
+explain the difference? A higher observed rate does not establish causality.
+
+Possible sources include email delivery logs, order records, product margins
+and customer records. These need to be joined, checked and summarised before
+we can communicate a useful recommendation. Return to this case when presenting
+the data science process; there is no single justified winner from this table.
 
 ---
 
-## Example
+## What is data science?
 
-Create a Quarto file with `ds::use_exercise("exercise-1.qmd")` in the R Console. Choose a new filename for each exercise, open the file in RStudio and click **Render**.
+Data science combines programming, statistical thinking and knowledge of a
+problem to learn from data.
 
-The template is included in the installed `ds` package.
+- Start with a question, rather than a tool.
+- Collect, organise and check relevant data.
+- Explore patterns and assess what the evidence supports.
+- Communicate the findings and their limitations.
 
-First, let us try to knit the document in different formats.
+Business Analytics applies these ideas to business questions and decisions,
+such as choosing an email campaign.
+
+---
+
+## Course overview
+
+- Data science helps us use data to understand business problems and support decisions.
+- Start by defining a goal and identifying relevant data sources.
+- Acquire, organise, clean and transform data for analysis.
+- Explore data using summaries and visualisations.
+- Communicate results and document your work.
+- Use R throughout the process.
+
+???
+
+The course focuses on a practical foundation in the data science process.
+Connect examples to different business disciplines, such as marketing, finance
+and accounting. Explain how descriptive analysis supports later modelling.
 
 
+---
+
+## Analytics as a data driven process
+
+.pull-left[
+- **Import** data from relevant sources.
+- **Wrangle** data into a tidy form.
+- **Explore and visualise** to understand the data.
+- **Model** when the business question requires it.
+- **Communicate** results to decision makers.
+- Use **programming** throughout the process.
+]
+
+.pull-right[
+![The analytics process, with programming surrounding import, tidying, exploration, modelling and communication.](img/process.png)
+]
+
+???
+
+Importing can involve files, databases or web APIs. Tidy data has one variable
+per column and one observation per row. Wrangling includes tidying and
+transformation, such as selecting observations and creating variables.
+
+Exploration includes summary statistics and visualisations. A plot can reveal
+patterns, raise new questions or show that more data is needed. Models simplify
+a system using assumptions and can support prediction or decisions.
+
+The process is iterative. You may return to data cleaning after exploration,
+collect more data after modelling, or revise an analysis after feedback from
+decision makers. Programming is the Swiss army knife used across these steps.
+
+The diagram is shared with the course book.
+
+---
+
+## Working with data in R
+
+- Find data that matches a business question.
+- Import data from spreadsheets, databases, surveys and the web.
+- Understand common data formats and store data in a tidy form.
+- Clean and transform data for analysis.
+- Explore data using summaries and visualisations.
+
+???
+
+Relate these tasks to course learning goals 2–8. Course datasets are bundled in
+the local ds package so students can use the examples without retrieving live data.
+
+---
+
+## Programming and reproducible analysis
+
+- Learn R basics, loops, conditionals and functions.
+- Work in RStudio on your laptop and Posit Cloud during lectures.
+- Use tidyverse tools for handling data and ggplot2 for visualisation.
+- Combine code and explanations in Quarto documents.
+- Document results so others can understand and reproduce your work.
+
+???
+
+The course book uses Quarto. Some retained practice templates use R Markdown.
+For Lecture 1, use the Quarto template linked from the book. Later in this lecture,
+we will set up R and RStudio.
+
+---
+
+## Teaching form and style
+
+- Prepare by reading the material and starting the exercises.
+- Attend lectures and tutorials. Some tutorials take the form of study cafés.
+- Continue with exercises in your study group.
+- Bring questions and code you have tried when you ask for help.
+- Practise each week. Learning to program requires writing and running code.
+
+???
+
+The approved course description lists lectures and classroom instruction, with
+some tutorials replaced by study cafés. Use the current course schedule for
+specific dates and locations.
+
+---
+
+## Course notes
+
+.pull-left[
+- Read the [Data Science course book](../index.html).
+- Use the slides linked from the lecture pages and the [slide index](index.html).
+- Annotate the notes using [Hypothes.is](../99_b_annotate.html#sec-annotate).
+- Download the [Lecture 1 template](../downloads/01-template.qmd) and write your answers in it.
+]
+
+.pull-right[
+![Data Science course icon](img/logo.png)
+]
+
+???
+
+Open the course book and demonstrate how students can find notes, slides and
+exercise templates. Show how to make a private annotation. The Lecture link in the
+footer returns to this lecture's book page.
+
+The slides are adapted from Lars Relund Nielsen's Tools for Analytics course.
+The book introduction contains the acknowledgements and content license.
+
+---
+
+## Groups
+
+- Use your study group to discuss exercises and compare approaches.
+- Try the exercises yourself before meeting the group.
+- Explain your code and reasoning to each other.
+- Meet online or in person, and agree how to share your work.
+- See the book's [group-work guidance](../99_a_groups.html#sec-groups).
+
+???
+
+Agree practical expectations for preparation and collaboration. Encourage
+students to discuss alternative solutions, rather than only sharing answers.
+
+---
+
+## Exam
+
+- Four-hour written exam on your own PC, submitted in WISEflow.
+- Device Monitor is used.
+- Internet access and generative AI tools are not allowed during the exam.
+- Keep permitted notes and resources available offline.
+- Practise solving the course exercises in R and RStudio.
 
 
+---
 
+layout: false
+class: inverse, middle, center
 
+# Happy coding during the course!
 
 
 [BSS]: https://bss.au.dk/en/

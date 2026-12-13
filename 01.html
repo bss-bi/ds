@@ -212,7 +212,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#sec-intro-lo" id="toc-sec-intro-lo" class="nav-link active" data-scroll-target="#sec-intro-lo"><span class="header-section-number">1.1</span> Learning outcomes</a></li>
   <li><a href="#sec-intro-todo" id="toc-sec-intro-todo" class="nav-link" data-scroll-target="#sec-intro-todo"><span class="header-section-number">1.2</span> What to do before the lecture</a></li>
   <li><a href="#sec-intro-ds-ba" id="toc-sec-intro-ds-ba" class="nav-link" data-scroll-target="#sec-intro-ds-ba"><span class="header-section-number">1.3</span> What is data science and business analytics?</a></li>
-  <li><a href="#sec-intro-ai" id="toc-sec-intro-ai" class="nav-link" data-scroll-target="#sec-intro-ai"><span class="header-section-number">1.4</span> How to use AI in this course</a></li>
+  <li><a href="#sec-intro-ai" id="toc-sec-intro-ai" class="nav-link" data-scroll-target="#sec-intro-ai"><span class="header-section-number">1.4</span> How to use AI during the course and how not to use AI</a></li>
   <li><a href="#sec-intro-ex" id="toc-sec-intro-ex" class="nav-link" data-scroll-target="#sec-intro-ex"><span class="header-section-number">1.5</span> Exercises</a></li>
   </ul>
 </nav>
@@ -244,17 +244,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>By the end of this module, you are expected to:</p>
 <ul>
 <li>Describe how a computer works.</li>
-<li>Describe what Data Science (DS) is.</li>
-<li>Relate DS to Business Analytics (BA).</li>
-<li>Describe what an algorithm is.</li>
+<li>Describe what Data Science (DS) is and relate DS to Business Analytics (BA).</li>
 <li>Understand how to use AI and how to not use AI in this course.</li>
-</ul>
-<p>By the end of this module, you are expected to have:</p>
-<ul>
-<li>Installed R and RStudio on your laptop.</li>
-<li>Tested R and RStudio on your laptop.</li>
+<li>Installed and tested R, RStudio and Quarto on your laptop.</li>
 <li>Installed some packages on your laptop</li>
-<li>Signed up on <a href="https://posit.cloud/spaces/426101/join?access_code=GVlexpHQRCXUAiqRiC9ux_KgoAXUyilsrVtxjaB8">Posit Cloud</a> and tested it.</li>
 </ul>
 <p>This module contributes to the <a href="99_f_learning-goals.qmd#sec-lg-course">course learning goals</a> <a href="99_f_learning-goals.qmd#sec-lg-4">4</a> and <a href="99_f_learning-goals.qmd#sec-lg-12">12</a>.</p>
 <p>This module contributes to the <a href="99_f_learning-goals.qmd#sec-lg-course">course learning goals</a> <a href="99_f_learning-goals.qmd#sec-lg-1">1</a>, <a href="99_f_learning-goals.qmd#sec-lg-4">4</a>, <a href="99_f_learning-goals.qmd#sec-lg-10">10</a> and <a href="99_f_learning-goals.qmd#sec-lg-12">12</a>.</p>
@@ -271,24 +264,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Understand what Data Science (DS) is and how it relates to Business Analytics (BA). Read <a href="#sec-intro-ds-ba" class="quarto-xref"><span>Section 1.3</span></a>.</p></li>
 <li><p>Identify how to use generative AI (and how not to use it) in this course. Read <a href="#sec-intro-ai" class="quarto-xref"><span>Section 1.4</span></a>.</p></li>
 <li><p>Setup R, RStudio and Quarto on your laptop and install the necessary packages. Follow the instructions in module <a href="99-a-r-install.html" class="quarto-xref"><span>Appendix A</span></a>.</p></li>
-</ul>
-<p>R is an extensible system and many people share useful codes they have developed as a <em>package</em> via CRAN or GitHub. To install a package from CRAN, for example the <a href="https://CRAN.R-project.org/package=dplyr">dplyr</a> package for data manipulation, one way to do it is in the R console.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"dplyr"</span>, <span class="at">dependencies =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>By including <code>dependencies = TRUE</code>, we are being explicit and extra careful to install any additional packages the target package, <code>dplyr</code> in the example above is dependent on.</p>
-<div class="boxTask">
+<li><p>Open RStudio and create an R project <code>ds</code> for the course where you can store your work.</p>
 <ul>
-<li>Install the package <a href="https://www.tidyverse.org">tidyverse</a> which is in fact a bundle of packages by running (note this operation may take a long time):</li>
+<li>Open RStudio and do <em>File &gt; New Project &gt; New Directory &gt; New Project</em>. In the dialog box, enter <code>ds</code> as the directory name and select a location (e.g.&nbsp;<code>~/ds/</code>) on your laptop (do not use network folders such as OneDrive). Click <code>Create Project</code>.</li>
+<li>Create two subfolders <code>exercises</code> and <code>lectures</code> inside you project.</li>
+</ul></li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"tidyverse"</span>, <span class="at">dependencies =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>Check if you have successfully installed tidyverse by loading the package:</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>If your install was unsuccessful try to install the packages who fails one by one.</li>
-</ul>
-</div>
-<p>You may also see this short <a href="https://vimeo.com/416743698">video</a> explaining what packages are.</p>
 <section id="slides-and-files-needed-for-the-lecture" class="level3" data-number="1.2.1">
 <h3 data-number="1.2.1" class="anchored" data-anchor-id="slides-and-files-needed-for-the-lecture"><span class="header-section-number">1.2.1</span> Slides and files needed for the lecture</h3>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -301,13 +282,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><a href="downloads/l1.qmd" download="l1.qmd">Download the Quarto template for Lecture 1</a> and save it in your course project. It contains exercise questions and space for your answers for L1a and L1b.</p>
+<p><a href="downloads/01-template.qmd" download="01-template.qmd">Download the Quarto template for Lecture 1</a> and save it in your course project. It contains the Your turn sections from the lecture slides and space for your answers.</p>
 <p>Alternatively, update the course package from GitHub first, then create the same file from the R Console:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"bss-bi/ds"</span>, <span class="at">subdir =</span> <span class="st">"ds-package"</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>ds<span class="sc">::</span><span class="fu">use_lecture</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"bss-bi/ds"</span>, <span class="at">subdir =</span> <span class="st">"ds-package"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>ds<span class="sc">::</span><span class="fu">use_lecture</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>If needed, install <code>remotes</code> once with <code>install.packages("remotes")</code>. If <code>ds</code> was already loaded, restart R after updating it. The function saves <code>l1.qmd</code> in your current working directory and will not overwrite an existing file. Open it in RStudio, write your answers and use <strong>Render</strong> to create an HTML document.</p>
+<p>If needed, install <code>remotes</code> once with <code>install.packages("remotes")</code>. If <code>ds</code> was already loaded, restart R after updating it. The function saves <code>01-template.qmd</code> in your current working directory and will not overwrite an existing file. Open it in RStudio, write your answers and use <strong>Render</strong> to create an HTML document.</p>
 </div>
 </div>
 </section>
@@ -342,8 +323,104 @@ Figure&nbsp;1.1: Analytics as a data driven process.
 <p>Surrounding the process is <strong>programming</strong>. Programming is the Swiss army knife you use during parts of the process. An introduction to programming is given using both VBA in Excel and the programming language and free software environment <a href="https://www.r-project.org">R</a>. Programming focus on writing algorithms. An <strong>algorithm</strong> is a finite sequence of well-defined instructions to solve a specific problem or to perform a computation. That is, we use a programming language to program an algorithm that solves a specific task, e.g.&nbsp;find the best route, sort words, make a plot, etc.</p>
 </section>
 <section id="sec-intro-ai" class="level2" data-number="1.4">
-<h2 data-number="1.4" class="anchored" data-anchor-id="sec-intro-ai"><span class="header-section-number">1.4</span> How to use AI in this course</h2>
-<p>[AI: Include good pratices as a student]</p>
+<h2 data-number="1.4" class="anchored" data-anchor-id="sec-intro-ai"><span class="header-section-number">1.4</span> How to use AI during the course and how not to use AI</h2>
+<p>AI can help you understand programming, investigate errors and get feedback on your work. However, asking useful questions and judging the answers requires a basic understanding of programming. You need to learn to crawl before you can walk. This is what the course is designed to help you do. You will learn programming concepts and how to use them in R. If AI solve your exercises, you will miss understanding how the code works. Completing an exercise and learning from it are not necessarily the same thing.</p>
+<p><strong>Your goal is to solve problems independently. Hence the written exam does not allow AI.</strong> However, <strong>you may use AI during the course to strengthen the skills you will need at the exam.</strong></p>
+<p>We recommend that you use AI to as a tutor to get hints and explanations, not complete solutions. You should always try to solve the problem yourself first, and then ask for help if you are stuck. Note you will not be able to use AI during the exam, so you should be able to solve similar problems without AI assistance at the exam. As a result <strong>turn off AI code assistance in RStudio</strong> (update RStudio to the latest version):</p>
+<ol type="1">
+<li>Open <em>Tools &gt; Global Options &gt; Assistant</em>.</li>
+<li>Set <em>Use code assistant</em> to <em>(None)</em>.</li>
+<li>Click <em>Apply</em>, then <em>OK</em>.</li>
+</ol>
+<p>The separate <em>Posit Assistant chat</em> must also remain unused. Selecting <em>(None)</em> for code assistance does not remove that chat feature. If you have already installed it, follow <a href="https://docs.posit.co/ide/user/ide/guide/tools/posit-ai.html#hiding-posit-assistant-features">Posit’s instructions for disabling or removing Posit Assistant</a>, or ask the teaching team for help.</p>
+<p>RStudio’s ordinary completion of existing function and argument names is different from AI-generated suggestions and can remain enabled.</p>
+<p><strong>Use AI though a webbrowser.</strong> During this course we recommend that you only ask questions through a chat in a separate web browser, note however that at the exam, <em>all AI use is prohibited</em>, including AI chat in a browser.</p>
+<p>Use the following routine when working on exercises:</p>
+<ol type="1">
+<li><em>Try the exercise yourself.</em> Read the relevant notes, write some code and run it.</li>
+<li><em>Identify where you are stuck.</em> What did you expect? What happened instead?</li>
+<li><em>Try to debug the problem yourself.</em> Using breakpoints, print statements, or other debugging techniques.</li>
+<li><em>Ask for a hint or explanation.</em> Include your attempt and the exact error message, if there is one.</li>
+<li><em>Check the response.</em> Modify your code, inspect the output and understand why it works.</li>
+<li><em>Close the AI chat.</em> Solve a similar problem independently.</li>
+</ol>
+<p>If AI provides code, work through it line by line before using it. Ask about anything you cannot explain. Avoid copying a complete answer into your exercise document and moving on. AI answers can contain errors you are responsible for understanding the code and conclusions you use.</p>
+<p>Ask questions that help you learn. A useful starting prompt is:</p>
+<blockquote class="blockquote">
+<p>Act as an R tutor. Here is my attempt to solve … and what I do not understand. Give me one hint at a time, using concepts covered in the Data Science course. Ask me to explain my reasoning before continuing. Do not provide the complete solution.</p>
+</blockquote>
+<p>Then add your code, the result you expected, the result you obtained and what you find difficult.</p>
+<p>The examples below show how to turn requests for finished answers into opportunities to learn.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Prompt to avoid</th>
+<th>Better learning prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Understanding a loop</td>
+<td>“Solve this loop exercise for me.”</td>
+<td>“Here is my loop. Ask me to predict the value of <code>x</code> after each iteration, then check my reasoning.”</td>
+</tr>
+<tr class="even">
+<td>Debugging code</td>
+<td>“Fix my code and give me the correct version.”</td>
+<td>“Here is my code, the error message and my expected result. Explain the likely cause and give me one hint before showing a correction.”</td>
+</tr>
+<tr class="odd">
+<td>Working with data</td>
+<td>“Write the complete solution to this data-cleaning assignment.”</td>
+<td>“My join produces more rows than I expected. What should I investigate about the join keys? Give me one hint at a time.”</td>
+</tr>
+<tr class="even">
+<td>Interpreting a plot</td>
+<td>“Write my interpretation of this plot.”</td>
+<td>“Here is my interpretation. Identify claims the plot does not support and ask questions that help me improve it.”</td>
+</tr>
+<tr class="odd">
+<td>Preparing for the exam</td>
+<td>“Give me answers to memorise for the exam.”</td>
+<td>“Create a similar R exercise without its solution. Wait for my attempt before giving feedback.”</td>
+</tr>
+</tbody>
+</table>
+<p>For each lecture, ask yourself:</p>
+<ul>
+<li>Can I explain the important steps in my solution?</li>
+<li>Can I check whether the result is reasonable?</li>
+<li>Can I solve a similar exercise without AI?</li>
+</ul>
+<p>If you still need AI to guide every step, return to the examples, ask for a smaller hint or bring your question to a tutorial. That identifies something useful to practise before the exam.</p>
+<section id="sec-rinstall-exercise" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="sec-rinstall-exercise"><span class="header-section-number">1.4.1</span> Create an exercise document</h3>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Quarto exercise template
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="downloads/exercise.qmd" download="exercise.qmd">Download the Quarto exercise template</a> and save it in your course project. Alternatively, update the course package first and create the same file from the R Console:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"bss-bi/ds"</span>, <span class="at">subdir =</span> <span class="st">"ds-package"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>ds<span class="sc">::</span><span class="fu">use_exercise</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>If needed, install <code>remotes</code> once with <code>install.packages("remotes")</code>. If <code>ds</code> was already loaded, restart R after updating it. Use a different filename for each exercise, for example <code>ds::use_exercise("exercise-2.qmd")</code>. Existing files are never overwritten.</p>
+<p>Open the <code>.qmd</code> file in RStudio, replace the title and author, and add the exercise questions and your answers. Click <strong>Render</strong> to create an HTML document. Set a code chunk’s <code>eval</code> option to <code>true</code> when its code is ready to run during rendering.</p>
+</div>
+</div>
+</section>
 </section>
 <section id="sec-intro-ex" class="level2" data-number="1.5">
 <h2 data-number="1.5" class="anchored" data-anchor-id="sec-intro-ex"><span class="header-section-number">1.5</span> Exercises</h2>

@@ -270,18 +270,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>This installs the course datasets and exercise templates, together with the required R packages, including <code>tidyverse</code> and <code>rmarkdown</code>. You do not need to install these separately. The installation also brings in <code>knitr</code>, which Quarto uses to run R code. The first installation may take a few minutes.</p>
 <p>If R asks whether to use a personal library, accept it. Use precompiled binary packages for dependencies when offered; if asked whether to compile a newer source version instead, choose <strong>No</strong>.</p>
-<p>Check that the course package is available:</p>
+<p>Check that the course package is available by loading it:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>If this runs without an error, <code>ds</code> is installed. Installing a package is normally done once; load the packages you need in each new R session. Keep installation commands in the Console rather than in the documents you render.</p>
+<p>If this runs without an error, <code>ds</code> is installed. Installing a package is normally done once; load the packages you need in each new R session. You may also see this short <a href="https://vimeo.com/416743698">video</a> explaining what packages are.</p>
 </section>
 </section>
 <section id="sec-rinstall-test" class="level2" data-number="A.2">
 <h2 data-number="A.2" class="anchored" data-anchor-id="sec-rinstall-test"><span class="header-section-number">A.2</span> Test your installation</h2>
-<section id="sec-rinstall-test-console" class="level3" data-number="A.2.1">
-<h3 data-number="A.2.1" class="anchored" data-anchor-id="sec-rinstall-test-console"><span class="header-section-number">A.2.1</span> Test R in the Console</h3>
-<p>In the RStudio <strong>Console</strong>, type the following and press Enter:</p>
+<p>First, test R in the RStudio <strong>Console</strong>, type the following and press Enter:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="dv">4</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -289,77 +287,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The result should be:</p>
 <pre class="text"><code>[1] 8</code></pre>
 <p>This confirms that RStudio can run R code.</p>
-</section>
-<section id="sec-rinstall-test-quarto" class="level3" data-number="A.2.2">
-<h3 data-number="A.2.2" class="anchored" data-anchor-id="sec-rinstall-test-quarto"><span class="header-section-number">A.2.2</span> Render a Quarto document</h3>
+<p>Next, render a Quarto document</p>
 <ol type="1">
 <li>In RStudio, choose <strong>File &gt; New File &gt; Quarto Document…</strong>. Choose the <strong>Knitr</strong> engine (for R code) and <strong>HTML</strong> as the output format, then create the document.</li>
-<li>Switch the editor to <strong>Source</strong> mode. Replace the entire example document with the text below, including the lines containing <code>---</code> and the code fences.</li>
-<li>Save the file as <code>installation-test.qmd</code> in a folder where you can save your course work.</li>
+<li>Switch the editor to <strong>Source</strong> mode. Save the file as <code>installation-test.qmd</code> in a folder where you can save your course work. Click <strong>Render</strong> above the editor. RStudio should open an HTML preview containing both the result. Quarto also creates <code>installation-test.html</code> next to your <code>.qmd</code> file. Open that HTML file in a web browser to check that you can view the report outside RStudio.</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Installation test"</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## My first calculation</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>::: {.cell layout-align="center"}</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="in">```{.r .cell-code}</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="dv">4</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>x</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 8</span></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## My first plot</span></span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>::: {.cell layout-align="center"}</span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a><span class="in">```{.r .cell-code}</span></span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="at">main =</span> <span class="st">"My first R plot"</span>)</span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>::: {.cell-output-display}</span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="al">![](99-a-r-install_files/figure-html/unnamed-chunk-7-1.png)</span>{fig-align='center' width=672}</span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Click <strong>Render</strong> above the editor. RStudio should open an HTML preview containing both the result <code>[1] 8</code> and a plot with five points. Quarto also creates <code>installation-test.html</code> next to your <code>.qmd</code> file. Open that HTML file in a web browser to check that you can view the report outside RStudio.</p>
-<p>If both the calculation and the plot appear, R, RStudio, Quarto and the R packages needed for rendering are working together. The same document and steps work on Windows and macOS. See the <a href="https://quarto.org/docs/get-started/hello/rstudio.html">Quarto RStudio tutorial</a> for more examples.</p>
-</section>
-<section id="sec-rinstall-exercise" class="level3" data-number="A.2.3">
-<h3 data-number="A.2.3" class="anchored" data-anchor-id="sec-rinstall-exercise"><span class="header-section-number">A.2.3</span> Create an exercise document</h3>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Quarto exercise template
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><a href="downloads/exercise.qmd" download="exercise.qmd">Download the Quarto exercise template</a> and save it in your course project. Alternatively, update the course package first and create the same file from the R Console:</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"bss-bi/ds"</span>, <span class="at">subdir =</span> <span class="st">"ds-package"</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>ds<span class="sc">::</span><span class="fu">use_exercise</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>If needed, install <code>remotes</code> once with <code>install.packages("remotes")</code>. If <code>ds</code> was already loaded, restart R after updating it. Use a different filename for each exercise, for example <code>ds::use_exercise("exercise-2.qmd")</code>. Existing files are never overwritten.</p>
-<p>Open the <code>.qmd</code> file in RStudio, replace the title and author, and add the exercise questions and your answers. Click <strong>Render</strong> to create an HTML document. Set a code chunk’s <code>eval</code> option to <code>true</code> when its code is ready to run during rendering.</p>
-</div>
-</div>
-</section>
-<section id="sec-rinstall-troubleshooting" class="level3" data-number="A.2.4">
-<h3 data-number="A.2.4" class="anchored" data-anchor-id="sec-rinstall-troubleshooting"><span class="header-section-number">A.2.4</span> If the test does not work</h3>
+<p>If both the calculation and the plot appear, R, RStudio, Quarto and the R packages needed for rendering are working together. The same document and steps work on Windows and macOS.</p>
+<section id="sec-rinstall-troubleshooting" class="level3" data-number="A.2.1">
+<h3 data-number="A.2.1" class="anchored" data-anchor-id="sec-rinstall-troubleshooting"><span class="header-section-number">A.2.1</span> If the test does not work</h3>
 <ul>
 <li><p><strong>The Quarto Document menu or Render button is missing:</strong> check that you have installed current supported versions of RStudio and Quarto, restart RStudio, and check that your file has the <code>.qmd</code> extension.</p></li>
 <li><p><strong>The error mentions a missing <code>rmarkdown</code> or <code>knitr</code> package:</strong> rerun <code>install.packages("rmarkdown")</code> in the RStudio Console, then try <strong>Render</strong> again.</p></li>
 <li><p><strong>You need more diagnostic information:</strong> open RStudio’s <strong>Terminal</strong> tab (next to Console) and run the following command. This is a terminal command, not R code:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> check knitr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> check knitr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The check should find R and the packages needed to render R code. If the terminal cannot find <code>quarto</code>, close and reopen RStudio after installing Quarto, then try again. Share the check output and the full rendering error when asking for help.</p></li>
 </ul>
 

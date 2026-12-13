@@ -1,0 +1,52 @@
+---
+title: "Lecture 9 - Your turn"
+author: "Your name / study group"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+execute:
+  echo: true
+  eval: false
+---
+
+<!-- Generated from slides by scripts/generate-lecture-templates.R. Do not edit. -->
+
+Save this file in your course project and replace the author above with your name.
+Write your answers below each Your turn section. Use **Render** in RStudio
+to create an HTML document. Run code interactively while working; change
+`eval: false` to `eval: true` in a chunk when it is ready to run during rendering.
+
+
+## Your Turn
+
+::: {.callout-note}
+- Given a dice and a 52-card deck, use a for loop to write all the possible combinations as strings in the form `Dice = [value] and card = [value]`. Hint (fill the missing):
+
+```{r}
+#| eval: false
+dice <- 1:6
+card_suit <- c("clubs", "diamonds", "hearts", "spades")
+card_number <- c("ace", 2:10, "jack", "queen", "king")
+ite <- expand_grid(Dice = dice,
+                   Card_suit = ___,
+                   ___)
+for (r in 1:nrow(ite)) { # iterate over rows
+   cat("Dice = ", ___, " and card = ", ___, " (", ___, ").\n", sep="")
+}
+```
+:::
+
+
+
+### Your answer
+
+*Write your answer here.*
+
+```{r}
+#| eval: false
+
+# Write your code here, if needed.
+```
+
