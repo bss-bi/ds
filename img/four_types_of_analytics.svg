@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="378" viewBox="0 0 880 378" role="img" aria-labelledby="title description">
+  <title id="title">Four types of business analytics</title>
+  <desc id="description">Descriptive analytics asks what happened. Diagnostic analytics asks why it happened. Predictive analytics asks what is likely to happen. Prescriptive analytics asks what we should do.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, Arial, sans-serif; }
+    .type { font-size: 15px; font-weight: 700; letter-spacing: 1.2px; }
+    .question { font-size: 28px; font-weight: 700; fill: #142638; }
+    .example { font-size: 17px; fill: #374c60; }
+  </style>
+
+  <g transform="translate(0 0)">
+    <rect x="1" y="1" width="428" height="178" rx="14" fill="#edf5fb" stroke="#d0e0ec"/>
+    <text class="type" x="25" y="39" fill="#235578">DESCRIPTIVE ANALYTICS</text>
+    <text class="question" x="25" y="84">What happened?</text>
+    <text class="example" x="25" y="125">How many orders did we receive</text>
+    <text class="example" x="25" y="148">last month?</text>
+  </g>
+  <g transform="translate(450 0)">
+    <rect x="1" y="1" width="428" height="178" rx="14" fill="#eaf6f3" stroke="#cce2da"/>
+    <text class="type" x="25" y="39" fill="#246451">DIAGNOSTIC ANALYTICS</text>
+    <text class="question" x="25" y="84">Why did it happen?</text>
+    <text class="example" x="25" y="125">What might explain the drop in</text>
+    <text class="example" x="25" y="148">orders last month?</text>
+  </g>
+  <g transform="translate(0 198)">
+    <rect x="1" y="1" width="428" height="178" rx="14" fill="#f2effa" stroke="#ded5ec"/>
+    <text class="type" x="25" y="39" fill="#5b4581">PREDICTIVE ANALYTICS</text>
+    <text class="question" x="25" y="84">What is likely to happen?</text>
+    <text class="example" x="25" y="125">How many orders can we expect</text>
+    <text class="example" x="25" y="148">next month?</text>
+  </g>
+  <g transform="translate(450 198)">
+    <rect x="1" y="1" width="428" height="178" rx="14" fill="#fbf2e7" stroke="#eadbc8"/>
+    <text class="type" x="25" y="39" fill="#7a5025">PRESCRIPTIVE ANALYTICS</text>
+    <text class="question" x="25" y="84">What should we do?</text>
+    <text class="example" x="25" y="125">Which promotion should we run</text>
+    <text class="example" x="25" y="148">within our budget?</text>
+  </g>
+</svg>

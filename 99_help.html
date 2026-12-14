@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Appendix A — Installing R, RStudio and Quarto – Data Science</title>
+<title>Appendix B — Getting help – Data Science</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,42 +26,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
 }
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
 }
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
 }
-</style>
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -71,7 +55,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./references.html" rel="prev">
+<link href="./99-r-install.html" rel="prev">
 <link href="./img/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -125,7 +109,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./99-a-r-install.html">Appendices</a></li><li class="breadcrumb-item"><a href="./99-a-r-install.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Installing R, RStudio and Quarto</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./99-r-install.html">Appendices</a></li><li class="breadcrumb-item"><a href="./99_help.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Getting help</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -192,8 +176,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./99-a-r-install.html" class="sidebar-item-text sidebar-link active">
+  <a href="./99-r-install.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Installing R, RStudio and Quarto</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./99_help.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Getting help</span></span></a>
   </div>
 </li>
       </ul>
@@ -203,22 +193,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
-   
-  <ul class="collapse">
-  <li><a href="#sec-rinstall" id="toc-sec-rinstall" class="nav-link active" data-scroll-target="#sec-rinstall"><span class="header-section-number">A.1</span> Install R, RStudio and Quarto</a></li>
-  <li><a href="#sec-rinstall-test" id="toc-sec-rinstall-test" class="nav-link" data-scroll-target="#sec-rinstall-test"><span class="header-section-number">A.2</span> Test your installation</a></li>
-  </ul>
-</nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./99-a-r-install.html">Appendices</a></li><li class="breadcrumb-item"><a href="./99-a-r-install.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Installing R, RStudio and Quarto</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./99-r-install.html">Appendices</a></li><li class="breadcrumb-item"><a href="./99_help.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Getting help</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-apdx-r-install" class="quarto-section-identifier">Appendix A — Installing R, RStudio and Quarto</span></h1>
+<h1 class="title"><span id="sec-help" class="quarto-section-identifier">Appendix B — Getting help</span></h1>
 </div>
 
 
@@ -235,77 +218,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>In this course you will use R, RStudio and Quarto on your laptop. These are three separate tools:</p>
+<p>We all get stuck sometimes and need some help. Below are some advises on how to help yourself and ask for help:</p>
 <ul>
-<li><strong>R</strong> runs your code and performs calculations.</li>
-<li><strong>RStudio</strong> is the application in which you write code and organise your work.</li>
-<li><strong>Quarto</strong> combines text, R code and its results in a document, such as an HTML report.</li>
+<li>First try to understand the error message and solve the problem. You can use breakpoints in RStudio or <code>browser()</code> in your R code. See <a href="https://rstats.wtf/debugging-r-code.html">Chapter 11</a> in <span class="citation" data-cites="wtf">Bryan and H (<a href="references.html#ref-wtf" role="doc-biblioref">n.d.</a>)</span> for further details.</li>
+<li><a href="http://xkcd.com/627/">Google is your friend</a>. This is always the first step. Try searches like “r dplyr filter”, “r tidyverse”, “r subset vector”, etc.</li>
+<li>Do you need help for a specific function in R then try <code>?[function-name]</code> such as <code>?geom_line</code>, <code>?mutate</code>, etc. Mostly, focus on the last section with examples. Moreover, some packages may have written vignettes try <code>browseVignettes(package = "package_name")</code> to check.</li>
+<li>Have a look at <strong>Help &gt; Cheatsheets</strong> in RStudio.</li>
+<li>If you can’t find an answer then it is time to ask on-line. I recommend asking a question at <a href="http://stackoverflow.com">stackoverflow</a>. To make your question effective, the idea is to make things as easy as possible for someone to answer. This stack overflow thread <a href="http://stackoverflow.com/questions/5963269/how-to-make-a-great-r-reproducible-example/5963610#5963610">How to make a great R reproducible example?</a> give you some good hints. The process of providing a good minimal reproducible example (reprex) often causes you to answer your own question! See also <a href="https://codereview.stackexchange.com/help/how-to-ask">Stack Exchange’s ‘How to ask’</a> and <a href="https://www.tidyverse.org/help/">How to make a reprex</a> at tidyverse.</li>
+<li>Another option is to use i.e.&nbsp;ChatGPT as a mentor for you. It is in general good at giving hints for programming tasks. Note use it as a mentor and not as a giving you the solution. For instance, ask “Give me a simple example of an R function and explain the code step by step so I can learn.”.</li>
+<li>If you have a more course related question then ask it at the course forum on the learning platform and we will try to answer your question asap. Students are also welcome in helping each other.</li>
+<li>You can also try to <a href="99_b_annotate.qmd#sec-annotate">annotate the online course notes</a> if something is unclear. I will try to answer asap.</li>
+<li>You can get help from our TAs at study cafés.</li>
 </ul>
-<p>The instructions below work on both Windows and macOS. Install the tools in the order shown, then complete the installation test.</p>
-<section id="sec-rinstall" class="level2" data-number="A.1">
-<h2 data-number="A.1" class="anchored" data-anchor-id="sec-rinstall"><span class="header-section-number">A.1</span> Install R, RStudio and Quarto</h2>
-<ol type="1">
-<li><p><strong>Install R</strong> from <a href="https://cloud.r-project.org">CRAN</a>. Choose the latest stable precompiled installer supported by your operating system.</p>
-<ul>
-<li><strong>Windows:</strong> choose <strong>Download R for Windows</strong>, then <strong>base</strong>, and download and run the installer. The default installation settings are suitable.</li>
-<li><strong>macOS:</strong> choose <strong>Download R for macOS</strong> and download the installer that matches your Mac and macOS version. Choose <strong>Apple silicon / arm64</strong> for a Mac with an Apple M-series chip, or <strong>Intel / x86_64</strong> for an Intel Mac. You can check your chip under <strong>Apple menu &gt; About This Mac</strong>. Open the downloaded <code>.pkg</code> file and follow the instructions.</li>
-</ul></li>
-<li><p><strong>Install RStudio Desktop</strong> from the <a href="https://posit.co/download/rstudio-desktop/">RStudio download page</a>. Choose the free desktop version for Windows or macOS.</p>
-<ul>
-<li><strong>Windows:</strong> run the downloaded installer.</li>
-<li><strong>macOS:</strong> open the downloaded disk image and drag RStudio into <strong>Applications</strong>.</li>
-</ul></li>
-<li><p><strong>Install Quarto</strong> from the <a href="https://quarto.org/docs/get-started/">Quarto download page</a>. Choose the stable release for your operating system: the <code>.msi</code> installer for Windows or the <code>.pkg</code> installer for macOS. Run the installer and follow its instructions. Installing the R package called <code>quarto</code> does not replace this installation of Quarto itself.</p></li>
-</ol>
-<p>If you already have these tools, update them to current stable versions supported by your operating system. Close and reopen RStudio after installing or updating. Open RStudio normally; you do not need to configure it to always run as administrator.</p>
-<section id="sec-rinstall-packages" class="level3" data-number="A.1.1">
-<h3 data-number="A.1.1" class="anchored" data-anchor-id="sec-rinstall-packages"><span class="header-section-number">A.1.1</span> Install the course package</h3>
-<p>Open RStudio and select the <strong>Console</strong> pane. First install <code>remotes</code>, which lets you install packages from GitHub. Run this command once:</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"remotes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Then install the Data Science course package, <code>ds</code>, from GitHub:</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"bss-bi/ds"</span>, <span class="at">subdir =</span> <span class="st">"ds-package"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>This installs the course datasets and exercise templates, together with the required R packages, including <code>tidyverse</code> and <code>rmarkdown</code>. You do not need to install these separately. The installation also brings in <code>knitr</code>, which Quarto uses to run R code. The first installation may take a few minutes.</p>
-<p>If R asks whether to use a personal library, accept it. Use precompiled binary packages for dependencies when offered; if asked whether to compile a newer source version instead, choose <strong>No</strong>.</p>
-<p>Check that the course package is available by loading it:</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>If this runs without an error, <code>ds</code> is installed. Installing a package is normally done once; load the packages you need in each new R session. You may also see this short <a href="https://vimeo.com/416743698">video</a> explaining what packages are.</p>
-</section>
-</section>
-<section id="sec-rinstall-test" class="level2" data-number="A.2">
-<h2 data-number="A.2" class="anchored" data-anchor-id="sec-rinstall-test"><span class="header-section-number">A.2</span> Test your installation</h2>
-<p>First, test R in the RStudio <strong>Console</strong>, type the following and press Enter:</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="dv">4</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>The result should be:</p>
-<pre class="text"><code>[1] 8</code></pre>
-<p>This confirms that RStudio can run R code.</p>
-<p>Next, render a Quarto document</p>
-<ol type="1">
-<li>In RStudio, choose <strong>File &gt; New File &gt; Quarto Document…</strong>. Choose the <strong>Knitr</strong> engine (for R code) and <strong>HTML</strong> as the output format, then create the document.</li>
-<li>Switch the editor to <strong>Source</strong> mode. Save the file as <code>installation-test.qmd</code> in a folder where you can save your course work. Click <strong>Render</strong> above the editor. RStudio should open an HTML preview containing both the result. Quarto also creates <code>installation-test.html</code> next to your <code>.qmd</code> file. Open that HTML file in a web browser to check that you can view the report outside RStudio.</li>
-</ol>
-<p>If both the calculation and the plot appear, R, RStudio, Quarto and the R packages needed for rendering are working together. The same document and steps work on Windows and macOS.</p>
-<section id="sec-rinstall-troubleshooting" class="level3" data-number="A.2.1">
-<h3 data-number="A.2.1" class="anchored" data-anchor-id="sec-rinstall-troubleshooting"><span class="header-section-number">A.2.1</span> If the test does not work</h3>
-<ul>
-<li><p><strong>The Quarto Document menu or Render button is missing:</strong> check that you have installed current supported versions of RStudio and Quarto, restart RStudio, and check that your file has the <code>.qmd</code> extension.</p></li>
-<li><p><strong>The error mentions a missing <code>rmarkdown</code> or <code>knitr</code> package:</strong> rerun <code>install.packages("rmarkdown")</code> in the RStudio Console, then try <strong>Render</strong> again.</p></li>
-<li><p><strong>You need more diagnostic information:</strong> open RStudio’s <strong>Terminal</strong> tab (next to Console) and run the following command. This is a terminal command, not R code:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> check knitr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The check should find R and the packages needed to render R code. If the terminal cannot find <code>quarto</code>, close and reopen RStudio after installing Quarto, then try again. Share the check output and the full rendering error when asking for help.</p></li>
-</ul>
+<p>Note help using mail correspondence is not supported!</p>
 
 
-</section>
-</section>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-wtf" class="csl-entry" role="listitem">
+Bryan, J., and J. H. n.d. <em>What They Forgot to Teach You about r</em>. <a href="https://rstats.wtf/">https://rstats.wtf/</a>.
+</div>
+</div>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -786,8 +718,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./references.html" class="pagination-link" aria-label="References">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">References</span>
+      <a href="./99-r-install.html" class="pagination-link" aria-label="Installing R, RStudio and Quarto">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Installing R, RStudio and Quarto</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

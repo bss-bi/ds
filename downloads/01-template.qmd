@@ -1,6 +1,6 @@
 ---
-title: "Lecture 1 - Your turn"
-author: "Your name / study group"
+title: "Lecture 1"
+author: "Your name"
 format:
   html:
     toc: true
@@ -11,41 +11,138 @@ execute:
   eval: false
 ---
 
-<!-- Generated from slides by scripts/generate-lecture-templates.R. Do not edit. -->
-
+<!--
 Save this file in your course project and replace the author above with your name.
 Write your answers below each Your turn section. Use **Render** in RStudio
 to create an HTML document. Run code interactively while working; change
 `eval: false` to `eval: true` in a chunk when it is ready to run during rendering.
+-->
 
 
-## Your turn - Which campaign should we repeat?
+## Your turn - What would you ask the shop?
 
-An online shop tested two email campaigns. The manager wants more sales.
+An online shop tried two email campaigns, A and B. The manager asks:
 
-| Campaign | Emails delivered | Orders |
-|:---------|-----------------:|-------:|
-| A | 10,000 | 400 |
-| B | 2,000 | 120 |
-
-*Fictional data for discussion.*
-
-::: {.callout-note}
-Discuss with your neighbour for three minutes:
-
-1. Which campaign would you recommend, and why?
-2. What else would you need to know before deciding?
-3. Which data sources could help you answer those questions?
-:::
+**Which campaign should we repeat to get more orders next month?**
 
 
-### Your answer
+Talk to a neighbour for two minutes. No R or laptop needed.
 
-*Write your answer here.*
+- What would count as success for the shop?
+- If you could ask the manager for two pieces of information, what would they be?
+
+Add you answers to your lecture file.
+
+
+
+
+
+## Your turn - Open the campaign data
+
+Let's find out what happened in the shop's two email campaigns. Open
+`lectures/01.qmd` and run the campaign chunks in order using each chunk's *Run*
+button.
 
 ```{r}
 #| eval: false
-
-# Write your code here, if needed.
+#| label: campaign_import
+library(tidyverse)
+campaign_orders <- readr::read_csv(
+  system.file("extdata", "campaign_orders.csv", package = "ds")
+)
+glimpse(campaign_orders)
 ```
+
+With a neighbour, explain what one row represents. Which columns would you use
+to compare the campaigns?
+
+
+
+## Your turn - Which campaign wins overall?
+
+Run the code to compare the share of emails that led to an order. Vote for a
+campaign and explain your choice using the plot.
+
+```{r}
+#| eval: false
+#| label: campaign_overall
+overall <- campaign_orders |>
+  group_by(campaign) |>
+  summarise(emails = n(), orders = sum(ordered), .groups = "drop") |>
+  mutate(order_rate = 100 * orders / emails)
+overall
+
+ggplot(overall, aes(campaign, order_rate, fill = campaign)) +
+  geom_col(show.legend = FALSE) +
+  scale_fill_manual(values = c(A = "#0072B2", B = "#C34F00")) +
+  coord_cartesian(ylim = c(0, 35)) +
+  labs(x = "Campaign", y = "Emails leading to an order (%)")
+```
+
+
+
+## Your turn - Does your answer change by customer type?
+
+Run the same comparison separately for new and returning customers. What changes
+in the plots? Use the email counts to explain why.
+
+```{r}
+#| eval: false
+#| label: campaign_by_customer
+by_customer <- campaign_orders |>
+  group_by(customer_type, campaign) |>
+  summarise(emails = n(), orders = sum(ordered), .groups = "drop") |>
+  mutate(order_rate = 100 * orders / emails)
+by_customer
+
+ggplot(by_customer, aes(campaign, order_rate, fill = campaign)) +
+  geom_col(show.legend = FALSE) +
+  facet_wrap(~ customer_type) +
+  scale_fill_manual(values = c(A = "#0072B2", B = "#C34F00")) +
+  coord_cartesian(ylim = c(0, 35)) +
+  labs(x = "Campaign", y = "Emails leading to an order (%)")
+```
+
+
+
+## Your turn - What should the shop do next?
+
+Write two sentences for the manager. What did you find, and what would you
+test before choosing next month's campaign? Compare answers with a neighbour.
+
+
+
+## Your turn - Render the Quarto lecture
+
+
+Predict what will appear in the HTML report. Then open `lectures/01.qmd` and
+click *Render* to check.
+
+```{r}
+#| eval: false
+forecast_orders <- 90
+forecast_orders
+```
+
+```{r}
+#| echo: false
+#| eval: true
+actual_orders <- 110
+actual_orders
+```
+
+```{r}
+#| include: false
+#| eval: true
+target_orders <- 100
+target_orders
+```
+
+We received `{r} actual_orders - target_orders` more orders than our target.
+
+
+- Which chunks show code? Which show a result?
+- What number appears in the sentence? Why can R use `target_orders` there?
+
+
 
