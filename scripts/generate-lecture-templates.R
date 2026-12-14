@@ -189,10 +189,24 @@ first_slide_heading <- function(block) {
   ""
 }
 
+book_lecture_numbers <- function(root) {
+  config <- yaml::read_yaml(file.path(root, "book", "_quarto.yml"), eval.expr = FALSE)
+  chapter_files <- function(entries) {
+    unlist(lapply(entries, function(entry) {
+      if (is.character(entry)) return(entry)
+      c(entry$part, chapter_files(entry$chapters))
+    }), use.names = FALSE)
+  }
+  files <- basename(as.character(chapter_files(config$book$chapters)))
+  numbered <- grep("^[0-9]{2}([_-].+)?\\.qmd$", files, value = TRUE)
+  unique(substr(numbered, 1L, 2L))
+}
+
 generate_lecture_templates <- function(root = here::here()) {
   root <- normalizePath(root, winslash = "/", mustWork = TRUE)
   sources <- sort(list.files(file.path(root, "slides"),
     pattern = "^[0-9]{2}([_-].+)?-slides\\.Rmd$", full.names = TRUE))
+  sources <- sources[substr(basename(sources), 1L, 2L) %in% book_lecture_numbers(root)]
   output_dir <- file.path(root, "ds-package", "inst", "lectures")
   dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
   lectures <- list()

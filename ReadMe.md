@@ -59,10 +59,11 @@ xaringan::inf_mr(cast_from = ".", quiet = T)
 
 - Start a slide heading with `Your turn` to include it in the student lecture
   template. The build generates `ds-package/inst/lectures/NN-template.qmd` from
-  these slides, retaining the headings and omitting presenter notes. Edit the
+  these slides for lectures listed under `book.chapters` in `book/_quarto.yml`,
+  retaining the headings and omitting presenter notes. Edit the
   slides and commit the updated generated templates. To regenerate without
   rendering, run `Rscript scripts/generate-lecture-templates.R`. Students copy
-  the result with `ds::use_lecture(1)` or download `01-template.qmd` from the book.
+  the result to `lectures/01.qmd` with `ds::get_lecture(1)` or download it from the book.
   See [BUILDING.md](BUILDING.md) for the extraction rules.
 
 - You may need to use data in the exercises. These are stored in the local package `ds` 

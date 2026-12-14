@@ -169,7 +169,7 @@ R Console. Use a different filename if this file already exists.
 ```{r}
 #| eval: false
 remotes::install_github("bss-bi/ds", subdir = "ds-package")
-ds::use_exercise("first-exercise.qmd")
+ds::get_exercise(number = "1.2.3")
 ```
 
 If `ds` was already loaded, restart R after updating it. Open the new `.qmd` file

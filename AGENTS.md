@@ -3,6 +3,8 @@
 This repository contains the Data Science course for Aarhus BSS and its local
 R data package, `ds`. 
 
+Files may contain instructions using [AI ... ] syntax.
+
 ## R
 
 - Format code using tidyverse style.
@@ -43,7 +45,7 @@ R data package, `ds`.
   to make a build succeed.
 - Use emph for e.g. *File > New Project > New Directory > New Project* and not bold.
   
-## Data and dependencies
+## Package, data and dependencies
 
 - Store course data in `ds-package/inst/extdata` and load CSV files explicitly with
   `readr::read_csv(system.file("extdata", "file.csv", package = "ds"))`.
@@ -54,7 +56,7 @@ R data package, `ds`.
   the project environment and run `renv::snapshot()`.
 - Keep the local `ds` package excluded from the renv snapshot. The build installs
   the current `ds-package/` checkout before rendering.
-
+- Use roxygen2 for documenting package functions and datasets. 
 
 ## Validation
 

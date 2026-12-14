@@ -53,7 +53,7 @@ knitr::opts_chunk$set(fig.path = slide_figure_path(str_c(module_name, "-")))
 
 ## Examples and code
 
-Create a Quarto file with `ds::use_exercise("exercise-1.qmd")` in the R Console. Choose a new filename for each exercise, open the file in RStudio and click **Render**.
+In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 Use the examples in the [importing and exporting data notes](../12_r-io.html).
 

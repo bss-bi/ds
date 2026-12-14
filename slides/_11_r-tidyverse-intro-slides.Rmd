@@ -69,7 +69,7 @@ Small introductions (with examples) to the packages are given on their documenta
 
 ## Example
 
-Create a Quarto file with `ds::use_exercise("exercise-1.qmd")` in the R Console. Choose a new filename for each exercise, open the file in RStudio and click **Render**.
+In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 The template is included in the installed `ds` package.
 

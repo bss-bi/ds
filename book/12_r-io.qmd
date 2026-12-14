@@ -322,7 +322,7 @@ link_slide_file_text(module_number_prefix, module_name)
 
 ### Exercise (Statistikbanken)
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 You can use the [API](https://api.statbank.dk/console) from [Statistikbanken](https://www.statistikbanken.dk/) to download a lot of data sets. Let us consider airports in Denmark (data set with table id FLYV41):
 

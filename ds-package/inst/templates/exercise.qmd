@@ -1,6 +1,6 @@
 ---
-title: "DS Exercise - Your title"
-author: "Your name / study group"
+title: "Exercise n.n.n - Title"
+author: "Your name"
 format:
   html:
     toc: true
@@ -10,9 +10,10 @@ execute:
   echo: true
 ---
 
-<!-- Replace the title and author above. Copy the exercise questions from the
+<!-- 
+Replace the title and author above. Copy the exercise questions from the
 course notes, write your answers below them, and add or remove sections as needed.
-This template works independently of the course book's setup.R and assets. -->
+-->
 
 ## Introduction {#sec-exercise-introduction}
 
@@ -53,7 +54,6 @@ Load the packages and import the data you need below. Change `eval: false` to
 *Write your answer and explain your approach.*
 
 ```{r}
-#| label: answer-1
 #| eval: false
 
 # Write your code here.
@@ -70,7 +70,6 @@ Load the packages and import the data you need below. Change `eval: false` to
 *Write your answer and explain your approach.*
 
 ```{r}
-#| label: answer-2
 #| eval: false
 
 # Write your code here.
@@ -78,6 +77,4 @@ Load the packages and import the data you need below. Change `eval: false` to
 
 *Interpret your results here.*
 
-## Conclusion {#sec-exercise-conclusion}
 
-*Summarise your findings, limitations and any questions for your study group.*

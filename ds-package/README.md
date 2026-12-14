@@ -22,13 +22,15 @@ already installed, as they are in the repository's build environment.
 Create the Lecture 1 Quarto file in your current project:
 
 ```r
-ds::use_lecture(1)
+ds::get_lecture(1)
 ```
 
-This copies `01-template.qmd`, containing the Your turn sections from the Lecture 1
-slides and space for answers. Open it in RStudio and use **Render** to create an
-HTML document. Existing files are never overwritten. Use
-`path = "an/existing/directory"` to choose another destination. Templates are included for lectures with Your turn slides.
+This creates `lectures/01.qmd` from the bundled Lecture 1 template. The function
+creates the `lectures` folder if needed and asks before overwriting an existing
+file in the R Console. In a non-interactive session it keeps existing files.
+`ds::get_lecture(12)` creates `lectures/12.qmd`, with a blank starter when there
+is no bundled template. Use `path = "an/existing/project"` to choose the project
+folder. Open the saved file in RStudio and use *Render* to create an HTML document.
 
 Instructors edit `slides/NN-slides.Rmd` in the repository. The build generates
 `inst/lectures/NN-template.qmd` from slides whose first heading starts with
@@ -51,21 +53,32 @@ supports the chapter on importing spreadsheet files. `persons.csv` deliberately
 retains its original ISO-8859-1 encoding for the encoding exercise; specify
 `locale = readr::locale(encoding = "ISO-8859-1")` when reading it correctly.
 
+Browse the help index with `help(package = "ds")` or open a data topic with
+`help("persons", package = "ds")`. Each topic includes an import example.
+
 Create a general Quarto exercise document from the R Console:
 
 ```r
-ds::use_exercise()                  # Creates exercise.qmd
-ds::use_exercise("exercise-2.qmd")  # Choose a different filename
+ds::get_exercise(number = "3.4.5")
 ```
 
+This saves `exercises/ex-3-4-5.qmd` with the title “Exercise 3.4.5 - Title”.
+Without a number, `ds::get_exercise()` saves `exercises/ex-n-n-n.qmd` with the
+placeholder title. The function creates the `exercises` folder if needed. The R Console asks before replacing an existing file.
+Non-interactive runs keep existing files. The function returns the absolute
+path invisibly when it creates or replaces the file.
+
 Open the file in RStudio, edit the title and author, and replace the question and
-answer prompts. Click **Render** to produce HTML. Code chunks start with
-`eval: false`; change this to `true` when the code is ready to run. The file
-renders independently of the course book. Existing files are never overwritten,
-and the destination directory must already exist. The function returns the saved
-file's absolute path invisibly.
+answer prompts. Click *Render* to produce HTML. Code chunks start with
+`eval: false`. Change this to `true` when the code is ready to run.
 
 The editable source is `inst/templates/exercise.qmd`. The website publishes the
 same file at `downloads/exercise.qmd`. This replaces the old DS Exercise R Markdown
 template; students no longer use RStudio's **From Template** menu.
 See DATA-SOURCES.md for the origins of the bundled files.
+
+## Maintaining help pages
+
+Edit the roxygen comments in `ds-package/R/`. From the repository root, run
+`Rscript -e 'roxygen2::roxygenise("ds-package")'` to regenerate the help pages
+and `NAMESPACE`. Commit the generated files with the source changes.

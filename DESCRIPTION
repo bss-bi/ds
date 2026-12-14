@@ -26,4 +26,5 @@ Imports:
     rmarkdown,
     skimr,
     tidyverse,
-    xaringan
+    xaringan,
+    yaml

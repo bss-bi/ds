@@ -1,11 +1,11 @@
 Package: ds
 Type: Package
 Title: Data and Exercise Templates for the Data Science Course
-Version: 0.1.4
+Version: 0.1.6
 Authors@R: person("Lars", "Relund Nielsen", email = "lars@relund.dk", role = c("aut", "cre"))
 Description: Course datasets distributed as CSV files and an Excel workbook,
     together with Quarto lecture and exercise templates. Templates can be copied
-    into a project with use_lecture() and use_exercise(). Data files
+    into a project with get_lecture() and get_exercise(). Data files
     can be located with system.file() and imported with readr::read_csv() or
     readxl::read_excel().
 License: GPL (>= 3)
@@ -17,3 +17,5 @@ Imports:
     readxl,
     rmarkdown,
     tidyverse
+Config/roxygen2/markdown: TRUE
+Config/roxygen2/version: 8.1.2

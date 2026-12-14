@@ -6,6 +6,12 @@ local({
   dir.create(file.path(root, "slides"), recursive = TRUE)
   dir.create(file.path(root, "book"))
   on.exit(unlink(root, recursive = TRUE))
+  config <- file.path(root, "book/_quarto.yml")
+  writeLines(c("book:", "  chapters:", "    - part: Introduction",
+               "      chapters:", "        - 01.qmd", "        # - 08.qmd",
+               "  appendices:", "    - 09.qmd"), config)
+  writeLines("## Your turn - Unlisted", file.path(root, "slides/08-slides.Rmd"))
+  writeLines("## Your turn - Appendix", file.path(root, "slides/09-slides.Rmd"))
   writeLines("[course]: https://bss-bi.github.io/ds/", file.path(root, "book/_links.md"))
   file.copy("book/img/logo.png", file.path(root, "slides/logo.png"))
   source <- file.path(root, "slides/01-slides.Rmd")
@@ -45,6 +51,13 @@ local({
   previous_time <- file.info(files)$mtime
   generate_lecture_templates(root)
   stopifnot(identical(readLines(files), text), identical(file.info(files)$mtime, previous_time))
+  # Registering another lecture includes it until it is removed again.
+  writeLines(c("book:", "  chapters:", "    - 01.qmd", "    - 08.qmd"), config)
+  stopifnot(setequal(basename(generate_lecture_templates(root)),
+                     c("01-template.qmd", "08-template.qmd")))
+  writeLines(c("book:", "  chapters:", "    - 01.qmd"), config)
+  stopifnot(identical(generate_lecture_templates(root), files),
+            !file.exists(file.path(dirname(files), "08-template.qmd")))
   # Removing the qualifying headings must remove the obsolete generated file.
   writeLines("## Ordinary slide", source)
   stopifnot(length(generate_lecture_templates(root)) == 0L, !file.exists(files))

@@ -49,3 +49,92 @@ Discuss with your neighbour for three minutes:
 # Write your code here, if needed.
 ```
 
+
+## Your Turn
+
+Open the [R project][r-cloud-mod8] for Teaching Module 8 (TM8) on RStudio Cloud and open the file in the lecture folder.
+
+::: {.callout-note}
+
+Use R to
+
+- Extract column `Age` from `people`.
+- Extract the age of Hans from `people`.
+- Use `class` to find the data type of `p` in `lst`.
+- Why does this code not work?
+```r
+x <- 2
+Y <- 4
+x + y
+```
+- Define a list with a vector, a number, a string and a boolean.
+:::
+
+
+
+### Your answer
+
+*Write your answer here.*
+
+```{r}
+#| eval: false
+
+# Write your code here, if needed.
+```
+
+
+## Your Turn
+
+::: {.callout-note}
+
+- Create a vector `v` with numbers 2, 4, 6, 8 [see the help for function `seq` by writing `?seq` in the console and having a look at the examples].
+- What is the sum of `v`?
+- What is the sum of the numbers in `x <- c(1:4, NA)` [see `?sum`]?
+- Does `x` contain a missing value (`NA`) [see `?is.na`]
+- Convert `s <- "1.2"` to a number [see `?as.numeric`].
+- What is the return value of `class(x)`?
+- Set `y <- NULL` and check if `y` is null [see `?NULL`].
+- Set `lst <- list(x = 3, y = "foo")` and check if `lst` contains an object `z` [use `is.null`].
+:::
+
+
+
+### Your answer
+
+*Write your answer here.*
+
+```{r}
+#| eval: false
+
+# Write your code here, if needed.
+```
+
+
+## Your Turn
+
+::: {.callout-note}
+Use pipes to calculate
+
+```{r}
+#| eval: false
+x <- c(1:4, NA, 34)
+x <- x^2
+x <- sum(x, na.rm = TRUE)
+x <- sqrt(x)
+x
+```
+:::
+
+
+
+### Your answer
+
+*Write your answer here.*
+
+```{r}
+#| eval: false
+
+# Write your code here, if needed.
+```
+
+[r-cloud-mod8]: https://posit.cloud/spaces/426101/content/6689202

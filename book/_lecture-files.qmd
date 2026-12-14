@@ -1,0 +1,10 @@
+To get started with this lecture, you will need to download the lecture template file. From the RStudio run:
+
+
+```r
+# Run install.packages("remotes") if remotes is not installed.
+remotes::install_github("bss-bi/ds", subdir = "ds-package")
+ds::get_lecture({{< meta lecture-number >}})
+```
+
+You can also download the file for this lecture <a href="downloads/{{< meta lecture-number >}}-template.qmd" download="{{< meta lecture-number >}}.qmd">here</a> and save it in your `lectures` folder.

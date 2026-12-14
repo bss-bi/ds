@@ -23,10 +23,10 @@ book:
     - 03.qmd
     - references.qmd
   appendices:
-    - 99-a-r-install.qmd
+    - 99-r-install.qmd
     # - 99_a_groups.qmd
     # - 99_b_annotate.qmd
-    # - 99_c_help.qmd
+    - 99_help.qmd
     # - 99_d_coding-convention.qmd
     # - 99_f_learning-goals.qmd
     # - 99_g_business-analytics.qmd

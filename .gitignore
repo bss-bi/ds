@@ -15,3 +15,5 @@ Rprof.out
 tmp.*
 tmp_files
 ReadMe.html
+/lectures/
+/exercises/

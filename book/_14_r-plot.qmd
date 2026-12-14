@@ -160,7 +160,7 @@ link_slide_file_text(module_number_prefix, module_name)
 
 ### Exercise (gapminder) {#sec-ex-gapminder2}
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 In this exercise, we will demonstrate how relatively simple ggplot2 code can create insightful and aesthetically pleasing plots. As motivation we will create plots that help us better understand trends in world health and economics.
 
@@ -776,7 +776,7 @@ gapminder |>
 
 ### Exercise (profit) {#sec-ex-profit2}
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 Consider the dataset profit (provided by the ds package) containing quarterly financial records for each costumer, product, etc.:
 
@@ -1100,7 +1100,7 @@ profit |>
 
 ### Exercise (COVID-19) {#sec-ex-covid19}
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 Countries around the world are responding to an outbreak of respiratory illness caused by a novel corona virus, COVID-19. The outbreak first started in Wuhan, China, but cases have been identified in a growing number of other locations internationally, including the United States. In this report we explore how the trajectory of the cumulative deaths in a number of countries.
 
@@ -1331,7 +1331,7 @@ dat |>
 
 ### Exercise (Lego and sales) {#sec-ex-lego}
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 Consider (simulated) data of Lego sales in 2018 for a sample of customers who bought Legos in the U.S. The dataset is called `lego_sales`. You can find descriptions of each of the variables in the help file for the dataset, which you can access by running the dataset description in `ds-package/DATA-SOURCES.md` in your Console.
 
@@ -1384,7 +1384,7 @@ your visualization answers the question.
 
 *This exercise is a slightly modified version an exam assignment (exam 2021-A3).*
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 The dataset `companies`, in the `ds` package, lists approx. 1000 of the world's biggest companies, measured by sales, profits, assets and market value. The column/variables are:
 
@@ -1612,7 +1612,7 @@ companies |>
 
 *This exercise is a slightly modified version an exam assignment (reexam 2021-A3).*
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 The dataset `titanic`, given in the appendix, lists approx. 1300 passengers on Titanic. The column/variables are:
 
@@ -1829,7 +1829,7 @@ dat <- dat |>
 
 *This exercise is a slightly modified version an exam assignment (reexam 2022-A3).*
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 Consider COVID-19 data obtained from Our World in Data in the file `covid.csv`. The dataset contains data from different countries. Some of the columns/variables are:
 
@@ -2088,7 +2088,7 @@ dat |>
 
 *This exercise is a slightly modified version an exam assignment (reexam 2022-A3).*
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 Answer this assignment using the *ggplot2* package in *tidyverse* (you might need dplyr for preparing the datasets you want to plot). We work with the dataset from Assignment 2 which can be read using:
 
@@ -2322,7 +2322,7 @@ Which municipality has the highest median?
 
 *This exercise is a slightly modified version an exam assignment (reexam 2023-A2).*
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 Answer this assignment using the *ggplot2* package in *tidyverse* (you may need *dplyr* for preparing the datasets you want to plot).
 

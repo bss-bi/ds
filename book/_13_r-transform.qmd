@@ -190,7 +190,7 @@ link_slide_file_text(module_number_prefix, module_name)
 
 ### Exercise (gapminder) {#sec-ex-gapminder1}
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 The gapminder data set provides values for life expectancy, GDP per capita, and population, every five years, from 1952 to 2007 for 142 countries. The data can be loaded using the gapminder package:
 
@@ -581,7 +581,7 @@ The `lag` function is useful to select the value in the previous row. Positive v
 
 ### Exercise (babynames) {#sec-ex-babynames1}
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 The package babynames contains the dataset `babynames` provided by the U.S. Social Security Administration. For each year from 1880 to 2017, the number of children of each sex given each name. All names with more than 5 uses are given (source: http://www.ssa.gov/oact/babynames/limits.html).
 
@@ -853,7 +853,7 @@ dat$product_cost[idx] <- ""
 write_csv(dat, "profit_raw.csv")
 ```
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 Consider the dataset profit containing quarterly financial records for each costumer, product, etc.:
 
@@ -1270,7 +1270,7 @@ rm(profit)
 
 ### Exercise (fisheries) {#sec-ex-fish}
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 The dataset called `fisheries` contains world fisheries harvest for 2005. The tonnage from capture and aquaculture is listed by country.
 
@@ -1480,7 +1480,7 @@ An example plot
 
 *This exercise is a slightly modified version an exam assignment (exam 2021-A2).*
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 The dataset `companies`, in the `ds` package, lists approx. 1000 of the world's biggest companies, measured by sales, profits, assets and market value. The column/variables are:
 
@@ -1637,7 +1637,7 @@ dat <- companies |>
 
 *This exercise is a slightly modified version an exam assignment (reexam 2021-A2).*
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 The dataset `titanic`, given in the appendix, lists approx. 1300 passengers on Titanic. The column/variables are:
 
@@ -1830,7 +1830,7 @@ dat |>
 
 *This exercise is a slightly modified version an exam assignment (reexam 2022-A2).*
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 Consider COVID-19 data obtained from Our World in Data in the file `covid.csv`. The dataset contains data from different countries. Some of the columns/variables are:
 
@@ -2018,7 +2018,7 @@ res <- dat |>
 
 *This exercise is a slightly modified version an exam assignment (exam 2022-A2).*
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 The dataset in the file `elections.csv` lists election votes for municipal elections in Denmark. The column/variables are:
 
@@ -2184,7 +2184,7 @@ res <- dat |>
 
 *This exercise is a slightly modified version an exam assignment (reexam 2023-A1).*
 
-Use the Quarto exercise template to solve this exercise. Run `ds::use_exercise("my-exercise.qmd")` in the R Console, choosing a different filename for each exercise. Open the file in RStudio and click **Render**.
+Use the Quarto exercise template to solve this exercise. In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click **Render**.
 
 Consider the dataset in the file `orders.csv` with purchase orders for a group of ships.
 
