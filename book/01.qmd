@@ -55,6 +55,8 @@ Before the lecture, you should do the following:
   - Open RStudio and do *File > New Project > New Directory > New Project*. In the dialog box, enter `ds` as the directory name and select a location (e.g. `~/ds/`) on your laptop (do not use network folders such as OneDrive). Click `Create Project`.
   - Create two subfolders `exercises` and `lectures` inside you project.
   
+- Understand what reproducible research and reproducible code is. Read @sec-intro-reproducible.
+  
 
 ### Slides and files needed for the lecture
 
@@ -117,9 +119,6 @@ Related areas: In the past Business Intelligence traditionally focuses on queryi
 
 
 
-
-
-
 ## How to use AI during the course and how not to use AI {#sec-intro-ai}
 
 AI can help you understand programming, investigate errors and get feedback on your work. However, asking useful questions and judging the answers requires a basic understanding of programming. You need to learn to crawl before you can walk. This is what the course is designed to help you do. You will learn programming concepts and how to use them in R. 
@@ -176,8 +175,17 @@ For each lecture, ask yourself:
 If you still need AI to guide every step, return to the examples, ask for a smaller hint or bring your question to a tutorial. That identifies something useful to practise before the exam.
 
 
+## Reproducible research and reproducible code {#sec-intro-reproducible}
 
+The concept of [literate programming][wiki-literate-programming] was originally introduced by Donald Knuth in 1984. In a nutshell, Knuth envisioned a new programming paradigm where computer scientists focus on weaving code together with text as documentation.
 
+That is, when we do a project, we are interested in writing reports containing both R code for importing data, wrangling and analysis. Moreover, at the same time, the document should contain our comments about the code, plots, analysis, results, etc. The document is then rendered to an output format such as html, pdf or Word which is presented to the decision maker. Note the document can be seen as the "the source code" for the report communicated to the decision maker.
+
+Some developers have created tools to enable others to write better literate programs. They use a markup language made for authoring. We are going to focus on Quarto. In Quarto documents you can weave R code together with text (written in Markdown) to produce elegantly formatted output.
+
+Quarto documents are reproducible. Anybody who works with data has at some point heard a colleague say ‘Well, it works on my computer’, expressing dismay at the fact that you cannot reproduce their results. Ultimately, reproducible means that the results can be reproduced given access to the original data, software, and code. In practice it may be hard to make your project totally reproducible. For instance, people may be using a different operating system, other versions of the software, etc. That is, there are different levels of reproducibility. Your are going to solve the exercises and the exam with Quarto. 
+
+An introduction to Quarto is given in Chapter [28][quarto-intro] in the data science book. Read Sections 28.1 to 28.5 before the lecture.
 
 
 ## Exercises {#sec-intro-ex}

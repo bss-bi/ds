@@ -90,8 +90,7 @@ Run commands from the repository root unless stated otherwise.
 
 - Use `slides/setup.Rmd` for shared slide helpers and `slides/slides.css` for
   styling. 
-- Use `here::here()` for project file paths in all slides. Read shared link
-  definitions directly from `book/_links.md`; do not maintain a slide copy.
+- Read shared link definitions directly from `book/_links.md`;
 - Use `here` package to locate files.
 - Read datasets from the local `ds` package. 
 - `Rscript scripts/render-slides.R` installs the local package and renders the
@@ -99,3 +98,13 @@ Run commands from the repository root unless stated otherwise.
 - Do not spend time checking slide layout, taking screenshots or doing visual
   reviews unless the user explicitly requests it. Validate rendering and relevant
   links or functionality. Rebuild all decks after shared changes.
+- For "Your turn" slides, the build generates `ds-package/inst/lectures/NN-template.qmd` from
+  these slides for lectures listed under `book.chapters` in `book/_quarto.yml`,
+  retaining the headings and omitting presenter notes. Edit the
+  slides and commit the updated generated templates. To regenerate without
+  rendering, run `Rscript scripts/generate-lecture-templates.R`. Students copy
+  the result to `lectures/01.qmd` with `ds::get_lecture(1)` or download it from the book.
+  Put guiding solutions after `???` on the same slides. The generator pairs
+  each task with its notes in `slides/NN-slides-solution.qmd`. The website
+  downloads and the package contain the student templates. The rendered slides
+  still include the presenter notes. Add a timer to the slides using `countdown(...)`

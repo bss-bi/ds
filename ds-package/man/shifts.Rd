@@ -8,7 +8,7 @@
 CSV file \code{shifts.csv} in the package's \code{extdata} folder.
 }
 \source{
-Bundled with the Tools for Analytics course. See the installed \code{DATA-SOURCES.md} for provenance.
+Bundled with the Tools for Analytics course
 }
 \description{
 Shift schedules with department name, day, start time and end time.

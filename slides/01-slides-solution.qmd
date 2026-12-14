@@ -1,0 +1,242 @@
+---
+title: "Lecture 1 - Guiding solutions"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+execute:
+  eval: false
+---
+
+
+## Your turn - What would you ask the shop?
+
+An online shop tried two email campaigns, A and B. The manager asks:
+
+**Which campaign should we repeat to get more orders next month?**
+
+
+Talk to a neighbour for two minutes. No R or laptop needed.
+
+- What would count as success for the shop?
+- If you could ask the manager for two pieces of information, what would they be?
+
+Add you answers to your lecture file.
+
+
+
+
+### Guiding solution
+
+
+Success means more orders next month. Two useful questions are how many emails
+each campaign delivered and how many recipients placed an order. Together
+these give an order rate, which lets us compare campaigns that may have reached
+different numbers of people. If next month's audience is a different size or
+mix, ask who will receive each campaign before predicting total orders.
+
+
+
+## Your turn - Open the campaign data
+
+Let's find out what happened in the shop's two email campaigns. Open
+`lectures/01.qmd` and run the campaign chunks in order using each chunk's *Run*
+button.
+
+```{r}
+#| eval: false
+#| label: campaign_import
+library(tidyverse)
+campaign_orders <- readr::read_csv(
+  system.file("extdata", "campaign_orders.csv", package = "ds")
+)
+glimpse(campaign_orders)
+```
+
+With a neighbour, explain what one row represents. Which columns would you use
+to compare the campaigns?
+
+
+### Guiding solution
+
+
+```{r}
+#| eval: true
+library(tidyverse)
+campaign_orders <- readr::read_csv(
+  system.file("extdata", "campaign_orders.csv", package = "ds")
+)
+glimpse(campaign_orders)
+```
+
+Each row is one delivered email. `campaign` identifies the message, and
+`customer_type` records whether the recipient had ordered before. `ordered`
+is 1 if the recipient placed an order and 0 otherwise. Its mean is the share of
+delivered emails that led to an order. Start by comparing that share by campaign.
+
+
+
+## Your turn - Which campaign wins overall?
+
+Run the code to compare the share of emails that led to an order. Vote for a
+campaign and explain your choice using the plot.
+
+```{r}
+#| eval: false
+#| label: campaign_overall
+overall <- campaign_orders |>
+  group_by(campaign) |>
+  summarise(emails = n(), orders = sum(ordered), .groups = "drop") |>
+  mutate(order_rate = 100 * orders / emails)
+overall
+
+ggplot(overall, aes(campaign, order_rate, fill = campaign)) +
+  geom_col(show.legend = FALSE) +
+  scale_fill_manual(values = c(A = "#0072B2", B = "#C34F00")) +
+  coord_cartesian(ylim = c(0, 35)) +
+  labs(x = "Campaign", y = "Emails leading to an order (%)")
+```
+
+
+### Guiding solution
+
+
+```{r}
+#| eval: true
+overall <- campaign_orders |>
+  group_by(campaign) |>
+  summarise(emails = n(), orders = sum(ordered), .groups = "drop") |>
+  mutate(order_rate = 100 * orders / emails)
+overall
+
+ggplot(overall, aes(campaign, order_rate, fill = campaign)) +
+  geom_col(show.legend = FALSE) +
+  scale_fill_manual(values = c(A = "#0072B2", B = "#C34F00")) +
+  coord_cartesian(ylim = c(0, 35)) +
+  labs(x = "Campaign", y = "Emails leading to an order (%)")
+```
+
+Both campaigns sent 1,100 emails. Campaign A generated 110 orders (10.0%) and
+Campaign B generated 287 (26.1%). B leads in the overall comparison. Ask for
+votes before revealing the next slide.
+
+
+
+## Your turn - Does your answer change by customer type?
+
+Run the same comparison separately for new and returning customers. What changes
+in the plots? Use the email counts to explain why.
+
+```{r}
+#| eval: false
+#| label: campaign_by_customer
+by_customer <- campaign_orders |>
+  group_by(customer_type, campaign) |>
+  summarise(emails = n(), orders = sum(ordered), .groups = "drop") |>
+  mutate(order_rate = 100 * orders / emails)
+by_customer
+
+ggplot(by_customer, aes(campaign, order_rate, fill = campaign)) +
+  geom_col(show.legend = FALSE) +
+  facet_wrap(~ customer_type) +
+  scale_fill_manual(values = c(A = "#0072B2", B = "#C34F00")) +
+  coord_cartesian(ylim = c(0, 35)) +
+  labs(x = "Campaign", y = "Emails leading to an order (%)")
+```
+
+
+### Guiding solution
+
+
+```{r}
+#| eval: true
+by_customer <- campaign_orders |>
+  group_by(customer_type, campaign) |>
+  summarise(emails = n(), orders = sum(ordered), .groups = "drop") |>
+  mutate(order_rate = 100 * orders / emails)
+by_customer
+
+ggplot(by_customer, aes(campaign, order_rate, fill = campaign)) +
+  geom_col(show.legend = FALSE) +
+  facet_wrap(~ customer_type) +
+  scale_fill_manual(values = c(A = "#0072B2", B = "#C34F00")) +
+  coord_cartesian(ylim = c(0, 35)) +
+  labs(x = "Campaign", y = "Emails leading to an order (%)")
+```
+
+| Customer type | A orders / emails | B orders / emails |
+|:--------------|------------------:|------------------:|
+| New           | 80 / 1,000 (8%)   | 7 / 100 (7%)      |
+| Returning     | 30 / 100 (30%)    | 280 / 1,000 (28%) |
+
+A leads within both customer types. B went to 1,000 returning customers while
+A went to only 100. Returning customers ordered more often with either
+campaign, so their larger share lifts B's overall rate. Let students explain
+the reversal using the counts before naming it Simpson's paradox.
+
+
+
+## Your turn - What should the shop do next?
+
+Write two sentences for the manager. What did you find, and what would you
+test before choosing next month's campaign? Compare answers with a neighbour.
+
+
+### Guiding solution
+
+
+Example response: Campaign B had the higher overall order rate, but A had the
+higher rate within each customer type. Before choosing a campaign, randomly
+assign A and B within each customer type and compare the order rates over the
+same period.
+
+The order rates describe what happened in this dataset. The overall difference
+mixes campaign and audience composition. Ask students why the group comparisons
+still need a fair test before they can claim that A causes more orders.
+
+
+
+## Your turn - Render the Quarto lecture
+
+
+Predict what will appear in the HTML report. Then open `lectures/01.qmd` and
+click *Render* to check.
+
+```{r}
+#| eval: false
+forecast_orders <- 90
+forecast_orders
+```
+
+```{r}
+#| echo: false
+#| eval: true
+actual_orders <- 110
+actual_orders
+```
+
+```{r}
+#| include: false
+#| eval: true
+target_orders <- 100
+target_orders
+```
+
+We received `{r} actual_orders - target_orders` more orders than our target.
+
+
+- Which chunks show code? Which show a result?
+- What number appears in the sentence? Why can R use `target_orders` there?
+
+
+
+### Guiding solution
+
+
+- `eval: false` displays the code without running it. It produces no result and creates no `forecast_orders` object.
+- `echo: false` runs the code and displays `110`. The report hides the code.
+- `include: false` runs the code and creates `target_orders`. It hides both the code and the printed result.
+- The final sentence shows **10**. Quarto evaluates the inline expression after the chunks have defined `actual_orders` and `target_orders`.
+
+

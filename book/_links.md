@@ -1,5 +1,6 @@
 [BSS]: https://bss.au.dk/en/
 
+[course-notes]: https://bss-bi.github.io/ds/
 [course-help]: https://github.com/bss-osca/tfa/issues
 [cran]: https://cloud.r-project.org
 [cheatsheet-readr]: https://rawgit.com/rstudio/cheatsheets/master/data-import.pdf
@@ -128,3 +129,5 @@
 [wiki-literate-programming]: https://en.wikipedia.org/wiki/Literate_programming
 [wiki-csv]: https://en.wikipedia.org/wiki/Comma-separated_values
 [wiki-json]: https://en.wikipedia.org/wiki/JSON
+
+[quarto-intro]: https://r4ds.hadley.nz/quarto.html

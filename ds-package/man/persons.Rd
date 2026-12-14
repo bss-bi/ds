@@ -8,7 +8,7 @@
 CSV file \code{persons.csv} in the package's \code{extdata} folder.
 }
 \source{
-Bundled with the Tools for Analytics course. See the installed \code{DATA-SOURCES.md} for provenance.
+Bundled with the Tools for Analytics course
 }
 \description{
 A small names file for practising character encoding. The original ISO-8859-1 encoding and spaces in the file are preserved.

@@ -8,7 +8,7 @@
 Excel workbook \code{datasets.xlsx} in the package's \code{extdata} folder.
 }
 \source{
-Bundled with the Tools for Analytics course. See the installed \code{DATA-SOURCES.md} for provenance.
+Bundled with the Tools for Analytics course
 }
 \description{
 An Excel workbook with the sheets \code{seats}, \code{distances}, \code{deaths}, \code{jobs}, \code{container} and \verb{Emdrup Data}.

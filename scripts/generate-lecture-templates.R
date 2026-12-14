@@ -1,26 +1,41 @@
-# Extract student-facing "Your turn" slides without executing any slide code.
-template_marker <- "<!-- Generated from slides by scripts/generate-lecture-templates.R. Do not edit. -->"
+# Extract "Your turn" slides and their notes without executing slide code.
+legacy_template_marker <- "<!-- Generated from slides by scripts/generate-lecture-templates.R. Do not edit. -->"
 
 split_lecture_slides <- function(lines) {
+  offset <- 0L
   if (length(lines) && trimws(lines[1]) == "---") {
     end <- which(trimws(lines[-1]) == "---")[1] + 1L
     if (is.na(end)) stop("Unclosed slide YAML header.")
+    offset <- end
     lines <- lines[-seq_len(end)]
   }
   slides <- list()
   slide <- character()
   fence <- NULL
-  notes <- FALSE
-  for (line in c(lines, "---")) {
+  notes <- character()
+  in_notes <- FALSE
+  start <- offset + 1L
+  lines <- c(lines, "---")
+  for (i in seq_along(lines)) {
+    line <- lines[i]
     trimmed <- trimws(line)
     if (is.null(fence) && trimmed == "---") {
-      slides[[length(slides) + 1L]] <- slide
+      slides[[length(slides) + 1L]] <- list(body = slide, notes = notes, start = start)
       slide <- character()
-      notes <- FALSE
+      notes <- character()
+      in_notes <- FALSE
+      start <- offset + i + 1L
       next
     }
-    if (is.null(fence) && trimmed == "???") notes <- TRUE
-    if (!notes) slide <- c(slide, line)
+    if (is.null(fence) && trimmed == "???" && !in_notes) {
+      in_notes <- TRUE
+      next
+    }
+    if (in_notes) {
+      notes <- c(notes, line)
+    } else {
+      slide <- c(slide, line)
+    }
     if (grepl("^(`{3,}|~{3,})", trimmed)) {
       marker <- regmatches(trimmed, regexpr("^(`{3,}|~{3,})", trimmed))
       if (is.null(fence)) {
@@ -71,7 +86,7 @@ convert_lecture_links <- function(line, source, root) {
   line
 }
 
-convert_lecture_chunk <- function(chunk) {
+convert_lecture_chunk <- function(chunk, keep_eval = FALSE) {
   header <- trimws(chunk[1])
   if (!grepl("^(`{3,}|~{3,})\\{r([ ,}]|$)", header)) return(chunk)
   marker <- regmatches(header, regexpr("^(`{3,}|~{3,})", header))
@@ -89,6 +104,8 @@ convert_lecture_chunk <- function(chunk) {
   }
   options <- sub("^(`{3,}|~{3,})\\{r\\s*,?\\s*", "", header)
   options <- sub("\\}\\s*$", "", options)
+  if (keep_eval && !nzchar(options)) return(chunk)
+
   yaml <- character()
   if (nzchar(options)) {
     parsed <- tryCatch(as.list(parse(text = paste0("alist(", options, ")"))[[1]])[-1],
@@ -105,7 +122,7 @@ convert_lecture_chunk <- function(chunk) {
         key <- "label"
         value <- as.character(value)
       }
-      if (key == "eval") next
+      if (key == "eval" && (!keep_eval || any(grepl("^\\s*#\\|\\s*eval\\s*:", body)))) next
       if (!nzchar(key) || !is.atomic(value) || length(value) != 1L) {
         stop("Use #| YAML options for non-literal chunk options: ", options)
       }
@@ -113,12 +130,18 @@ convert_lecture_chunk <- function(chunk) {
       yaml <- c(yaml, paste0("#| ", key, ": ", jsonlite::toJSON(value, auto_unbox = TRUE)))
     }
   }
-  # A student document must render even before incomplete code is filled in.
-  body <- body[!grepl("^\\s*#\\|\\s*eval\\s*:", body)]
-  c(paste0(marker, "{r}"), "#| eval: false", yaml, body, tail(chunk, 1L))
+  # Keep student-facing code unevaluated until students are ready to run it.
+  if (!keep_eval) {
+    body <- body[!grepl("^\\s*#\\|\\s*eval\\s*:", body)]
+    yaml <- c("#| eval: false", yaml)
+  }
+  c(paste0(marker, "{r}"), yaml, body, tail(chunk, 1L))
 }
 
-convert_lecture_slide <- function(slide, source, root) {
+convert_lecture_slide <- function(slide, source, root, keep_eval = FALSE) {
+  example_marker <- "<!-- lecture-template: executable examples -->"
+  executable_examples <- example_marker %in% trimws(slide)
+  slide <- slide[trimws(slide) != example_marker]
   result <- character()
   wrappers <- character()
   i <- 1L
@@ -133,7 +156,12 @@ convert_lecture_slide <- function(slide, source, root) {
         end <- end + 1L
       }
       if (end > length(slide)) stop("Unclosed code fence in selected slide.")
-      result <- c(result, convert_lecture_chunk(slide[i:end]))
+      chunk <- slide[i:end]
+      if (executable_examples && trimmed == paste0(marker, "r")) {
+        # Show literal code in xaringan and run it as a Quarto chunk.
+        chunk[1] <- paste0(marker, "{r}")
+      }
+      result <- c(result, convert_lecture_chunk(chunk, keep_eval = keep_eval || executable_examples))
       i <- end + 1L
       next
     }
@@ -143,18 +171,14 @@ convert_lecture_slide <- function(slide, source, root) {
     }
     if (grepl("^\\.[[:alnum:]_.-]+\\[\\s*$", trimmed)) {
       classes <- strsplit(sub("\\[$", "", trimmed), ".", fixed = TRUE)[[1]]
-      callout <- if (any(classes %in% c("question", "your-turn", "instructions"))) {
-        ".callout-note"
-      } else if ("alert" %in% classes) {
-        ".callout-warning"
-      } else ""
+      callout <- if ("alert" %in% classes) ".callout-warning" else ""
       # Use a distinct fence length for each nesting level.
       fence <- paste(rep(":", 3L + length(wrappers)), collapse = "")
       wrappers <- c(wrappers, if (nzchar(callout)) fence else "")
-      if (nzchar(callout)) result <- c(result, paste0(fence, " {", callout, "}"))
+      result <- c(result, if (nzchar(callout)) paste0(fence, " {", callout, "}") else "")
     } else if (trimmed == "]" && length(wrappers)) {
       close <- tail(wrappers, 1L)
-      if (nzchar(close)) result <- c(result, close)
+      result <- c(result, close)
       wrappers <- head(wrappers, -1L)
     } else {
       if (grepl("^\\.[[:alnum:]_.-]+\\[", trimmed)) {
@@ -171,8 +195,7 @@ convert_lecture_slide <- function(slide, source, root) {
     i <- i + 1L
   }
   if (length(wrappers)) stop("Unclosed xaringan wrapper in selected slide: ", source)
-  c(result, "", "### Your answer", "", "*Write your answer here.*", "",
-    "```{r}", "#| eval: false", "", "# Write your code here, if needed.", "```", "")
+  result
 }
 
 first_slide_heading <- function(block) {
@@ -202,6 +225,39 @@ book_lecture_numbers <- function(root) {
   unique(substr(numbered, 1L, 2L))
 }
 
+lecture_document_header <- function(target) {
+  number <- as.integer(substr(basename(target), 1L, 2L))
+  solution <- endsWith(target, "-slides-solution.qmd")
+  title <- paste0('title: "Lecture ', number, if (solution) " - Guiding solutions", '"')
+  c("---", title, if (!solution) 'author: "Your name"',
+    "format:", "  html:", "    toc: true", "    toc-depth: 2", "    embed-resources: true",
+    "execute:", if (!solution) "  echo: true", "  eval: false", "---", "")
+}
+
+is_generated_lecture_document <- function(content, target) {
+  header <- lecture_document_header(target)
+  legacy_template_marker %in% content || identical(head(content, length(header)), header)
+}
+
+write_lecture_document <- function(content, target, root) {
+  content <- c(lecture_document_header(target), content)
+  definitions <- readLines(file.path(root, "book", "_links.md"), warn = FALSE, encoding = "UTF-8")
+  for (definition in definitions[grepl("^\\[[^]]+\\]:", definitions)]) {
+    id <- sub("^\\[([^]]+)\\]:.*", "\\1", definition)
+    if (any(grepl(paste0("[", tolower(id), "]"), tolower(content), fixed = TRUE))) {
+      url <- sub("^\\[[^]]+\\]:[[:space:]]*([^[:space:]]+).*", "\\1", definition)
+      definition <- sub(url, lecture_url(url, file.path(root, "slides", "source.Rmd"), root),
+                        definition, fixed = TRUE)
+      content <- c(content, definition)
+    }
+  }
+  previous <- if (file.exists(target)) readLines(target, warn = FALSE, encoding = "UTF-8")
+  if (!is.null(previous) && !is_generated_lecture_document(previous, target)) {
+    stop("Refusing to overwrite a hand-written document: ", target)
+  }
+  if (!identical(previous, content)) writeLines(enc2utf8(content), target, useBytes = TRUE)
+}
+
 generate_lecture_templates <- function(root = here::here()) {
   root <- normalizePath(root, winslash = "/", mustWork = TRUE)
   sources <- sort(list.files(file.path(root, "slides"),
@@ -210,51 +266,50 @@ generate_lecture_templates <- function(root = here::here()) {
   output_dir <- file.path(root, "ds-package", "inst", "lectures")
   dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
   lectures <- list()
+  solutions <- list()
   for (source in sources) {
     blocks <- split_lecture_slides(readLines(source, warn = FALSE, encoding = "UTF-8"))
     for (block in blocks) {
-      heading <- first_slide_heading(block)
+      heading <- first_slide_heading(block$body)
       if (!grepl("^#{1,6}[[:space:]]+Your turn\\b", heading, ignore.case = TRUE)) next
       number <- substr(basename(source), 1L, 2L)
-      lectures[[number]] <- c(lectures[[number]], convert_lecture_slide(block, source, root))
+      task <- convert_lecture_slide(block$body, source, root)
+      lectures[[number]] <- c(lectures[[number]], task, "")
+      guidance <- convert_lecture_slide(block$notes, source, root, keep_eval = TRUE)
+      if (!any(nzchar(trimws(guidance)))) {
+        heading_line <- block$start + match(heading, trimws(block$body)) - 1L
+        message(basename(source), ":", heading_line, " Missing guiding solution for ", heading)
+        guidance <- "*Guiding solution pending.*"
+      }
+      solutions[[number]] <- c(solutions[[number]], task, "",
+                               "### Guiding solution", "", guidance, "")
     }
   }
   generated <- character()
+  generated_solutions <- character()
   for (number in names(lectures)) {
-    content <- c("---", paste0('title: "Lecture ', as.integer(number), ' - Your turn"'),
-      'author: "Your name / study group"', "format:", "  html:", "    toc: true",
-      "    toc-depth: 2", "    embed-resources: true", "execute:", "  echo: true",
-      "  eval: false", "---", "", template_marker, "",
+    content <- c("<!--",
       "Save this file in your course project and replace the author above with your name.",
       "Write your answers below each Your turn section. Use **Render** in RStudio",
       "to create an HTML document. Run code interactively while working; change",
-      "`eval: false` to `eval: true` in a chunk when it is ready to run during rendering.", "",
+      "`eval: false` to `eval: true` in a chunk when it is ready to run during rendering.",
+      "-->", "",
       lectures[[number]])
-    # Include shared reference definitions used by the selected material.
-    definitions <- readLines(file.path(root, "book", "_links.md"), warn = FALSE)
-    for (definition in definitions[grepl("^\\[[^]]+\\]:", definitions)]) {
-      id <- sub("^\\[([^]]+)\\]:.*", "\\1", definition)
-      if (any(grepl(paste0("[", tolower(id), "]"), tolower(content), fixed = TRUE))) {
-        url <- sub("^\\[[^]]+\\]:[[:space:]]*([^[:space:]]+).*", "\\1", definition)
-        definition <- sub(url, lecture_url(url, file.path(root, "slides", "source.Rmd"), root),
-                          definition, fixed = TRUE)
-        content <- c(content, definition)
-      }
-    }
     target <- file.path(output_dir, paste0(number, "-template.qmd"))
-    if (file.exists(target) && !template_marker %in% readLines(target, warn = FALSE)) {
-      stop("Refusing to overwrite a hand-written template: ", target)
-    }
-    if (!file.exists(target) || !identical(readLines(target, warn = FALSE), content)) {
-      writeLines(content, target, useBytes = TRUE)
-    }
+    write_lecture_document(content, target, root)
     generated <- c(generated, target)
+
+    target <- file.path(root, "slides", paste0(number, "-slides-solution.qmd"))
+    write_lecture_document(solutions[[number]], target, root)
+    generated_solutions <- c(generated_solutions, target)
   }
-  existing <- list.files(output_dir, "^[0-9]{2}-template\\.qmd$", full.names = TRUE)
-  for (stale in setdiff(existing, generated)) {
-    if (template_marker %in% readLines(stale, warn = FALSE)) unlink(stale)
+  existing <- c(list.files(output_dir, "^[0-9]{2}-template\\.qmd$", full.names = TRUE),
+                list.files(file.path(root, "slides"), "^[0-9]{2}-slides-solution\\.qmd$", full.names = TRUE))
+  for (stale in setdiff(existing, c(generated, generated_solutions))) {
+    if (is_generated_lecture_document(readLines(stale, warn = FALSE), stale)) unlink(stale)
   }
   message("Generated ", length(generated), " lecture template(s) from Your turn slides.")
+  message("Generated ", length(generated_solutions), " lecture solution file(s) in slides/.")
   invisible(generated)
 }
 

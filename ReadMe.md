@@ -64,6 +64,10 @@ xaringan::inf_mr(cast_from = ".", quiet = T)
   slides and commit the updated generated templates. To regenerate without
   rendering, run `Rscript scripts/generate-lecture-templates.R`. Students copy
   the result to `lectures/01.qmd` with `ds::get_lecture(1)` or download it from the book.
+  Put guiding solutions after `???` on the same slides. The generator pairs
+  each task with its notes in `slides/NN-slides-solution.qmd`. The website
+  downloads and the package contain the student templates. The rendered slides
+  still include the presenter notes.
   See [BUILDING.md](BUILDING.md) for the extraction rules.
 
 - You may need to use data in the exercises. These are stored in the local package `ds` 

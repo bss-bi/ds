@@ -293,3 +293,22 @@ NULL
 #' path <- system.file("extdata", "zips.csv", package = "ds")
 #' readr::read_csv(path, n_max = 5, show_col_types = FALSE)
 NULL
+
+#' Email campaign orders
+#'
+#' A synthetic example of two email campaigns with different mixes of new and
+#' returning customers. Each of the 2,200 rows represents one delivered email.
+#'
+#' @format CSV file `campaign_orders.csv` in the package's `extdata` folder.
+#'   Columns are `email_id` (unique email identifier), `campaign` (A or B),
+#'   `customer_type` (New or Returning), and `ordered` (1 if the recipient
+#'   placed an order and 0 otherwise).
+#' @source Synthetic teaching example created for Lecture 1 of the Aarhus BSS
+#'   Data Science course. The file contains no real customer records.
+#' @name campaign_orders
+#' @aliases campaign_orders.csv
+#' @keywords datasets
+#' @examples
+#' readr::read_csv(system.file("extdata", "campaign_orders.csv", package = "ds"),
+#'                 n_max = 5, show_col_types = FALSE)
+NULL

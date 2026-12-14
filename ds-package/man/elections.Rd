@@ -8,7 +8,7 @@
 CSV file \code{elections.csv} in the package's \code{extdata} folder.
 }
 \source{
-Bundled with the Tools for Analytics course. See the installed \code{DATA-SOURCES.md} for provenance.
+Bundled with the Tools for Analytics course
 }
 \description{
 Election records by area, party and year, with valid and personal votes and counts of listed and elected candidates by gender.

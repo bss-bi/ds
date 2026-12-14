@@ -8,7 +8,7 @@
 CSV file \code{orders.csv} in the package's \code{extdata} folder.
 }
 \source{
-Bundled with the Tools for Analytics course. See the installed \code{DATA-SOURCES.md} for provenance.
+Bundled with the Tools for Analytics course
 }
 \description{
 Orders by ship and item, with quantities, prices, suppliers, delivery dates and delivery costs.

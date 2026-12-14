@@ -24,28 +24,51 @@ local({
     "```{r incomplete, echo=TRUE, eval=TRUE}", "x <-", "```",
     "```{r}", "countdown::countdown(minutes = 3)", "```",
     "```text", "---", "???", "```",
-    "???", "SECRET SOLUTION", "---",
+    "???", "SECRET SOLUTION", "",
+    "```{r}", "#| eval: true", 'cat("Only run in the solution")', "```", "",
+    "```{r, eval=TRUE}", 'cat("Legacy evaluation option")', "```", "---",
     "## Your turn - Second question", "Keep this table.",
     "| A | B |", "|---|---|", "| 1 | 2 |"
   ), source)
   files <- generate_lecture_templates(root)
   stopifnot(length(files) == 1L, basename(files) == "01-template.qmd")
+  solution <- file.path(root, "slides", "01-slides-solution.qmd")
+  solution_text <- readLines(solution)
   text <- readLines(files)
+  example <- convert_lecture_slide(c(
+    "<!-- lecture-template: executable examples -->",
+    "```r", "#| echo: false", "#| eval: true", "actual_orders <- 110", "```",
+    "Difference: `{r} actual_orders - 100`."
+  ), source, root)
   stopifnot(
+    identical(example, c("```{r}", "#| echo: false", "#| eval: true",
+                         "actual_orders <- 110", "```", "Difference: `{r} actual_orders - 100`.")),
     identical(text[grepl("^## Your turn", text)],
               c("## Your turn - First question", "## Your turn - Second question")),
-    !any(grepl("SECRET SOLUTION|Do not copy|countdown|Not a slide heading", text)),
+    !any(grepl("SECRET SOLUTION|Only run in the solution|Legacy evaluation option|Do not copy|countdown|Not a slide heading", text)),
     any(grepl("https://bss-bi.github.io/ds/01.html", text, fixed = TRUE)),
     any(grepl("data:image/png;base64,", text, fixed = TRUE)),
     "[course]: https://bss-bi.github.io/ds/" %in% text,
-    "::: {.callout-note}" %in% text,
+    "Keep this question." %in% text,
+    "Keep this question." %in% solution_text,
+    !any(grepl("callout-note|Generated from slides|### Your answer|Write your code here", c(text, solution_text))),
+    identical(text[match("<!--", text) + 1L],
+              "Save this file in your course project and replace the author above with your name."),
+    "-->" %in% text,
     "#| label: \"incomplete\"" %in% text,
     "#| echo: true" %in% text,
     !"#| eval: true" %in% text,
     "x <-" %in% text,
     "| 1 | 2 |" %in% text,
-    sum(text == "### Your answer") == 2L,
-    all(c("---", "???") %in% text)
+    all(c("---", "???") %in% text),
+    identical(solution_text[grepl("^## Your turn", solution_text)],
+              text[grepl("^## Your turn", text)]),
+    "SECRET SOLUTION" %in% solution_text,
+    all(solution_text[match(c('cat("Only run in the solution")',
+                              'cat("Legacy evaluation option")'), solution_text) - 1L] == "#| eval: true"),
+    "*Guiding solution pending.*" %in% solution_text,
+    sum(solution_text == "### Guiding solution") == 2L,
+    !"### Your answer" %in% solution_text
   )
   # A second generation must produce byte-identical output without rewriting it.
   previous_time <- file.info(files)$mtime
@@ -60,7 +83,8 @@ local({
             !file.exists(file.path(dirname(files), "08-template.qmd")))
   # Removing the qualifying headings must remove the obsolete generated file.
   writeLines("## Ordinary slide", source)
-  stopifnot(length(generate_lecture_templates(root)) == 0L, !file.exists(files))
+  stopifnot(length(generate_lecture_templates(root)) == 0L,
+            !file.exists(files), !file.exists(solution))
   # Never overwrite a hand-written file that happens to use the target name.
   writeLines("## Your turn - New", source)
   writeLines("Student answers", files)

@@ -47,7 +47,7 @@ render_slides <- function() {
   dir.create(destination, showWarnings = FALSE)
   assets <- list.files(output_dir, full.names = TRUE)
   # Publish HTML and assets; editable sources remain in the repository.
-  assets <- assets[!grepl("\\.(Rmd|md)$", assets)]
+  assets <- assets[!grepl("\\.(Rmd|qmd|md)$", assets)]
   if (!all(file.copy(assets, destination, recursive = TRUE, overwrite = TRUE))) {
     stop("Cannot copy rendered slides into book output.")
   }

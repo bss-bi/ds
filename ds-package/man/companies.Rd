@@ -8,7 +8,7 @@
 CSV file \code{companies.csv} in the package's \code{extdata} folder.
 }
 \source{
-Bundled with the Tools for Analytics course. See the installed \code{DATA-SOURCES.md} for provenance.
+Bundled with the Tools for Analytics course
 }
 \description{
 Company names, countries, categories, sales, profits, assets and market values.

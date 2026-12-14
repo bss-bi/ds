@@ -8,7 +8,7 @@
 CSV file \code{titanic.csv} in the package's \code{extdata} folder.
 }
 \source{
-Bundled with the Tools for Analytics course. See the installed \code{DATA-SOURCES.md} for provenance.
+Bundled with the Tools for Analytics course
 }
 \description{
 Passenger records with class, survival status, name, sex, age, fare, cabin, port of embarkation and lifeboat.

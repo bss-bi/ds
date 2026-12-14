@@ -8,7 +8,7 @@
 Gzip-compressed CSV file \code{coronavirus.csv.gz} in the package's \code{extdata} folder.
 }
 \source{
-Rami Krispin's coronavirus project, derived from Johns Hopkins CSSE. See the installed \code{DATA-SOURCES.md} for the snapshot location.
+Rami Krispin's coronavirus project, derived from Johns Hopkins CSSE.
 }
 \description{
 A compressed daily snapshot with location, case type and count, geographic identifiers and population.

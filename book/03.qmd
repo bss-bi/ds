@@ -47,7 +47,7 @@ Before the lecture, you should do the following:
 
 ## Exercises {#sec-intro-ex}
 
-`r exercises_text()`
+{{< include _exercise-text.qmd >}}
 
 
 
