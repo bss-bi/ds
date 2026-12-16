@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Data Science",
     "section": "",
-    "text": "Welcome to Data Science\nThis site contains course notes for the course “Data Science” held at Aarhus BSS. The course is an introductory course at the [HA and BSc bachelor programme][bsc-programme] and intended to give knowledge about data science. The notes contain a set of teaching modules with exercises. Expect the notes to be updated when the course runs. The date listed above is the last time the notes was updated. A set of slides are also available.\nThe purpose of the course is to provide students with a practical foundation in the data science process as applied to business problems. The course introduces the main stages of working with data, from defining goals and identifying relevant data sources to acquiring, organising, transforming, and exploring data, and communicating results to relevant stakeholders. Particular emphasis is placed on developing students’ ability to use programming and data-handling tools to turn raw data into a form that supports analysis and decision making.\nThe course develops the technical and analytical competences required to work systematically with data across different business disciplines. It provides students with a foundation for courses with data-driven analysis, while strengthening their ability to connect business problems, data, and analytical solutions.",
+    "text": "Welcome to Data Science\nThis site contains the notes for the introductory Data Science course at Aarhus BSS for students in the HA and BSc programmes. The notes contain teaching modules with exercises and are updated during the course. The date above shows when the notes were last updated. Lecture slides are also available.\nThe purpose of the course is to provide students with a practical foundation in the data science process as applied to business problems. The course introduces the main stages of working with data, from defining goals and identifying relevant data sources to acquiring, organising, transforming, and exploring data, and communicating results to relevant stakeholders. Particular emphasis is placed on developing students’ ability to use programming and data-handling tools to turn raw data into a form that supports analysis and decision making.\nThe course develops the technical and analytical competences required to work systematically with data across different business disciplines. It provides students with a foundation for courses with data-driven analysis, while strengthening their ability to connect business problems, data, and analytical solutions.",
     "crumbs": [
       "Welcome to Data Science"
     ]
@@ -24,7 +24,7 @@
     "href": "index.html#sec-ack",
     "title": "Data Science",
     "section": "Acknowledgements",
-    "text": "Acknowledgements\nSome of the materials in these notes are taken from various places\n\nThe bookdown skeleton and some notes are based on the TFA course.\nSome parts in Module 1  Introduction to data science and tools are inspired by Chapter 1 in Wickham (2017).        \n\nI would like to thank all for their inspiration.\nThis work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International CC BY-NC-SA 4.0.",
+    "text": "Acknowledgements\nSome of the materials in these notes are taken from various places\n\nThe bookdown skeleton and some notes are based on the TFA course.         \n\nI would like to thank all for their inspiration.\nThis work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International CC BY-NC-SA 4.0.",
     "crumbs": [
       "Welcome to Data Science"
     ]
@@ -34,7 +34,7 @@
     "href": "index.html#how-to-cite",
     "title": "Data Science",
     "section": "How to cite",
-    "text": "How to cite\nYou can cite these notes using Nielsen et al. (2027) (follow the link to see how it is cited).\n\n\n\n\nNielsen, L. R., L. A. Holgersen, and B. D. Liengaard. 2027. Data Science - Course Notes. https://bss-bi.github.io/ds/.\n\n\nWickham, H. 2017. R for Data Science. O’Reilly. https://r4ds.had.co.nz/.",
+    "text": "How to cite\nYou can cite these notes using Nielsen et al. (2027) (follow the link to see how it is cited).\n\n\n\n\nNielsen, L. R., L. A. Holgersen, and B. D. Liengaard. 2027. Data Science - Course Notes. https://bss-bi.github.io/ds/.",
     "crumbs": [
       "Welcome to Data Science"
     ]
@@ -44,7 +44,7 @@
     "href": "01.html",
     "title": "1  Introduction to data science and tools",
     "section": "",
-    "text": "1.1 Learning outcomes\nBy the end of this module, you should be able to:\nThis module contributes to the course learning goals 4 and 12.\nThis module contributes to the course learning goals 1, 4, 10 and 12.",
+    "text": "1.1 Learning outcomes\nBy the end of this module, you should be able to:\nThis module contributes to the course learning goals 1, 4, 10 and 12.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction to data science and tools</span>"
     ]
@@ -54,7 +54,7 @@
     "href": "01.html#sec-intro-lo",
     "title": "1  Introduction to data science and tools",
     "section": "",
-    "text": "Describe how a computer works.\nDescribe what Data Science (DS) is and relate DS to Business Analytics (BA).\nUnderstand how to use AI and how to not use AI in this course.\nInstalled and tested R, RStudio and Quarto on your laptop.\nInstalled some packages on your laptop.",
+    "text": "Describe how a computer works.\nDescribe what Data Science (DS) is and relate DS to Business Analytics (BA).\nUnderstand how to use AI and how to not use AI in this course.\nInstalled and tested R, RStudio and Quarto on your laptop.\nInstalled some packages on your laptop.\nUnderstand what reproducible research and reproducible code is.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction to data science and tools</span>"
     ]
@@ -64,7 +64,7 @@
     "href": "01.html#sec-intro-todo",
     "title": "1  Introduction to data science and tools",
     "section": "1.2 What to do before the lecture",
-    "text": "1.2 What to do before the lecture\nBefore the lecture, you should do the following:\n\nAs a prerequisite for this course you need some basic knowledge about what a computer is. Have a look at these slides OR this video.\nUnderstand what Data Science (DS) is and how it relates to Business Analytics (BA). Read Section 1.3.\nIdentify how to use generative AI (and how not to use it) in this course. Read Section 1.4.\nSetup R, RStudio and Quarto on your laptop and install the necessary packages. Follow the instructions in module Appendix A.\nOpen RStudio and create an R project ds for the course where you can store your work.\n\nOpen RStudio and do File &gt; New Project &gt; New Directory &gt; New Project. In the dialog box, enter ds as the directory name and select a location (e.g. ~/ds/) on your laptop (do not use network folders such as OneDrive). Click Create Project.\nCreate two subfolders exercises and lectures inside you project.\n\nUnderstand what reproducible research and reproducible code is. Read Section 1.5.\n\n\n1.2.1 Slides and files needed for the lecture\nTo get started with this lecture, you will need to download the lecture template file. From the RStudio run:\n# Run install.packages(\"remotes\") if remotes is not installed.\nremotes::install_github(\"bss-bi/ds\", subdir = \"ds-package\")\nds::get_lecture(01)\nYou can also download the file for this lecture here and save it in your lectures folder.",
+    "text": "1.2 What to do before the lecture\nBefore the lecture, you should do the following:\n\nAs a prerequisite for this course you need some basic knowledge about what a computer is. Have a look at these slides OR this video.\nUnderstand what Data Science (DS) is and how it relates to Business Analytics (BA). Read Section 1.3. You may also see this video for a short introduction.\nIdentify how to use generative AI (and how not to use it) in this course. Read Section 1.4.\nSetup R, RStudio and Quarto on your laptop and install the necessary packages. Follow the instructions in module Appendix A.\nUnderstand what reproducible research and reproducible code is. Read Section 1.5.\n\n\n1.2.1 Slides and files needed for the lecture\nFirst, open RStudio and create an R project ds for the course where you can store your work.\n\nOpen RStudio and do File &gt; New Project &gt; New Directory &gt; New Project. In the dialog box, enter ds as the directory name and select a location (e.g. ~/ds/) on your laptop (do not use network folders such as OneDrive). Click Create Project.\nCreate two subfolders exercises and lectures inside you project.\n\nFor this lecture, you will need to download the lecture template file. From the RStudio run:\n# install.packages(\"remotes\")  # run this if remotes is not installed.\nremotes::install_github(\"bss-bi/ds\", subdir = \"ds-package\") # so you have the latest version of the ds package\nds::get_lecture(01)\nYou can also download the file for this lecture here and save it in your lectures folder.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction to data science and tools</span>"
     ]
@@ -94,7 +94,7 @@
     "href": "01.html#sec-intro-reproducible",
     "title": "1  Introduction to data science and tools",
     "section": "1.5 Reproducible research and reproducible code",
-    "text": "1.5 Reproducible research and reproducible code\nThe concept of literate programming was originally introduced by Donald Knuth in 1984. In a nutshell, Knuth envisioned a new programming paradigm where computer scientists focus on weaving code together with text as documentation.\nThat is, when we do a project, we are interested in writing reports containing both R code for importing data, wrangling and analysis. Moreover, at the same time, the document should contain our comments about the code, plots, analysis, results, etc. The document is then rendered to an output format such as html, pdf or Word which is presented to the decision maker. Note the document can be seen as the “the source code” for the report communicated to the decision maker.\nSome developers have created tools to enable others to write better literate programs. They use a markup language made for authoring. We are going to focus on Quarto. In Quarto documents you can weave R code together with text (written in Markdown) to produce elegantly formatted output.\nQuarto documents are reproducible. Anybody who works with data has at some point heard a colleague say ‘Well, it works on my computer’, expressing dismay at the fact that you cannot reproduce their results. Ultimately, reproducible means that the results can be reproduced given access to the original data, software, and code. In practice it may be hard to make your project totally reproducible. For instance, people may be using a different operating system, other versions of the software, etc. That is, there are different levels of reproducibility. Your are going to solve the exercises and the exam with Quarto.\nAn introduction to Quarto is given in Chapter 28 in the data science book. Read Sections 28.1 to 28.5 before the lecture.",
+    "text": "1.5 Reproducible research and reproducible code\nThe concept of literate programming was originally introduced by Donald Knuth in 1984. In a nutshell, Knuth envisioned a new programming paradigm where computer scientists focus on weaving code together with text as documentation.\nThat is, when we do a project, we are interested in writing reports containing both R code for importing data, wrangling and analysis. Moreover, at the same time, the document should contain our comments about the code, plots, analysis, results, etc. The document is then rendered to an output format such as html, pdf or Word which is presented to the decision maker. Note the document can be seen as the “the source code” for the report communicated to the decision maker.\nSome developers have created tools to enable others to write better literate programs. They use a markup language made for authoring. We are going to focus on Quarto. In Quarto documents you can weave R code together with text (written in Markdown) to produce elegantly formatted output.\nQuarto documents are reproducible. Anybody who works with data has at some point heard a colleague say ‘Well, it works on my computer’, expressing dismay at the fact that you cannot reproduce their results. Ultimately, reproducible means that the results can be reproduced given access to the original data, software, and code. In practice it may be hard to make your project totally reproducible. For instance, people may be using a different operating system, other versions of the software, etc. That is, there are different levels of reproducibility. Your are going to solve the exercises and the exam with Quarto.\nAn introduction to Quarto is given in Chapter 28 in the data science book. Read Sections 28.1 to 28.5 before the lecture. See also the Quarto appendix.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction to data science and tools</span>"
     ]
@@ -104,69 +104,9 @@
     "href": "01.html#sec-intro-ex",
     "title": "1  Introduction to data science and tools",
     "section": "1.6 Exercises",
-    "text": "1.6 Exercises\nExercises to be done after the lecture.\n\nTry to solve the exercises yourself before meeting with your study group in tutorial class. Expand the Hint when you need help.\nYou may download an exercise template using\nremotes::install_github(\"bss-bi/ds\", subdir = \"ds-package\")\nds::get_exercise(number = \"3.4.5\")\nAlternatively, download the file here and save it in your exercises folder. Open the file in RStudio, replace author and add the exercise questions and your answers.\nPractice using the shortcuts. See Tools &gt; Keyboard Shortcuts Help.\n\n\n1.6.1 Exercise - How to annotate\nThe online course notes can be annotated using hypothes.is. You can create both private and public annotations. Collaborative annotation helps people connect to each other and what they’re reading, even when they’re keeping their distance. You may also use public notes to help indicate spell errors, unclear content etc. in the notes.\n\n\nSign-up at hypothes.is. If you are using Chrome you may also install the Chrome extension.\nGo back to this page and login in the upper right corner (there should be some icons e.g. &lt;).\nSelect some text and try to annotate it using both a private and public annotation (you may delete it again afterwards).\nGo to the slides for this module and try to annotate the page with a private comment.",
+    "text": "1.6 Exercises\nExercises to be done after the lecture.\n\nTry to solve the exercises yourself before meeting with your study group in tutorial class.\nYou may download an exercise template, e.g. if consider exercise 3.4.5:\nremotes::install_github(\"bss-bi/ds\", subdir = \"ds-package\")  # so always have the latest version of the package\nds::get_exercise(number = \"3.4.5\")\nAlternatively, download the file here and save it in your exercises folder. Open the file in RStudio, replace author and add the exercise questions and your answers.\nPractice using the shortcuts. See Tools &gt; Keyboard Shortcuts Help.\n\n\n1.6.1 Exercise - How to annotate\nThe online course notes can be annotated using hypothes.is. You can create both private and public annotations. Collaborative annotation helps people connect to each other and what they’re reading, even when they’re keeping their distance. You may also use public notes to help indicate spell errors, unclear content etc. in the notes.\n\n\nSign-up at hypothes.is. If you are using Chrome you may also install the Chrome extension.\nGo back to this page and login in the upper right corner (there should be some icons e.g. &lt;).\nSelect some text and try to annotate it using both a private and public annotation (you may delete it again afterwards).\nGo to the slides for this module and try to annotate the page with a private comment.\n\n\n\n1.6.2 Exercise - Working in groups\nAfter working with the exercises on your own (in your own ds project folder), you should discuss your solutions with your study group. Here it is a good idea to agree on a set of group rules. Discuss the following in your group:\n\nAgree on a coding convention.\nSetup rules on when to meet and how you will organize the work.\nAgree on a common place to share code. Here we suggest to use a cloud storage services such as Dropbox, OneDrive or Google Drive where you can copy your code files from your own project folder.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction to data science and tools</span>"
-    ]
-  },
-  {
-    "objectID": "02.html",
-    "href": "02.html",
-    "title": "2  Programming basics",
-    "section": "",
-    "text": "2.1 Learning outcomes\nBy the end of this module, you are expected to:\nThis module contributes to the course learning goals 1, 4, 10 and 12.",
-    "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Programming basics</span>"
-    ]
-  },
-  {
-    "objectID": "02.html#sec-intro-todo",
-    "href": "02.html#sec-intro-todo",
-    "title": "2  Programming basics",
-    "section": "2.2 What to do before the lecture",
-    "text": "2.2 What to do before the lecture\nBefore the lecture, you should do the following:\n\n\n\n\n2.2.1 Slides and files needed for the lecture",
-    "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Programming basics</span>"
-    ]
-  },
-  {
-    "objectID": "02.html#sec-intro-ex",
-    "href": "02.html#sec-intro-ex",
-    "title": "2  Programming basics",
-    "section": "2.3 Exercises",
-    "text": "2.3 Exercises\nExercises to be done after the lecture.\n\nTry to solve the exercises yourself before meeting with your study group in tutorial class. Expand the Hint when you need help.\nYou may download an exercise template using\nremotes::install_github(\"bss-bi/ds\", subdir = \"ds-package\")\nds::get_exercise(number = \"3.4.5\")\nAlternatively, download the file here and save it in your exercises folder. Open the file in RStudio, replace author and add the exercise questions and your answers.\nPractice using the shortcuts. See Tools &gt; Keyboard Shortcuts Help.",
-    "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Programming basics</span>"
-    ]
-  },
-  {
-    "objectID": "03.html",
-    "href": "03.html",
-    "title": "3  Programming basics",
-    "section": "",
-    "text": "3.1 Learning outcomes\nBy the end of this module, you are expected to:\nThis module contributes to the course learning goals 1, 4, 10 and 12.",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Programming basics</span>"
-    ]
-  },
-  {
-    "objectID": "03.html#sec-intro-todo",
-    "href": "03.html#sec-intro-todo",
-    "title": "3  Programming basics",
-    "section": "3.2 What to do before the lecture",
-    "text": "3.2 What to do before the lecture\nBefore the lecture, you should do the following:\n\n\n\n\n3.2.1 Slides and files needed for the lecture",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Programming basics</span>"
-    ]
-  },
-  {
-    "objectID": "03.html#sec-intro-ex",
-    "href": "03.html#sec-intro-ex",
-    "title": "3  Programming basics",
-    "section": "3.3 Exercises",
-    "text": "3.3 Exercises\nExercises to be done after the lecture.\n\nTry to solve the exercises yourself before meeting with your study group in tutorial class. Expand the Hint when you need help.\nYou may download an exercise template using\nremotes::install_github(\"bss-bi/ds\", subdir = \"ds-package\")\nds::get_exercise(number = \"3.4.5\")\nAlternatively, download the file here and save it in your exercises folder. Open the file in RStudio, replace author and add the exercise questions and your answers.\nPractice using the shortcuts. See Tools &gt; Keyboard Shortcuts Help.",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Programming basics</span>"
     ]
   },
   {
@@ -174,7 +114,7 @@
     "href": "references.html",
     "title": "References",
     "section": "",
-    "text": "Bryan, J., and J. H. n.d. What They Forgot to Teach You about\nr. https://rstats.wtf/.\n\n\nNielsen, L. R., L. A. Holgersen, and B. D. Liengaard. 2027. Data\nScience - Course Notes. https://bss-bi.github.io/ds/.\n\n\nWickham, H. 2017. R for Data Science. O’Reilly. https://r4ds.had.co.nz/.",
+    "text": "Bryan, J., and J. H. n.d. What They Forgot to Teach You about\nr. https://rstats.wtf/.\n\n\nNielsen, L. R., L. A. Holgersen, and B. D. Liengaard. 2027. Data\nScience - Course Notes. https://bss-bi.github.io/ds/.",
     "crumbs": [
       "References"
     ]
@@ -217,10 +157,76 @@
     "href": "99_help.html",
     "title": "Appendix B — Getting help",
     "section": "",
-    "text": "We all get stuck sometimes and need some help. Below are some advises on how to help yourself and ask for help:\n\nFirst try to understand the error message and solve the problem. You can use breakpoints in RStudio or browser() in your R code. See Chapter 11 in Bryan and H (n.d.) for further details.\nGoogle is your friend. This is always the first step. Try searches like “r dplyr filter”, “r tidyverse”, “r subset vector”, etc.\nDo you need help for a specific function in R then try ?[function-name] such as ?geom_line, ?mutate, etc. Mostly, focus on the last section with examples. Moreover, some packages may have written vignettes try browseVignettes(package = \"package_name\") to check.\nHave a look at Help &gt; Cheatsheets in RStudio.\nIf you can’t find an answer then it is time to ask on-line. I recommend asking a question at stackoverflow. To make your question effective, the idea is to make things as easy as possible for someone to answer. This stack overflow thread How to make a great R reproducible example? give you some good hints. The process of providing a good minimal reproducible example (reprex) often causes you to answer your own question! See also Stack Exchange’s ‘How to ask’ and How to make a reprex at tidyverse.\nAnother option is to use i.e. ChatGPT as a mentor for you. It is in general good at giving hints for programming tasks. Note use it as a mentor and not as a giving you the solution. For instance, ask “Give me a simple example of an R function and explain the code step by step so I can learn.”.\nIf you have a more course related question then ask it at the course forum on the learning platform and we will try to answer your question asap. Students are also welcome in helping each other.\nYou can also try to annotate the online course notes if something is unclear. I will try to answer asap.\nYou can get help from our TAs at study cafés.\n\nNote help using mail correspondence is not supported!\n\n\n\n\nBryan, J., and J. H. n.d. What They Forgot to Teach You about r. https://rstats.wtf/.",
+    "text": "We all get stuck sometimes and need some help. Below are some advises on how to help yourself and ask for help:\n\nFirst try to understand the error message and solve the problem. You can use breakpoints in RStudio or browser() in your R code. See Chapter 11 in Bryan and H (n.d.) for further details.\nGoogle is your friend. This is always the first step. Try searches like “r dplyr filter”, “r tidyverse”, “r subset vector”, etc.\nDo you need help for a specific function in R then try ?[function-name] such as ?geom_line, ?mutate, etc. Mostly, focus on the last section with examples. Moreover, some packages may have written vignettes try browseVignettes(package = \"package_name\") to check.\nHave a look at Help &gt; Cheatsheets in RStudio.\nIf you can’t find an answer then it is time to ask on-line. I recommend asking a question at stackoverflow. To make your question effective, the idea is to make things as easy as possible for someone to answer. This stack overflow thread How to make a great R reproducible example? give you some good hints. The process of providing a good minimal reproducible example (reprex) often causes you to answer your own question! See also Stack Exchange’s ‘How to ask’ and How to make a reprex at tidyverse.\nAnother option is to use generative AI as a mentor.\nIf you have a more course related question then ask it at the course forum on the learning platform and we will try to answer your question asap. Students are also welcome in helping each other.\nYou can get help from our TAs at study cafés.\n\nNote help using mail correspondence is not supported!\n\n\n\n\nBryan, J., and J. H. n.d. What They Forgot to Teach You about r. https://rstats.wtf/.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>B</span>  <span class='chapter-title'>Getting help</span>"
+    ]
+  },
+  {
+    "objectID": "99_coding-convention.html",
+    "href": "99_coding-convention.html",
+    "title": "Appendix C — Coding/naming convention",
+    "section": "",
+    "text": "C.1 Commenting your code\nThe main reason for using a consistent set of coding conventions is to standardize the structure and coding style of an application so that you and others can easily read and understand the code. Good coding conventions result in precise, readable, and unambiguous source code that is consistent with other language conventions and as intuitive as possible.\nWe recommend using snake_case for the variables, functions, arguments and derived columns you define in this course. That is, use lower-case letters and separate words with underscores. Follow the tidyverse style guide for R code.\nUse descriptive nouns for variables and verbs for functions. Keep the same name in your code, explanations, hints and solutions.\nPackage functions and their arguments must retain their documented spelling. For example, readRDS(), write.xlsx() and the argument na.rm are existing R interfaces. They must be called with those names.\nExplain the purpose of your code and any choices that would be difficult for another reader to infer. Document functions using roxygen comments, including their arguments and return value. You can insert a Roxygen skeleton in RStudio by placing the cursur in the function and typing Ctrl + Alt + Shift + R (Windows) or Cmd + Option + Shift + R (Mac).\nNote we use a ‘hash’ (#’) to comment functions:\n#' Subtract two vectors\n#'\n#' @param x First vector.\n#' @param y Vector to be subtracted.\n#'\n#' @return The difference.\n#' @export\n#'\n#' @examples\n#' subtract(x = c(5, 5), y = c(2, 3))\nsubtract &lt;- function(x, y) {\n  return(x - y)\n}",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Coding/naming convention</span>"
+    ]
+  },
+  {
+    "objectID": "99_quarto.html",
+    "href": "99_quarto.html",
+    "title": "Appendix D — Quarto cheatsheet",
+    "section": "",
+    "text": "Put this header at the top of your .qmd file. Use spaces for indentation.\n---\ntitle: \"Campaign analysis\"\nauthor: \"Your name\"\nformat:\n  html:\n    toc: true\n    embed-resources: true\nexecute:\n  echo: true\n  message: false\n---\ntoc adds a table of contents. embed-resources bundles supporting files into the HTML. Settings under execute are defaults for all chunks in the document.\nUse a chunk to run several lines of R. Put local options on #| lines at the start of the chunk. A local option overrides the default for that chunk.\n```{r}\n#| label: order-difference\n#| echo: false\nactual_orders &lt;- 110\ntarget_orders &lt;- 100\nactual_orders - target_orders\n```\nUse inline R to insert a value into a sentence. Define any variables in an earlier chunk.\nWe received `{r} actual_orders - target_orders` more orders than our target.\nThe rendered sentence reads “We received 10 more orders than our target.”\nHow to render your document\nClick Render in RStudio to use the format in the YAML. To choose a format from the R Console, use quarto::quarto_render() with your file’s path.\nquarto::quarto_render(\"lectures/01.qmd\", output_format = \"html\") # HTML\nquarto::quarto_render(\"lectures/01.qmd\", output_format = \"docx\") # Word\nquarto::quarto_render(\"lectures/01.qmd\", output_format = \"pdf\")  # PDF\nFor Word or PDF from the Render button, replace the format block with format: docx or format: pdf. PDF rendering with pdf requires a TeX installation. You can install TinyTeX by running quarto install tinytex in the terminal. See Quarto PDF basics.\nCommon R chunk options\n\n\n\n\n\n\n\nOption\nEffect\n\n\n\n\neval: false\nSkips running the code. Handy for unfinished chunks.\n\n\necho: false\nHides the code in the report. The output can still appear.\n\n\ninclude: false\nHides the code and all its output. The code still runs if evaluation is enabled.\n\n\nmessage: false\nHides messages, such as package startup messages.\n\n\nwarning: false\nHides warnings in the report.\n\n\n\nSee the Quarto reference for R chunk options.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Quarto cheatsheet</span>"
+    ]
+  },
+  {
+    "objectID": "99_learning-goals.html",
+    "href": "99_learning-goals.html",
+    "title": "Appendix E — Learning goals",
+    "section": "",
+    "text": "E.1 Purpose\nThe purpose and learning goals below follow the approved Data Science course description for spring 2027. The goals are numbered for reference from the teaching modules; the wording and categories follow the approved description.\nThe purpose of the course is to provide students with a practical foundation in the data science process as applied to business problems. The course introduces the main stages of working with data, from defining goals and identifying relevant data sources to acquiring, organising, transforming, and exploring data, and communicating results to relevant stakeholders. Particular emphasis is placed on developing students’ ability to use programming and data-handling tools to turn raw data into a form that supports analysis and decision making.\nThe course develops the technical and analytical competences required to work systematically with data across different business disciplines. It provides students with a foundation for courses with data-driven analysis, while strengthening their ability to connect business problems, data, and analytical solutions.\nAfter having participated in this course, the student must, in addition to having acquired general academic skills, be able to demonstrate:",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Learning goals</span>"
+    ]
+  },
+  {
+    "objectID": "99_learning-goals.html#sec-lg-knowledge",
+    "href": "99_learning-goals.html#sec-lg-knowledge",
+    "title": "Appendix E — Learning goals",
+    "section": "E.2 Knowledge of",
+    "text": "E.2 Knowledge of\n\nThe data science process from goal definition to result communication.\nCommon sources for getting data.\nCommon formats used for storing data.\nTools for data wrangling.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Learning goals</span>"
+    ]
+  },
+  {
+    "objectID": "99_learning-goals.html#sec-lg-skills",
+    "href": "99_learning-goals.html#sec-lg-skills",
+    "title": "Appendix E — Learning goals",
+    "section": "E.3 Skills to",
+    "text": "E.3 Skills to\n\nImport datasets from spreadsheets, databases, surveys, and the web.\nStore data in a tidy form matching the semantics of the data.\nClean, transform and organise data for the modelling process.\nExplore data using visualisations.\nProduce effective milestone documentation.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Learning goals</span>"
+    ]
+  },
+  {
+    "objectID": "99_learning-goals.html#sec-lg-competences",
+    "href": "99_learning-goals.html#sec-lg-competences",
+    "title": "Appendix E — Learning goals",
+    "section": "E.4 Competences to",
+    "text": "E.4 Competences to\n\nMap business problems to relevant data sources.\nCommunicate data understanding to relevant stakeholders.\nUse programming as a tool in every part of a data science project.\nBuild a simple application that deploys a decision-making model.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Learning goals</span>"
     ]
   }
 ]

@@ -5,9 +5,16 @@
     <meta charset="utf-8" />
     <meta name="author" content="Lars Relund Nielsen, Lau Abild Holgersen and  Benjamin Dybro Liengaard" />
     <script src="libs/header-attrs/header-attrs.js"></script>
+    <link href="libs/remark-css/default.css" rel="stylesheet" />
+    <link href="libs/remark-css/metropolis.css" rel="stylesheet" />
+    <link href="libs/remark-css/metropolis-fonts.css" rel="stylesheet" />
+    <script src="libs/clipboard/clipboard.min.js"></script>
+    <link href="libs/xaringanExtra-clipboard/xaringanExtra-clipboard.css" rel="stylesheet" />
+    <script src="libs/xaringanExtra-clipboard/xaringanExtra-clipboard.js"></script>
+    <script>window.xaringanExtraClipboard(null, {"button":"<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n  <rect width=\"24\" height=\"24\" rx=\"4\" fill=\"#23373b\"><\/rect>\n  <g fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\">\n    <rect x=\"9\" y=\"8\" width=\"9\" height=\"11\" rx=\"1\"><\/rect>\n    <path d=\"M 6 15 V 6 A 1 1 0 0 1 7 5 H 14\"><\/path>\n  <\/g>\n<\/svg>","success":"Copied!","error":"Press Ctrl+C to Copy"})</script>
     <link href="libs/countdown/countdown.css" rel="stylesheet" />
     <script src="libs/countdown/countdown.js"></script>
-    <link rel="stylesheet" href="slides.css" type="text/css" />
+    <link rel="stylesheet" href="style.css" type="text/css" />
   </head>
   <body>
     <textarea id="source">
@@ -30,12 +37,11 @@ class: center, middle, inverse, title-slide
 
 
 
-
 layout: true
 
 <div class="my-footer">
 <span>
-<a href="../01.html" target="_blank">Lecture</a>
+<a href="https://bss-bi.github.io/ds/01.html" target="_blank">Slides for Lecture L1</a>
 </span>
 </div>
 
@@ -48,8 +54,9 @@ By the end of this module, you should be able to:
 - Understand the course structure and how to use the course book.
 - Explain what Data Science is and how it relates to Business Analytics.
 - Explain how to use AI to support learning within the course rules.
-- Install and test R, RStudio and Quarto on your laptop.
+- Test R, RStudio and Quarto on your laptop.
 - Install the `ds` course package and its dependencies.
+- Do a reproducible analysis in Quarto.
 
 &lt;!-- SOLO increasing: identify · memorise · name · do simple procedure · collect data · --&gt;
 &lt;!-- enumerate · describe · interpret · formulate · list · paraphrase · combine · do --&gt;
@@ -73,14 +80,15 @@ Talk to a neighbour for two minutes. No R or laptop needed.
 Add you answers to your lecture file.
 ]
 
-<countdown-timer class="countdown" id="timer_c7836676" minutes="2" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:40px;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_e7a4d6e2" minutes="2" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:40px;"></countdown-timer>
 
 ???
 
-Success means more orders next month. Two useful questions are how many emails
-each campaign delivered and how many recipients placed an order. Together
+- Success is to get more orders next month. An objective could be to maximise the number of orders (absolute or relative), or to maximise the order rate (orders per email sent).
+- Two useful questions are how many emails each campaign delivered and how many recipients placed an order. Together
 these give an order rate, which lets us compare campaigns that may have reached
-different numbers of people. If next month's audience is a different size or
+different numbers of people. 
+- If next month's audience is a different size or
 mix, ask who will receive each campaign before predicting total orders.
 
 ---
@@ -170,8 +178,8 @@ specific dates and locations.
 ???
 
 Open the course book and demonstrate how students can find notes, slides and
-exercise templates. Show how to make a private annotation. The Lecture link in the
-footer returns to this lecture's book page.
+exercise templates. Show how to make a private annotation. The “Slides for
+Lecture L1” footer link opens this lecture's page in the course book.
 
 The slides are adapted from Lars Relund Nielsen's Tools for Analytics course.
 The book introduction contains the acknowledgements and content license.
@@ -216,7 +224,7 @@ students to discuss alternative solutions, rather than only sharing answers.
 
 ## Let us open RStudio
 
-&lt;img src="img/rstudio-anatomy.png" alt="" width="76%" style="display: block; margin: auto;" /&gt;
+&lt;img src="img/rstudio-anatomy.png" alt="" width="70%" style="display: block; margin: auto;" /&gt;
 
 ---
 
@@ -255,7 +263,7 @@ Business Analytics applies these ideas to business questions and decisions.
 
 ## The tidyverse package collection
 
-.midi[
+.font90[
 
 During the course we will use the [tidyverse][tidyverse-main-page] which is a collection of R packages designed for data science. All packages share an underlying design philosophy, grammar, and data structures. The main packages are loaded using `library(tidyverse)`. We focus on
 
@@ -279,14 +287,18 @@ button.
 
 ``` r
 library(tidyverse)
-campaign_orders &lt;- readr::read_csv(
-  system.file("extdata", "campaign_orders.csv", package = "ds")
-)
+fn &lt;- system.file("extdata", "campaign_orders.csv", package = "ds")
+campaign_orders &lt;- readr::read_csv(fn)
 glimpse(campaign_orders)
 ```
 
-With a neighbour, explain what one row represents. Which columns would you use
-to compare the campaigns?
+With a neighbour, 
+
+.question[
+- explain what one row represents. 
+- Which columns would you use to compare the campaigns?
+- Can write `readr::read_csv()` without `readr::`? 
+]
 
 ???
 
@@ -579,6 +591,8 @@ class: inverse, middle, center
 
 
 [BSS]: https://bss.au.dk/en/
+[ha-programme]: https://bachelor.au.dk/erhvervsoekonomi-ha
+[bsc-programme]: https://bachelor.au.dk/en/economics-and-business-administration/
 
 [course-notes]: https://bss-bi.github.io/ds/
 [course-help]: https://github.com/bss-osca/tfa/issues
@@ -654,6 +668,7 @@ class: inverse, middle, center
 [ropensci-writexl]: https://docs.ropensci.org/writexl/
 
 [r4ds-intro]: https://r4ds.hadley.nz/intro.html
+[r4ds-intro-video]: https://youtu.be/avN18_Icgi0?si=9vgMWV3uhTTObDaG
 
 [r4ds-pipes]: https://r4ds.had.co.nz/pipes.html
 [r4ds-factors]: https://r4ds.had.co.nz/factors.html
@@ -723,7 +738,7 @@ class: inverse, middle, center
 <script>var slideshow = remark.create({
   "ratio": "16:9",
   "highlightLines": true,
-  "highlightStyle": "solarized-light",
+  "highlightStyle": "monokai",
   "countIncrementalSlides": false
 });
 if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {

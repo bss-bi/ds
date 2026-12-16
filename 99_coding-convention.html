@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2&nbsp; Programming basics – Data Science</title>
+<title>Appendix C — Coding/naming convention – Data Science</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -71,8 +71,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./03.html" rel="next">
-<link href="./01.html" rel="prev">
+<link href="./99_quarto.html" rel="next">
+<link href="./99_help.html" rel="prev">
 <link href="./img/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -126,7 +126,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Programming basics</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./99-r-install.html">Appendices</a></li><li class="breadcrumb-item"><a href="./99_coding-convention.html"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Coding/naming convention</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -169,18 +169,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./02.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Programming basics</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Programming basics</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">References</span></a>
   </div>
@@ -203,6 +191,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Getting help</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./99_coding-convention.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Coding/naming convention</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./99_quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Quarto cheatsheet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./99_learning-goals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Learning goals</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -215,18 +221,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul class="collapse">
-  <li><a href="#sec-basics-lo" id="toc-sec-basics-lo" class="nav-link active" data-scroll-target="#sec-basics-lo"><span class="header-section-number">2.1</span> Learning outcomes</a></li>
-  <li><a href="#sec-intro-todo" id="toc-sec-intro-todo" class="nav-link" data-scroll-target="#sec-intro-todo"><span class="header-section-number">2.2</span> What to do before the lecture</a></li>
-  <li><a href="#sec-intro-ex" id="toc-sec-intro-ex" class="nav-link" data-scroll-target="#sec-intro-ex"><span class="header-section-number">2.3</span> Exercises</a></li>
+  <li><a href="#commenting-your-code" id="toc-commenting-your-code" class="nav-link active" data-scroll-target="#commenting-your-code"><span class="header-section-number">C.1</span> Commenting your code</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./99-r-install.html">Appendices</a></li><li class="breadcrumb-item"><a href="./99_coding-convention.html"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Coding/naming convention</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-mod-basics-a" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Programming basics</span></span></h1>
+<h1 class="title"><span id="sec-coding-convention" class="quarto-section-identifier">Appendix C — Coding/naming convention</span></h1>
 </div>
 
 
@@ -243,39 +247,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="sec-basics-lo" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="sec-basics-lo"><span class="header-section-number">2.1</span> Learning outcomes</h2>
-<p>By the end of this module, you are expected to:</p>
-<ul>
-<li></li>
-</ul>
-<p>This module contributes to the <a href="99_f_learning-goals.qmd#sec-lg-course">course learning goals</a> <a href="99_f_learning-goals.qmd#sec-lg-1">1</a>, <a href="99_f_learning-goals.qmd#sec-lg-4">4</a>, <a href="99_f_learning-goals.qmd#sec-lg-10">10</a> and <a href="99_f_learning-goals.qmd#sec-lg-12">12</a>.</p>
-<!-- SOLO increasing: identify · memorise · name · do simple procedure · collect data · -->
-<!-- enumerate · describe · interpret · formulate · list · paraphrase · combine · do -->
-<!-- algorithms · compare · contrast · explain causes · analyse · relate · derive · -->
-<!-- evaluate · apply · argue · theorise · generalise · hypothesise · solve · reflect -->
-</section>
-<section id="sec-intro-todo" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="sec-intro-todo"><span class="header-section-number">2.2</span> What to do before the lecture</h2>
-<p>Before the lecture, you should do the following:</p>
-<ul>
-<li></li>
-</ul>
-<section id="slides-and-files-needed-for-the-lecture" class="level3" data-number="2.2.1">
-<h3 data-number="2.2.1" class="anchored" data-anchor-id="slides-and-files-needed-for-the-lecture"><span class="header-section-number">2.2.1</span> Slides and files needed for the lecture</h3>
-</section>
-</section>
-<section id="sec-intro-ex" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="sec-intro-ex"><span class="header-section-number">2.3</span> Exercises</h2>
-<p>Exercises to be done after the lecture.</p>
-<ul>
-<li><p>Try to solve the exercises yourself before meeting with your study group in tutorial class. Expand the Hint when you need help.</p></li>
-<li><p>You may download an exercise template using</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"bss-bi/ds"</span>, <span class="at">subdir =</span> <span class="st">"ds-package"</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>ds<span class="sc">::</span><span class="fu">get_exercise</span>(<span class="at">number =</span> <span class="st">"3.4.5"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Alternatively, download the file <a href="downloads/exercise.qmd" download="exercise.qmd">here</a> and save it in your <code>exercises</code> folder. Open the file in RStudio, replace author and add the exercise questions and your answers.</p></li>
-<li><p>Practice using the shortcuts. See <em>Tools &gt; Keyboard Shortcuts Help</em>.</p></li>
-</ul>
+<p>The main reason for using a consistent set of coding conventions is to standardize the structure and coding style of an application so that you and others can easily read and understand the code. Good coding conventions result in precise, readable, and unambiguous source code that is consistent with other language conventions and as intuitive as possible.</p>
+<p>We recommend using <strong>snake_case</strong> for the variables, functions, arguments and derived columns you define in this course. That is, use lower-case letters and separate words with underscores. Follow the <a href="https://style.tidyverse.org/">tidyverse style guide</a> for R code.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>customer_count <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>mean_revenue <span class="ot">&lt;-</span> <span class="dv">1250</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>convert_time <span class="ot">&lt;-</span> <span class="cf">function</span>(time_seconds) {</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  time_seconds <span class="sc">/</span> <span class="dv">60</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use descriptive nouns for variables and verbs for functions. Keep the same name in your code, explanations, hints and solutions.</p>
+<p>Package functions and their arguments must retain their documented spelling. For example, <code>readRDS()</code>, <code>write.xlsx()</code> and the argument <code>na.rm</code> are existing R interfaces. They must be called with those names.</p>
+<section id="commenting-your-code" class="level2" data-number="C.1">
+<h2 data-number="C.1" class="anchored" data-anchor-id="commenting-your-code"><span class="header-section-number">C.1</span> Commenting your code</h2>
+<p>Explain the purpose of your code and any choices that would be difficult for another reader to infer. Document functions using <a href="https://roxygen2.r-lib.org/articles/rd.html">roxygen comments</a>, including their arguments and return value. You can insert a Roxygen skeleton in RStudio by placing the cursur in the function and typing <code>Ctrl + Alt + Shift + R</code> (Windows) or <code>Cmd + Option + Shift + R</code> (Mac).</p>
+<p>Note we use a ‘hash’ (#’) to comment functions:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' Subtract two vectors</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param x First vector.</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param y Vector to be subtracted.</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#' @return The difference.</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">#' @export</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#' @examples</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">#' subtract(x = c(5, 5), y = c(2, 3))</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>subtract <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y) {</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(x <span class="sc">-</span> y)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 
 
 </section>
@@ -759,13 +758,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./01.html" class="pagination-link" aria-label="Introduction to data science and tools">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction to data science and tools</span></span>
+      <a href="./99_help.html" class="pagination-link" aria-label="Getting help">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Getting help</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./03.html" class="pagination-link" aria-label="Programming basics">
-        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Programming basics</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./99_quarto.html" class="pagination-link" aria-label="Quarto cheatsheet">
+        <span class="nav-page-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Quarto cheatsheet</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
