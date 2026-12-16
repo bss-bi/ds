@@ -12,9 +12,9 @@ source("setup.R")
 ```{r}
 #| include: false
 file_name <- "01.qmd"
-module_number_prefix <- str_split_fixed(file_name, "-", 2)[1]
-module_number <- as.numeric(module_number_prefix)
-module_name <- str_split_fixed(file_name, "-", 2)[2]
+# module_number_prefix <- str_split_fixed(file_name, "-", 2)[1]
+# module_number <- as.numeric(module_number_prefix)
+# module_name <- str_split_fixed(file_name, "-", 2)[2]
 ```
 
 
@@ -27,11 +27,9 @@ By the end of this module, you should be able to:
 * Understand how to use AI and how to not use AI in this course.
 * Installed and tested R, RStudio and Quarto on your laptop.
 * Installed some packages on your laptop.
+* Understand what reproducible research and reproducible code is.
 
-
-This module contributes to the [course learning goals](99_f_learning-goals.qmd#sec-lg-course) [4](99_f_learning-goals.qmd#sec-lg-4) and [12](99_f_learning-goals.qmd#sec-lg-12).
-
-This module contributes to the [course learning goals](99_f_learning-goals.qmd#sec-lg-course) [1](99_f_learning-goals.qmd#sec-lg-1), [4](99_f_learning-goals.qmd#sec-lg-4), [10](99_f_learning-goals.qmd#sec-lg-10) and [12](99_f_learning-goals.qmd#sec-lg-12).
+This module contributes to the [course learning goals](99_learning-goals.qmd#sec-lg-course) 1, 4, 10 and 12.
 
 <!-- SOLO increasing: identify · memorise · name · do simple procedure · collect data · -->
 <!-- enumerate · describe · interpret · formulate · list · paraphrase · combine · do -->
@@ -45,20 +43,21 @@ Before the lecture, you should do the following:
 
 - As a prerequisite for this course you need some basic knowledge about what a computer is. Have a look at these [slides](https://www.cs.princeton.edu/courses/archive/fall11/cos109/02inside.pdf) OR this [video](https://youtu.be/p3q5zWCw8J4).
 
-- Understand what Data Science (DS) is and how it relates to Business Analytics (BA). Read @sec-intro-ds-ba.
+- Understand what Data Science (DS) is and how it relates to Business Analytics (BA). Read @sec-intro-ds-ba. You may also see this [video][r4ds-intro-video] for a short introduction.
 
 - Identify how to use generative AI (and how not to use it) in this course. Read @sec-intro-ai.
 
 - Setup R, RStudio and Quarto on your laptop and install the necessary packages. Follow the instructions in module @sec-apdx-r-install.
-
-- Open RStudio and create an R project `ds` for the course where you can store your work. 
-  - Open RStudio and do *File > New Project > New Directory > New Project*. In the dialog box, enter `ds` as the directory name and select a location (e.g. `~/ds/`) on your laptop (do not use network folders such as OneDrive). Click `Create Project`.
-  - Create two subfolders `exercises` and `lectures` inside you project.
   
 - Understand what reproducible research and reproducible code is. Read @sec-intro-reproducible.
   
 
 ### Slides and files needed for the lecture
+
+First, open RStudio and create an R project `ds` for the course where you can store your work. 
+  
+- Open RStudio and do *File > New Project > New Directory > New Project*. In the dialog box, enter `ds` as the directory name and select a location (e.g. `~/ds/`) on your laptop (do not use network folders such as OneDrive). Click `Create Project`.
+- Create two subfolders `exercises` and `lectures` inside you project.
 
 {{< include _lecture-files.qmd >}}
  
@@ -185,7 +184,7 @@ Some developers have created tools to enable others to write better literate pro
 
 Quarto documents are reproducible. Anybody who works with data has at some point heard a colleague say ‘Well, it works on my computer’, expressing dismay at the fact that you cannot reproduce their results. Ultimately, reproducible means that the results can be reproduced given access to the original data, software, and code. In practice it may be hard to make your project totally reproducible. For instance, people may be using a different operating system, other versions of the software, etc. That is, there are different levels of reproducibility. Your are going to solve the exercises and the exam with Quarto. 
 
-An introduction to Quarto is given in Chapter [28][quarto-intro] in the data science book. Read Sections 28.1 to 28.5 before the lecture.
+An introduction to Quarto is given in Chapter [28][quarto-intro] in the data science book. Read Sections 28.1 to 28.5 before the lecture. See also the [Quarto appendix](99_quarto.qmd).
 
 
 ## Exercises {#sec-intro-ex}
@@ -203,6 +202,14 @@ The online course notes can be annotated using [hypothes.is]. You can create bot
    3) Select some text and try to annotate it using both a private and public annotation (you may delete it again afterwards).
    4) Go to the [slides for this module](https://bss-osca.github.io/tfa/slides/01_intro-slides.html#9) and try to annotate the page with a private comment.
 
+
+### Exercise - Working in groups {#sec-intro-ex-groups}
+
+After working with the exercises on your own (in your own `ds` project folder), you should discuss your solutions with your study group. Here it is a good idea to agree on a set of group rules. Discuss the following in your group:
+
+1. Agree on a [coding convention](99_coding-convention.html). 
+2. Setup rules on when to meet and how you will organize the work. 
+3. Agree on a common place to share code. Here we suggest to use a cloud storage services such as Dropbox, OneDrive or Google Drive where you can copy your code files from your own project folder. 
 
 
 

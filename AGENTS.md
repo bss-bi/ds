@@ -9,6 +9,10 @@ Files may contain instructions using [AI ... ] syntax.
 
 - Format code using tidyverse style.
 - Use snake_case.
+- Use `here` package to locate files.
+- Read datasets from the local `ds` package. 
+- Explain the purpose of your code and any choices that would be difficult for 
+  another reader to infer. Document functions using roxygen2. 
 
 ## Quarto
 
@@ -88,11 +92,9 @@ Run commands from the repository root unless stated otherwise.
 
 ## Lecture slides
 
-- Use `slides/setup.Rmd` for shared slide helpers and `slides/slides.css` for
+- Use `slides/setup.R` for shared slide helpers and `slides/slides.css` for
   styling. 
 - Read shared link definitions directly from `book/_links.md`;
-- Use `here` package to locate files.
-- Read datasets from the local `ds` package. 
 - `Rscript scripts/render-slides.R` installs the local package and renders the
   decks and index. `Rscript scripts/render-book.R` builds both book and slides.
 - Do not spend time checking slide layout, taking screenshots or doing visual

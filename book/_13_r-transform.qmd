@@ -803,7 +803,7 @@ babynames |>
 lines <- read_lines("test.txt", n_max = 3)
 cat(lines, sep = "\n")
 dat <- read_csv("test.txt") |>
-  snake_case_columns()
+  ds::snake_case_columns()
 write_csv(dat, "profit_char.csv")
 skim(dat)
 
@@ -827,7 +827,7 @@ skim(dat)
 # make messy
 set.seed(42)
 dat <- read_csv("test.txt") |>
-  snake_case_columns()
+  ds::snake_case_columns()
 idx <- sample(1:nrow(dat), round(runif(1)*500), replace = F)
 dat$quarter[idx] <- str_replace(dat$quarter[idx], "Q", "")
 idx <- sample(1:nrow(dat), round(runif(1)*500), replace = F)
@@ -861,7 +861,7 @@ Consider the dataset profit containing quarterly financial records for each cost
 library(skimr)
 path <- system.file("extdata/profit_raw.csv", package = "ds")
 profit <- read_csv(path) |>
-  snake_case_columns()
+  ds::snake_case_columns()
 skim(profit)
 ```
 
@@ -965,7 +965,7 @@ profit <- profit |>
 ```{r}
 #| message: false
 profit <- read_csv(path) |>
-  snake_case_columns()
+  ds::snake_case_columns()
 profit <- profit |>
   mutate(across(revenue:profit, ~str_replace_all(.x, c("unknown" = "?", "Unknown" = "?")) )) |>
   mutate(across(revenue:profit, ~na_if(.x, "?") )) |>
@@ -977,7 +977,7 @@ profit
 ```{r}
 #| eval: false
 profit <- read_csv(path) |>
-  snake_case_columns() |>
+  ds::snake_case_columns() |>
   mutate(across(___:___, ~str_replace_all(.x, c("unknown" = "?", "Unknown" = "?")) )) |>
   mutate(across(___:___, ~na_if(.x, "?") )) |>
   mutate(across(___:___, ~str_remove(.x, fixed("$ ")) |> as.numeric() ))
@@ -991,7 +991,7 @@ profit
 ```{r}
 #| message: false
 profit <- read_csv(path) |>
-  snake_case_columns() |>
+  ds::snake_case_columns() |>
   mutate(quarter = str_remove(quarter, "q") |> str_remove("Q") |> as.numeric()) |>
   mutate(across(revenue:profit, ~str_replace_all(.x, c("unknown" = "?", "Unknown" = "?")) )) |>
   mutate(across(revenue:profit, ~na_if(.x, "?") )) |>
@@ -2037,7 +2037,7 @@ You can read the dataset file into the dataset `dat` using
 ```{r}
 library(tidyverse)
 dat <- read_csv(system.file("extdata/elections.csv", package = "ds")) |>
-  snake_case_columns()
+  ds::snake_case_columns()
 ```
 
 Use the *dplyr* package in _tidyverse_ to calculate relevant summary tables (data frames) and answer the following questions.

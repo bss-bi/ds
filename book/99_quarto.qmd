@@ -1,0 +1,72 @@
+# Quarto cheatsheet {#sec-apdx-quarto}
+
+Put this header at the top of your `.qmd` file. Use spaces for indentation.
+
+```yaml
+---
+title: "Campaign analysis"
+author: "Your name"
+format:
+  html:
+    toc: true
+    embed-resources: true
+execute:
+  echo: true
+  message: false
+---
+```
+
+`toc` adds a table of contents. `embed-resources` bundles supporting files
+into the HTML. Settings under `execute` are defaults for all chunks in the
+document.
+
+Use a chunk to run several lines of R. Put local options on `#|` lines at the
+start of the chunk. A local option overrides the default for that chunk.
+
+````markdown
+```{{r}}
+#| label: order-difference
+#| echo: false
+actual_orders <- 110
+target_orders <- 100
+actual_orders - target_orders
+```
+````
+
+Use inline R to insert a value into a sentence. Define any variables in an
+earlier chunk.
+
+```markdown
+We received `{{r}} actual_orders - target_orders` more orders than our target.
+```
+
+The rendered sentence reads “We received 10 more
+orders than our target.”
+
+**How to render your document**
+
+Click *Render* in RStudio to use the format in the YAML. To choose a format from
+the R Console, use `quarto::quarto_render()` with your file's path.
+
+```r
+quarto::quarto_render("lectures/01.qmd", output_format = "html") # HTML
+quarto::quarto_render("lectures/01.qmd", output_format = "docx") # Word
+quarto::quarto_render("lectures/01.qmd", output_format = "pdf")  # PDF
+```
+
+For Word or PDF from the *Render* button, replace the `format` block with
+`format: docx` or `format: pdf`. PDF rendering with `pdf` requires a TeX
+installation. You can install TinyTeX by running `quarto install tinytex` in
+the terminal. See [Quarto PDF basics](https://quarto.org/docs/output-formats/pdf-basics.html).
+
+**Common R chunk options**
+
+| Option | Effect |
+|---|---|
+| `eval: false` | Skips running the code. Handy for unfinished chunks. |
+| `echo: false` | Hides the code in the report. The output can still appear. |
+| `include: false` | Hides the code and all its output. The code still runs if evaluation is enabled. |
+| `message: false` | Hides messages, such as package startup messages. |
+| `warning: false` | Hides warnings in the report. |
+
+See the [Quarto reference for R chunk options](https://quarto.org/docs/reference/cells/cells-knitr.html).

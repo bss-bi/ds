@@ -783,7 +783,7 @@ Consider the dataset profit (provided by the ds package) containing quarterly fi
 ```{r}
 library(ds)
 profit <- read_csv(system.file("extdata", "profit.csv", package = "ds")) |>
-  snake_case_columns()
+  ds::snake_case_columns()
 library(skimr)
 glimpse(profit)
 skim(profit)
@@ -2095,7 +2095,7 @@ Answer this assignment using the *ggplot2* package in *tidyverse* (you might nee
 ```{r}
 library(tidyverse)
 dat <- read_csv(system.file("extdata/elections.csv", package = "ds")) |>
-  snake_case_columns()
+  ds::snake_case_columns()
 ```
 
 

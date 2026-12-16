@@ -8,13 +8,13 @@ author: "Lars Relund Nielsen, Lau Abild Holgersen and <br/>Benjamin Dybro Lienga
 #   - "Benjamin Dybro Liengaard"
 output:
   xaringan::moon_reader:
-    css: "slides.css"
+    css: [default, metropolis, metropolis-fonts, style.css]
     chakra: "assets/remark.min.js"
     lib_dir: libs
     nature:
       ratio: "16:9"
       highlightLines: true
-      highlightStyle: solarized-light
+      highlightStyle: monokai # default # github,  , , , 
       countIncrementalSlides: false
 editor_options:
   chunk_output_type: console
@@ -28,8 +28,10 @@ here::i_am("slides/01-slides.Rmd")
 
 ```{r}
 #| label: shared_setup
-#| child: !expr here::here("slides", "setup.Rmd")
 #| include: false
+source(here::here("slides", "setup.R"), local = TRUE)
+# To preview slides (current active file)
+# xaringan::inf_mr(cast_from = ".", quiet = T)
 ```
 
 layout: true
@@ -49,8 +51,9 @@ By the end of this module, you should be able to:
 - Understand the course structure and how to use the course book.
 - Explain what Data Science is and how it relates to Business Analytics.
 - Explain how to use AI to support learning within the course rules.
-- Install and test R, RStudio and Quarto on your laptop.
+- Test R, RStudio and Quarto on your laptop.
 - Install the `ds` course package and its dependencies.
+- Do a reproducible analysis in Quarto.
 
 <!-- SOLO increasing: identify · memorise · name · do simple procedure · collect data · -->
 <!-- enumerate · describe · interpret · formulate · list · paraphrase · combine · do -->
@@ -80,10 +83,11 @@ countdown(minutes = 2, bottom = "40px")
 
 ???
 
-Success means more orders next month. Two useful questions are how many emails
-each campaign delivered and how many recipients placed an order. Together
+- Success is to get more orders next month. An objective could be to maximise the number of orders (absolute or relative), or to maximise the order rate (orders per email sent).
+- Two useful questions are how many emails each campaign delivered and how many recipients placed an order. Together
 these give an order rate, which lets us compare campaigns that may have reached
-different numbers of people. If next month's audience is a different size or
+different numbers of people. 
+- If next month's audience is a different size or
 mix, ask who will receive each campaign before predicting total orders.
 
 ---
@@ -173,8 +177,8 @@ specific dates and locations.
 ???
 
 Open the course book and demonstrate how students can find notes, slides and
-exercise templates. Show how to make a private annotation. The Lecture link in the
-footer returns to this lecture's book page.
+exercise templates. Show how to make a private annotation. The “Slides for
+Lecture L1” footer link opens this lecture's page in the course book.
 
 The slides are adapted from Lars Relund Nielsen's Tools for Analytics course.
 The book introduction contains the acknowledgements and content license.
@@ -219,7 +223,7 @@ students to discuss alternative solutions, rather than only sharing answers.
 
 ## Let us open RStudio
 
-```{r echo=FALSE, out.width="76%", fig.align="center"}
+```{r echo=FALSE, out.width="70%", fig.align="center"}
 knitr::include_graphics(slide_image_path("rstudio-anatomy.png"))
 ```
 
@@ -260,7 +264,7 @@ Business Analytics applies these ideas to business questions and decisions.
 
 ## The tidyverse package collection
 
-.midi[
+.font90[
 
 During the course we will use the [tidyverse][tidyverse-main-page] which is a collection of R packages designed for data science. All packages share an underlying design philosophy, grammar, and data structures. The main packages are loaded using `library(tidyverse)`. We focus on
 
@@ -285,14 +289,18 @@ button.
 #| label: campaign_import
 #| eval: false
 library(tidyverse)
-campaign_orders <- readr::read_csv(
-  system.file("extdata", "campaign_orders.csv", package = "ds")
-)
+fn <- system.file("extdata", "campaign_orders.csv", package = "ds")
+campaign_orders <- readr::read_csv(fn)
 glimpse(campaign_orders)
 ```
 
-With a neighbour, explain what one row represents. Which columns would you use
-to compare the campaigns?
+With a neighbour, 
+
+.question[
+- explain what one row represents. 
+- Which columns would you use to compare the campaigns?
+- Can write `readr::read_csv()` without `readr::`? 
+]
 
 ???
 

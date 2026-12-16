@@ -10,9 +10,9 @@
   content: "L";
 }
 
-/* Appendix letters in the menu are not lecture numbers. */
-#quarto-sidebar a[href*="99-"] .chapter-number::before,
-#quarto-sidebar a[href*="99_"] .chapter-number::before {
+/* Show appendix letters without a lecture prefix in navigation. */
+:is(#quarto-sidebar, .quarto-page-breadcrumbs)
+  :is(a[href*="99-"], a[href*="99_"]) .chapter-number::before {
   content: none;
 }
 

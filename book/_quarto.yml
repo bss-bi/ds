@@ -19,18 +19,15 @@ book:
   chapters:
     - index.qmd
     - 01.qmd
-    - 02.qmd
-    - 03.qmd
+    # - 02.qmd
+    # - 03.qmd
     - references.qmd
   appendices:
     - 99-r-install.qmd
-    # - 99_a_groups.qmd
-    # - 99_b_annotate.qmd
     - 99_help.qmd
-    # - 99_d_coding-convention.qmd
-    # - 99_f_learning-goals.qmd
-    # - 99_g_business-analytics.qmd
-    # - 99_h_colophon.qmd
+    - 99_coding-convention.qmd
+    - 99_quarto.qmd
+    - 99_learning-goals.qmd
 bibliography: book.bib
 link-citations: true
 

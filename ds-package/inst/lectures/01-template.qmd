@@ -19,7 +19,7 @@ to create an HTML document. Run code interactively while working; change
 -->
 
 
-## Your turn - What would you ask the shop?
+# Your turn - What would you ask the shop?
 
 An online shop tried two email campaigns, A and B. The manager asks:
 
@@ -47,14 +47,18 @@ button.
 #| eval: false
 #| label: campaign_import
 library(tidyverse)
-campaign_orders <- readr::read_csv(
-  system.file("extdata", "campaign_orders.csv", package = "ds")
-)
+fn <- system.file("extdata", "campaign_orders.csv", package = "ds")
+campaign_orders <- readr::read_csv(fn)
 glimpse(campaign_orders)
 ```
 
-With a neighbour, explain what one row represents. Which columns would you use
-to compare the campaigns?
+With a neighbour, 
+
+
+- explain what one row represents. 
+- Which columns would you use to compare the campaigns?
+- Can write `readr::read_csv()` without `readr::`? 
+
 
 
 

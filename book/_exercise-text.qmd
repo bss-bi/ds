@@ -1,11 +1,11 @@
 Exercises to be done after the lecture. 
 
-- Try to solve the exercises yourself before meeting with your study group in tutorial class. Expand the Hint when you need help. 
+- Try to solve the exercises yourself before meeting with your study group in tutorial class. 
 
-- You may download an exercise template using 
+- You may download an exercise template, e.g. if consider exercise 3.4.5:
 
    ```r
-   remotes::install_github("bss-bi/ds", subdir = "ds-package")
+   remotes::install_github("bss-bi/ds", subdir = "ds-package")  # so always have the latest version of the package
    ds::get_exercise(number = "3.4.5")
    ```
    

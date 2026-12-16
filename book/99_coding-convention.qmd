@@ -1,0 +1,50 @@
+# Coding/naming convention {#sec-coding-convention}
+
+```{r}
+#| include: false
+source("setup.R")
+```
+
+The main reason for using a consistent set of coding conventions is to standardize the structure and coding style of an application so that you and others can easily read and understand the code. Good coding conventions result in precise, readable, and unambiguous source code that is consistent with other language conventions and as intuitive as possible.
+
+We recommend using **snake_case** for the variables, functions, arguments and derived columns you define in this course. That is, use lower-case letters and separate words with underscores. Follow the [tidyverse style guide](https://style.tidyverse.org/) for R code.
+
+```r
+customer_count <- 20
+mean_revenue <- 1250
+convert_time <- function(time_seconds) {
+  time_seconds / 60
+}
+```
+
+Use descriptive nouns for variables and verbs for functions. Keep the same name in your code, explanations, hints and solutions.
+
+Package functions and their arguments must retain their documented spelling. For example, `readRDS()`, `write.xlsx()` and the argument `na.rm` are existing R interfaces. They must be called with those names.
+
+## Commenting your code
+
+Explain the purpose of your code and any choices that would be difficult for another reader to infer. Document functions using [roxygen comments](https://roxygen2.r-lib.org/articles/rd.html), including their arguments and return value. You can insert a Roxygen skeleton in RStudio by placing the cursur in the function and typing `Ctrl + Alt + Shift + R` (Windows) or `Cmd + Option + Shift + R` (Mac).
+
+Note we use a 'hash' (#') to comment functions:
+```{r}
+#| eval: false
+#' Subtract two vectors
+#'
+#' @param x First vector.
+#' @param y Vector to be subtracted.
+#'
+#' @return The difference.
+#' @export
+#'
+#' @examples
+#' subtract(x = c(5, 5), y = c(2, 3))
+subtract <- function(x, y) {
+  return(x - y)
+}
+```
+
+
+
+
+
+{{< include _links.md >}}

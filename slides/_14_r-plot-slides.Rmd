@@ -18,10 +18,13 @@ editor_options:
 ```{r}
 #| label: project_root
 #| include: false
-here::i_am("slides/14_r-plot-slides.Rmd")
+here::i_am("slides/_14_r-plot-slides.Rmd")
 ```
 
-```{r, child = here::here("slides", "setup.Rmd"), echo=FALSE}
+```{r}
+#| label: shared_setup
+#| include: false
+source(here::here("slides", "setup.R"), local = TRUE)
 ```
 
 

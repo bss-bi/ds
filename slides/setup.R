@@ -1,5 +1,4 @@
-```{r setup, include=FALSE}
-here::i_am("slides/setup.Rmd")
+here::i_am("slides/setup.R")
 source(here::here("scripts", "prepare-slide-assets.R"), local = TRUE)
 slide_render_dir <- knitr::opts_knit$get("output.dir")
 if (is.null(slide_render_dir)) slide_render_dir <- getwd()
@@ -42,10 +41,34 @@ conflict_prefer("select", "dplyr", quiet = TRUE)
 conflict_prefer("lag", "dplyr", quiet = TRUE)
 options(dplyr.summarise.inform = FALSE, readr.show_col_types = FALSE)
 
+# Register the clipboard assets in the HTML head from this hidden setup.
+copy_icon <- tags$svg(
+  width = "20",
+  height = "20",
+  viewBox = "0 0 24 24",
+  `aria-hidden` = "true",
+  tags$rect(width = "24", height = "24", rx = "4", fill = "#23373b"),
+  tags$g(
+    fill = "none",
+    stroke = "#fff",
+    `stroke-width` = "1.5",
+    `stroke-linejoin` = "round",
+    tags$rect(x = "9", y = "8", width = "9", height = "11", rx = "1"),
+    tags$path(d = "M 6 15 V 6 A 1 1 0 0 1 7 5 H 14")
+  )
+)
+clipboard <- xaringanExtra::use_clipboard(button_text = as.character(copy_icon))
+knitr::knit_meta_add(htmltools::findDependencies(clipboard))
+
 add_footer <- function(lecture_file) {
+  deck_file <- basename(knitr::current_input())
+  lecture_number <- as.integer(sub("^_?([0-9]+).*", "\\1", deck_file))
   lecture_page <- sub("\\.qmd$", ".html", lecture_file)
   tags$div(class = "my-footer", tags$span(
-    tags$a(href = paste0("../", lecture_page), target = "_blank", "Lecture")
+    tags$a(
+      href = paste0("https://bss-bi.github.io/ds/", lecture_page),
+      target = "_blank",
+      paste0("Slides for Lecture L", lecture_number)
+    )
   ))
 }
-```

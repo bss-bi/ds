@@ -2,3 +2,4 @@
 
 export(get_exercise)
 export(get_lecture)
+export(snake_case_columns)

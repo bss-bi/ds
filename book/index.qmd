@@ -5,7 +5,7 @@
 source("setup.R")
 ```
 
-This site contains course notes for the course "Data Science" held at [Aarhus BSS][BSS]. The course is an introductory course at the [HA and BSc bachelor programme][bsc-programme] and intended to give knowledge about data science. The notes contain a set of teaching modules with exercises. Expect the notes to be updated when the course runs. The date listed above is the last time the notes was updated. A set of [slides][slides] are also available.
+This site contains the notes for the introductory Data Science course at [Aarhus BSS][BSS] for students in the [HA][ha-programme] and [BSc][bsc-programme] programmes. The notes contain teaching modules with exercises and are updated during the course. The date above shows when the notes were last updated. [Lecture slides][slides] are also available.
 
 The purpose of the course is to provide students with a practical foundation in the data science process as applied to business problems. The course introduces the main stages of working with data, from defining goals and identifying relevant data sources to acquiring, organising, transforming, and exploring data, and communicating results to relevant stakeholders. Particular emphasis is placed on developing students' ability to use programming and data-handling tools to turn raw data into a form that supports analysis and decision making.
 
@@ -30,7 +30,7 @@ The curriculum is organized in lectures and exercises. Below you will find a lis
 Some of the materials in these notes are taken from various places
 
 * The bookdown skeleton and some notes are based on the [TFA][tfa] course.
-* Some parts in Module @sec-mod-intro are inspired by [Chapter 1](https://r4ds.had.co.nz/introduction.html) in @r4ds.
+<!-- * Some parts in Module @sec-mod-intro are inspired by [Chapter 1](https://r4ds.had.co.nz/introduction.html) in @r4ds. -->
 <!-- * Module @sec-mod-r-install is inspired by [Chapter 1](https://stat545.com/block000_r-rstudio-install.html) in @stat545. -->
 <!-- * Module @sec-mod-r-workflow is using some text and images from [Chapter 1](https://moderndive.netlify.app/1-getting-started.html) in @moderndrive and [Chapter 2](https://stat545.com/block002_hello-r-workspace-wd-project.html) in @stat545. A few exercises are inspired by [Chapter 2](https://rafalab.github.io/dsbook/r-basics.html) in @dsbook. -->
 <!-- * Exercise @sec-ex-gapminder1 is a revision of Chapters 6-7 in @stat545. -->

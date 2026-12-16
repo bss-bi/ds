@@ -10,7 +10,7 @@ execute:
 ---
 
 
-## Your turn - What would you ask the shop?
+# Your turn - What would you ask the shop?
 
 An online shop tried two email campaigns, A and B. The manager asks:
 
@@ -30,10 +30,11 @@ Add you answers to your lecture file.
 ### Guiding solution
 
 
-Success means more orders next month. Two useful questions are how many emails
-each campaign delivered and how many recipients placed an order. Together
+- Success is to get more orders next month. An objective could be to maximise the number of orders (absolute or relative), or to maximise the order rate (orders per email sent).
+- Two useful questions are how many emails each campaign delivered and how many recipients placed an order. Together
 these give an order rate, which lets us compare campaigns that may have reached
-different numbers of people. If next month's audience is a different size or
+different numbers of people. 
+- If next month's audience is a different size or
 mix, ask who will receive each campaign before predicting total orders.
 
 
@@ -48,14 +49,18 @@ button.
 #| eval: false
 #| label: campaign_import
 library(tidyverse)
-campaign_orders <- readr::read_csv(
-  system.file("extdata", "campaign_orders.csv", package = "ds")
-)
+fn <- system.file("extdata", "campaign_orders.csv", package = "ds")
+campaign_orders <- readr::read_csv(fn)
 glimpse(campaign_orders)
 ```
 
-With a neighbour, explain what one row represents. Which columns would you use
-to compare the campaigns?
+With a neighbour, 
+
+
+- explain what one row represents. 
+- Which columns would you use to compare the campaigns?
+- Can write `readr::read_csv()` without `readr::`? 
+
 
 
 ### Guiding solution

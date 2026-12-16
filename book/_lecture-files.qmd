@@ -1,9 +1,9 @@
-To get started with this lecture, you will need to download the lecture template file. From the RStudio run:
+For this lecture, you will need to download the lecture template file. From the RStudio run:
 
 
 ```r
-# Run install.packages("remotes") if remotes is not installed.
-remotes::install_github("bss-bi/ds", subdir = "ds-package")
+# install.packages("remotes")  # run this if remotes is not installed.
+remotes::install_github("bss-bi/ds", subdir = "ds-package") # so you have the latest version of the ds package
 ds::get_lecture({{< meta lecture-number >}})
 ```
 

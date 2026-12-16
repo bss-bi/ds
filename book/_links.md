@@ -1,4 +1,6 @@
 [BSS]: https://bss.au.dk/en/
+[ha-programme]: https://bachelor.au.dk/erhvervsoekonomi-ha
+[bsc-programme]: https://bachelor.au.dk/en/economics-and-business-administration/
 
 [course-notes]: https://bss-bi.github.io/ds/
 [course-help]: https://github.com/bss-osca/tfa/issues
@@ -74,6 +76,7 @@
 [ropensci-writexl]: https://docs.ropensci.org/writexl/
 
 [r4ds-intro]: https://r4ds.hadley.nz/intro.html
+[r4ds-intro-video]: https://youtu.be/avN18_Icgi0?si=9vgMWV3uhTTObDaG
 
 [r4ds-pipes]: https://r4ds.had.co.nz/pipes.html
 [r4ds-factors]: https://r4ds.had.co.nz/factors.html

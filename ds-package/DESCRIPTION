@@ -16,6 +16,7 @@ Imports:
     readr,
     readxl,
     rmarkdown,
+    stringr,
     tidyverse
 Config/roxygen2/markdown: TRUE
 Config/roxygen2/version: 8.1.2

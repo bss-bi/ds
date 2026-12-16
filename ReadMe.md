@@ -40,7 +40,7 @@ quarto::quarto_preview_stop()
 # Build the complete book
 quarto::quarto_render("book", output_format = "html")
 
-# To preview slide (current active file)
+# To preview slides (current active file)
 xaringan::inf_mr(cast_from = ".", quiet = T)
 ```
 
