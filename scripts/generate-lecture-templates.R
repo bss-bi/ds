@@ -20,7 +20,7 @@ legacy_template_marker <- "<!-- Generated from slides by scripts/generate-lectur
 #' @return Full paths in lecture order.
 lecture_deck_sources <- function(root) {
   sources <- c(
-    list.files(file.path(root, "book", "slides"), "^[0-9]{2}([_-].+)?-slides\\.qmd$",
+    list.files(file.path(root, "book", "slides"), "^[0-9]{2}-slides-(uk|dk)\\.qmd$",
                full.names = TRUE),
     list.files(file.path(root, "slides"), "^[0-9]{2}([_-].+)?-slides\\.Rmd$",
                full.names = TRUE)
@@ -122,7 +122,7 @@ split_reveal_slides <- function(lines, project_options = list()) {
   options <- modifyList(project_options, options)
   level <- if (is.null(options$`slide-level`)) 2L else options$`slide-level`
   number <- if (is.null(header$title) || identical(options$`title-slide`, FALSE)) 0L else 1L
-  heading_pattern <- paste0("^", strrep("#", level), "[[:space:]]+")
+  heading_pattern <- paste0("^#{1,", level, "}[[:space:]]+")
   slides <- list()
   current <- NULL
   fence <- NULL
@@ -563,8 +563,12 @@ convert_presenter_slide <- function(slide, source, root) {
   # can distinguish its closing marker from the preview's closing marker.
   fence_lengths <- attr(regexpr("^:{3,}", trimws(preview)), "match.length")
   fence <- strrep(":", max(c(3L, fence_lengths)) + 1L)
-  note_heading <- paste0(strrep("#", min(level + 1L, 6L)),
-                         " Guiding solution and presenter notes")
+  label <- if (endsWith(source, "-dk.qmd")) {
+    "Vejledende løsning og undervisernoter"
+  } else {
+    "Guiding solution and presenter notes"
+  }
+  note_heading <- paste(strrep("#", min(level + 1L, 6L)), label)
   content <- c(heading, "", paste0(fence, " {.slide-preview}"), "",
                preview, "", fence, "", note_heading, "",
                convert_lecture_slide(slide$notes, source, root, keep_eval = TRUE,
@@ -606,12 +610,19 @@ lecture_document_header <- function(target) {
   number <- as.integer(substr(basename(target), 1L, 2L))
   # Recognise the previous generated header so migration can safely remove it.
   legacy_solution <- endsWith(target, "-slides-solution.qmd")
-  presenter_notes <- endsWith(target, "-slides-notes.qmd")
+  presenter_notes <- grepl("-slides-notes(-(uk|dk))?[.]qmd$", target)
   student_template <- !legacy_solution && !presenter_notes
   title <- paste0('title: "Lecture ', number,
                   if (legacy_solution) " - Guiding solutions",
                   if (presenter_notes) " - Presenter notes", '"')
-  c("---", title, if (student_template) 'author: "Your name"',
+  language <- NULL
+  if (endsWith(target, "-dk.qmd")) {
+    title <- sprintf('title: "Forelæsning %d - Undervisernoter"', number)
+    language <- "lang: da"
+  } else if (endsWith(target, "-uk.qmd")) {
+    language <- "lang: en-GB"
+  }
+  c("---", title, language, if (student_template) 'author: "Your name"',
     "format:", "  html:", if (presenter_notes) "    toc: false" else "    toc: true",
     "    toc-depth: 2", "    embed-resources: true",
     "execute:", if (student_template) "  echo: true", "  eval: false", "---", "")
@@ -629,7 +640,7 @@ is_generated_lecture_document <- function(content, target) {
   header <- lecture_document_header(target)
   # Recognise older presenter notes with the table of contents enabled.
   previous_header <- header
-  if (endsWith(target, "-slides-notes.qmd")) {
+  if (grepl("-slides-notes(-(uk|dk))?[.]qmd$", target)) {
     previous_header[previous_header == "    toc: false"] <- "    toc: true"
   }
   legacy_template_marker %in% content ||
@@ -684,7 +695,7 @@ prepare_presenter_notes_project <- function(root) {
     "project:",
     "  type: default",
     "  render:",
-    '    - "*-slides-notes.qmd"',
+    '    - "*-slides-notes*.qmd"',
     "format:",
     "  html:",
     "    css: slides-notes.css"
@@ -713,6 +724,7 @@ generate_lecture_templates <- function(root = here::here()) {
   notes_dir <- prepare_presenter_notes_project(root)
   lectures <- list()
   presenter_notes <- list()
+  counts <- list()
   # Group extracted content by lecture number, even when a lecture has decks
   # with additional filename qualifiers.
   for (source in sources) {
@@ -727,9 +739,18 @@ generate_lecture_templates <- function(root = here::here()) {
     } else {
       blocks <- split_lecture_slides(lines)
     }
-    for (block in blocks) {
+    # Keep one shared exercise file. Prefer English when both decks exist.
+    suffix <- if (is_reveal) sub("^[0-9]{2}-slides", "", tools::file_path_sans_ext(basename(source))) else ""
+    key <- paste0(number, "-slides-notes", suffix)
+    if (is_reveal) {
+      counts[[number]] <- c(counts[[number]], length(blocks))
+    }
+    duplicate_tasks <- suffix == "-dk" &&
+      file.exists(sub("-dk[.]qmd$", "-uk.qmd", source))
+    tasks <- if (duplicate_tasks) list() else blocks
+    for (block in tasks) {
       heading <- first_slide_heading(block$body)
-      if (!grepl("^#{1,6}[[:space:]]+Your turn\\b", heading, ignore.case = TRUE)) next
+      if (!grepl("^#{1,6}[[:space:]]+(Your turn|Din tur)\\b", heading, ignore.case = TRUE)) next
       task <- convert_lecture_slide(block$body, source, root)
       lectures[[number]] <- c(lectures[[number]], task, "")
       # Report incomplete teaching material without preventing students from
@@ -741,10 +762,19 @@ generate_lecture_templates <- function(root = here::here()) {
     }
     # Notes are selected independently of student tasks, so an ordinary slide
     # with presenter notes is included even without a Your turn heading.
-    notes <- if (is_reveal) Filter(function(block) any(nzchar(trimws(block$notes))), blocks) else presenter_note_slides(lines)
+    notes <- if (is_reveal) {
+      Filter(function(block) any(nzchar(trimws(block$notes))), blocks)
+    } else {
+      presenter_note_slides(lines)
+    }
     for (slide in notes) {
-      presenter_notes[[number]] <- c(presenter_notes[[number]],
+      presenter_notes[[key]] <- c(presenter_notes[[key]],
         convert_presenter_slide(slide, source, root))
+    }
+  }
+  for (number in names(counts)) {
+    if (length(unique(counts[[number]])) > 1L) {
+      warning("Different slide counts across languages for lecture ", number)
     }
   }
   generated <- character()
@@ -760,26 +790,27 @@ generate_lecture_templates <- function(root = here::here()) {
       "-->", "",
       lectures[[number]])
     target <- file.path(output_dir, paste0(number, "-template.qmd"))
-    write_lecture_document(content, target, root)
+    last_line <- max(which(nzchar(trimws(content))))
+    write_lecture_document(content[seq_len(last_line)], target, root)
     generated <- c(generated, target)
   }
-  for (number in names(presenter_notes)) {
-    target <- file.path(notes_dir, paste0(number, "-slides-notes.qmd"))
-    write_lecture_document(presenter_notes[[number]], target, root)
+  for (key in names(presenter_notes)) {
+    target <- file.path(notes_dir, paste0(key, ".qmd"))
+    write_lecture_document(presenter_notes[[key]], target, root)
     generated_notes <- c(generated_notes, target)
   }
   existing <- c(
     list.files(output_dir, "^[0-9]{2}-template\\.qmd$", full.names = TRUE),
-    list.files(notes_dir, "^[0-9]{2}-slides-notes\\.qmd$", full.names = TRUE),
+    list.files(notes_dir, "^[0-9]{2}-slides-notes(-(uk|dk))?[.]qmd$", full.names = TRUE),
     # Migrate old generated handouts without deleting hand-written files.
-    list.files(file.path(root, "slides"), "^[0-9]{2}-slides-(notes|solution)\\.qmd$", full.names = TRUE)
+    list.files(file.path(root, "slides"), "^[0-9]{2}-slides-(notes|solution)(-(uk|dk))?[.]qmd$", full.names = TRUE)
   )
   # Clean up only recognised generated documents and their rendered handouts;
   # hand-written files with similar names must survive this migration.
   for (stale in setdiff(existing, c(generated, generated_notes))) {
     if (is_generated_lecture_document(readLines(stale, warn = FALSE), stale)) {
       unlink(stale)
-      if (grepl("-slides-(notes|solution)\\.qmd$", stale)) {
+      if (grepl("-slides-(notes|solution)(-(uk|dk))?[.]qmd$", stale)) {
         unlink(sub("\\.qmd$", ".html", stale))
       }
     }

@@ -92,7 +92,7 @@ Run commands from the repository root unless stated otherwise.
 
 ## Lecture slides
 
-- Use Quarto RevealJS for new lecture decks, saved as `book/slides/NN-slides.qmd`.
+- Use Quarto RevealJS for new lecture decks, saved as `book/slides/NN-slides-uk.qmd`.
   Keep slide images directly in `book/img/` (no subfolders) and use
   `book/slides/reveal.scss` for shared RevealJS styling. `book/slides/_quarto.yml`
   is a separate Quarto project so the RStudio Render button works. Its pre-render
@@ -102,11 +102,11 @@ Run commands from the repository root unless stated otherwise.
   still use `slides/setup.R` and `slides/slides.css`.
 - Read shared link definitions directly from `book/_links.md`;
 - `Rscript scripts/render-slides.R` installs the local package and renders the
-  decks and index, staging slides in `slides/_output/` and publishing them
+  decks and index, staging slides temporarily and publishing them
   under `book/_book/slides/`. `Rscript scripts/render-book.R` builds both book and slides.
-- Do not spend time checking slide layout, taking screenshots or doing visual
-  reviews unless the user explicitly requests it. Validate rendering and relevant
-  links or functionality. Rebuild all decks after shared changes.
+- Only check slide layout when translating slides into Danish, and only
+  inspect the Danish deck. For other changes, validate rendering, links and
+  functionality. Rebuild all decks after shared changes.
 - For "Your turn" slides, the build generates `ds-package/inst/lectures/NN-template.qmd` from
   these slides for lectures listed under `book.chapters` in `book/_quarto.yml`,
   retaining the headings and omitting presenter notes. Edit the
@@ -116,7 +116,7 @@ Run commands from the repository root unless stated otherwise.
   Put guiding solutions and presenter notes in `::: {.notes}` blocks on
   RevealJS slides (after `???` on legacy xaringan slides).
   The generator includes every slide with non-empty presenter notes in
-  `book/slides-notes/NN-slides-notes.qmd`, retaining the slide content and adding its
+  `book/slides-notes/NN-slides-notes-{uk,dk}.qmd`, retaining the slide content and adding its
   displayed slide number and a "Guiding solution and presenter notes" heading.
   The slide content is wrapped in a static `.slide-preview` div with RevealJS-like
   styling from the manually maintained `book/slides-notes/slides-notes.css`;
@@ -127,3 +127,18 @@ Run commands from the repository root unless stated otherwise.
   entire directory from website publication.
   The website downloads and the package contain the student templates. The rendered slides
   still include the presenter notes. Add a timer to the slides using `countdown(...)`
+
+### Translating slides to Danish
+
+- Copy `book/slides/NN-slides-uk.qmd` to `NN-slides-dk.qmd`. Set `lang: da`
+  and update the path in `here::i_am()`. Use `lang: en-GB` for English.
+- Translate explanations, headings, alternative text and presenter notes,
+  including guiding solutions. Translate all slide interactions, including
+  “Your turn” headings (use “Din tur”) and questions. Keep the book exercises
+  in English. Preserve code, code comments and links. The English deck is the
+  source of the shared student template when both languages exist.
+- Keep the same slide order and shared assets. Generate one student template
+  and separate QMD and HTML presenter notes for each language. Omit PDFs.
+- Run `Rscript scripts/render-book.R`. Check the book links. Inspect only the
+  rendered Danish deck at 1280 × 720 for text overflow, clipped images and overlap
+  with the footer or logo. Correct any issues and check the slides again.

@@ -32,3 +32,12 @@ $presentation-heading-font-weight: 600;
 .reveal .footer a {
   color: #333;
 }
+
+/* Leave room for the logo below exercises with several code examples. */
+.reveal .slide .code-copy-outer-scaffold + .question {
+  font-size: 0.9em;
+}
+
+.reveal .slide .question > ul:last-child {
+  margin-bottom: 0;
+}

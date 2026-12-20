@@ -1,0 +1,503 @@
+---
+lang: da
+title: "Velkommen til Data Science"
+subtitle: "Forelæsning L1"
+author: "Lars Relund Nielsen, Lau Abild Holgersen og Benjamin Dybro Liengaard"
+format:
+  revealjs:
+    footer: "[Slides til forelæsning L1](https://bss-bi.github.io/ds/01.html)"
+editor_options:
+  chunk_output_type: console
+---
+
+```{r}
+#| label: shared_setup
+#| include: false
+here::i_am("book/slides/01-slides-dk.qmd")
+source(here::here("book", "setup.R"), local = TRUE)
+library(countdown)
+slide_links_file <- here::here("book", "_links.md")
+```
+
+## Læringsmål
+
+Efter dette modul skal du kunne
+
+- beskrive kursets opbygning og bruge kursusnoterne
+- forklare, hvad data science er, og hvordan det hænger sammen med business analytics
+- forklare, hvordan du kan bruge AI til at lære inden for kursets regler
+- teste R, RStudio og Quarto på din computer
+- installere kursuspakken `ds` og de pakker, den afhænger af
+- udføre en reproducerbar analyse i Quarto.
+
+<!-- SOLO increasing: identify · memorise · name · do simple procedure · collect data · -->
+<!-- enumerate · describe · interpret · formulate · list · paraphrase · combine · do -->
+<!-- algorithms · compare · contrast · explain causes · analyse · relate · derive · -->
+<!-- evaluate · apply · argue · theorise · generalise · hypothesise · solve · reflect -->
+
+## Din tur - Hvad vil du spørge webshoppen om?
+
+En webshop har afprøvet to mailkampagner, A og B. Lederen spørger:
+
+**Hvilken kampagne skal vi gentage for at få flere ordrer i næste måned?**
+
+::: {.question}
+Tal med din sidemakker i to minutter. I behøver hverken R eller en computer.
+
+- Hvad vil være en succes for webshoppen?
+- Hvilke to oplysninger vil du bede lederen om?
+
+Skriv jeres svar i filen til forelæsningen.
+:::
+
+```{r}
+#| echo: false
+countdown(minutes = 2, bottom = "40px")
+```
+
+::: {.notes}
+- Målet er at få flere ordrer i næste måned. Man kan måle succesen på det samlede antal ordrer, den relative stigning eller ordreraten (antal ordrer pr. afsendt mail).
+- Spørg, hvor mange mails der nåede frem i hver kampagne, og hvor mange modtagere der afgav en ordre. Med de to tal kan vi sammenligne ordreraterne, selv om kampagnerne nåede ud til et forskelligt antal modtagere.
+- Hvis målgruppens størrelse eller sammensætning ændrer sig i næste måned, så spørg, hvem der skal modtage hver kampagne, før I forudsiger det samlede antal ordrer.
+:::
+
+## Om os
+
+:::: {.columns}
+
+::: {.column width="33%"}
+
+**Lars Relund Nielsen**
+
+Professor<br/>
+[larsrn@econ.au.dk](mailto:larsrn@econ.au.dk)<br/>
+Kontor: 1816-448<br/>
+[Profil i AU Pure](https://pure.au.dk/portal/en/persons/larsrn@econ.au.dk/)
+
+![](img/lars_relund_nielsen.jpg){height="200px" fig-alt="Lars Relund Nielsen"}
+:::
+
+::: {.column width="33%"}
+
+**Lau Abild Holgersen**
+
+Adjunkt<br/>
+[lholgersen@econ.au.dk](mailto:lholgersen@econ.au.dk)<br/>
+Kontor: 1816-450<br/>
+[Profil i AU Pure](https://pure.au.dk/portal/en/persons/lholgersen@econ.au.dk/)
+
+![](img/lau_abild_holgersen.jpg){height="200px" fig-alt="Lau Abild Holgersen"}
+:::
+
+::: {.column width="33%"}
+
+**Benjamin Dybro Liengaard**
+
+Lektor<br/>
+[benlien@econ.au.dk](mailto:benlien@econ.au.dk)<br/>
+Kontor: 1816-446<br/>
+[Profil i AU Pure](https://pure.au.dk/portal/en/persons/benlien@econ.au.dk/)
+
+![](img/benjamin_dybro_liengaard.jpg){height="200px" fig-alt="Benjamin Dybro Liengaard"}
+:::
+
+::::
+
+## Sådan foregår undervisningen
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- Læs materialet **før** forelæsningen.
+- Deltag i forelæsningen.
+- Løs først opgaverne på egen hånd.
+- Arbejd derefter med dem i din læsegruppe.
+- Deltag i øvelsestimerne 1–2 uger efter forelæsningen. Nogle gange er der studiecafé i stedet.
+
+Øv dig hver uge. Du lærer at programmere ved selv at skrive og køre kode!
+:::
+
+::: {.column width="50%"}
+![](img/five-minute-exercise-sketch.png){fig-align="right" fig-alt="Skitse i en notesbog. Planen er at læse noterne, køre koden og få svaret. I praksis opstår der en fejl. En ven hjælper, og efter en rettelse på én linje virker koden."}
+:::
+
+::::
+
+::: {.notes}
+Ifølge kursusbeskrivelsen består undervisningen af forelæsninger og holdundervisning. Studiecaféer erstatter nogle øvelsestimer. Se det aktuelle skema for tid og sted.
+:::
+
+## Kursusnoter
+
+:::: {.columns}
+
+::: {.column width="60%"}
+- I [kursusnoterne][course-notes] finder du noter, slides og opgaver til hver forelæsning.
+- Følg linkene i læseplanen på Brightspace.
+- Hent filerne til forelæsningen inden timen.
+:::
+
+::: {.column width="40%"}
+![](img/course-notes-cartoon.png){fig-align="right" fig-alt="En studerende spørger, hvad dagens emne er. En medstuderende viser sin skærm med noter, slides og opgaver. Billedteksten lyder “Tjek kursusnoterne!”"}
+:::
+
+::::
+
+::: {.notes}
+Åbn kursusnoterne, og vis, hvor de studerende finder noter, slides og opgaveskabeloner. Vis, hvordan man skriver en privat kommentar. Linket “Slides til forelæsning L1” i sidefoden åbner siden for denne forelæsning i kursusnoterne.
+
+Disse slides bygger på Lars Relund Nielsens kursus Tools for Analytics. Se taksigelser og licens i indledningen til kursusnoterne.
+:::
+
+## Læsegrupper
+
+:::: {.columns}
+
+::: {.column width="60%"}
+- Prøv selv at løse opgaverne, før I mødes. Til eksamen sidder du alene!
+- Diskutér opgaverne i læsegruppen, og sammenlign jeres fremgangsmåder.
+- Forklar hinanden jeres kode og overvejelser.
+- Aftal faste mødetider og mødesteder.
+:::
+
+::: {.column width="40%"}
+![](img/group-chat-cartoon.png){fig-align="right" fig-alt="I gruppechatten spørger en studerende, om alle har prøvet at køre koden. Tre giver tommel op. Ved bordet spørger en i gruppen, hvilken knap man skal trykke på."}
+:::
+
+::::
+
+::: {.notes}
+Afstem forventningerne til forberedelse og samarbejde. Opfordr de studerende til at diskutere forskellige løsningsmetoder, når de deler deres svar.
+:::
+
+## Eksamen
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- Fire timers skriftlig eksamen på din egen computer med aflevering i WISEflow.
+- Vi bruger Device Monitor.
+- Internet og generativ AI er ikke tilladt under eksamen.
+- Sørg for, at du kan tilgå tilladte noter og hjælpemidler offline.
+- Øv dig i at løse kursets opgaver i R og RStudio.
+:::
+
+::: {.column width="50%"}
+![](img/exam.jpeg){fig-align="right"}
+:::
+
+::::
+
+## Lad os åbne RStudio
+
+![](img/rstudio-anatomy.png){width="59%" fig-align="center"}
+
+## Kom godt i gang
+
+- Opret et projekt med navnet `ds` i RStudio på din computer.
+- Installér kursuspakken `ds` og de pakker, den afhænger af, med følgende kode.
+
+```{r}
+#| eval: false
+# install remotes if not already installed
+if (!requireNamespace("remotes", quietly = TRUE)) {
+  install.packages("remotes")
+}
+remotes::install_github("bss-bi/ds", subdir = "ds-package")
+ds::get_lecture(01)
+```
+
+- Åbn skabelonen `01.qmd` i mappen `lectures`. Tilpas YAML-feltet, og klik på *Render*.
+
+## Hvad er data science?
+
+I data science kombinerer vi programmering, statistisk tænkning og viden om et problem for at få indsigt gennem data.
+
+- Formulér et spørgsmål, før du vælger værktøj.
+- Indsaml, organisér og kontrollér relevante data.
+- Undersøg mønstre, og vurdér, hvilke konklusioner data giver grundlag for.
+- Formidl resultaterne og deres begrænsninger.
+
+I business analytics bruger vi disse metoder til at besvare spørgsmål og træffe beslutninger i virksomheder.
+
+## Pakkerne i tidyverse
+
+::: {.font90}
+
+På kurset bruger vi [tidyverse][tidyverse-main-page], en samling R-pakker til data science. Pakkerne bygger på fælles principper, syntaks og datastrukturer. Indlæs de centrale pakker med `library(tidyverse)`. Vi fokuserer på fem pakker.
+
+  * [readr][tidyverse-readr] indlæser hurtigt data i tabelform, f.eks. fra CSV-filer.
+  * [dplyr][tidyverse-dplyr] giver et fælles sprog til databehandling med funktioner til bl.a. at udvælge, filtrere og gruppere data.
+  * [ggplot2][tidyverse-ggplot2] lader dig beskrive, hvordan data skal vises i en figur.
+  * [tidyr][tidyverse-tidyr] hjælper dig med at strukturere data, så hver variabel har sin egen kolonne, og hver observation har sin egen række.
+  * [tibble][tidyverse-tibble] er en moderne udgave af R’s klassiske data frame.
+
+I dokumentationen til hver pakke finder du en kort introduktion med eksempler.
+:::
+
+## Din tur - Åbn kampagnedataene
+
+Lad os undersøge, hvordan de to mailkampagner gik. Åbn
+`lectures/01.qmd`, og kør kodeblokken med *Run*.
+
+```{r}
+#| label: campaign_import
+#| eval: false
+library(tidyverse)
+fn <- system.file("extdata", "campaign_orders.csv", package = "ds")
+campaign_orders <- readr::read_csv(fn)
+glimpse(campaign_orders)
+```
+
+Tal med din sidemakker:
+
+::: {.question}
+- Forklar, hvad én række repræsenterer.
+- Hvilke kolonner vil du bruge til at sammenligne kampagnerne?
+- Kan du skrive `readr::read_csv()` uden `readr::`?
+:::
+
+::: {.notes}
+```{r}
+#| eval: true
+library(tidyverse)
+campaign_orders <- readr::read_csv(
+  system.file("extdata", "campaign_orders.csv", package = "ds")
+)
+glimpse(campaign_orders)
+```
+
+- Hver række svarer til én mail, der er nået frem.
+- `campaign` angiver, hvilken kampagne mailen tilhører.
+- `customer_type` viser, om modtageren tidligere har afgivet en ordre.
+- `ordered` er 1, hvis modtageren afgav en ordre, og ellers 0. Gennemsnittet er andelen af leverede mails, der førte til en ordre. Sammenlign først denne andel på tværs af kampagnerne.
+:::
+
+## Analyse som en datadrevet proces
+
+:::: {.columns}
+
+::: {.column width="50%"}
+Analysen tager udgangspunkt i et forretningsspørgsmål. Vi kan gå frem og tilbage mellem trinnene.
+
+- **Importér** data fra relevante kilder.
+- **Klargør** og strukturér data.
+- **Udforsk og visualisér** data for at forstå dem.
+- **Opstil en model**, når spørgsmålet kræver det.
+- **Formidl** resultaterne til beslutningstagerne.
+- Brug **programmering** i hele processen.
+:::
+
+::: {.column width="50%"}
+![](img/process.png){fig-alt="Programmering indgår i hele analysen fra import og klargøring til udforskning, modellering og formidling."}
+:::
+
+::::
+
+
+## Din tur - Hvilken kampagne klarer sig samlet set bedst?
+
+Kør koden for at sammenligne andelen af mails, der førte til en ordre.
+
+```{r}
+#| label: campaign_overall
+#| eval: false
+overall <- campaign_orders |>
+  group_by(campaign) |>
+  summarise(emails = n(), orders = sum(ordered), .groups = "drop") |>
+  mutate(order_rate = 100 * orders / emails)
+overall
+
+ggplot(overall, aes(campaign, order_rate, fill = campaign)) +
+  geom_col(show.legend = FALSE) +
+  scale_fill_manual(values = c(A = "#0072B2", B = "#C34F00")) +
+  coord_cartesian(ylim = c(0, 35)) +
+  labs(x = "Campaign", y = "Emails leading to an order (%)")
+```
+
+::: {.question}
+- Hvilken kampagne vil du vælge?
+- Begrund dit valg ud fra figuren.
+:::
+
+::: {.notes}
+```{r}
+#| eval: true
+overall <- campaign_orders |>
+  group_by(campaign) |>
+  summarise(emails = n(), orders = sum(ordered), .groups = "drop") |>
+  mutate(order_rate = 100 * orders / emails)
+overall
+
+ggplot(overall, aes(campaign, order_rate, fill = campaign)) +
+  geom_col(show.legend = FALSE) +
+  scale_fill_manual(values = c(A = "#0072B2", B = "#C34F00")) +
+  coord_cartesian(ylim = c(0, 35)) +
+  labs(x = "Campaign", y = "Emails leading to an order (%)")
+```
+
+Begge kampagner omfattede 1.100 mails.
+
+- Kampagne A gav 110 ordrer (10,0 %).
+- Kampagne B gav 287 ordrer (26,1 %).
+- Samlet set har B den højeste ordrerate.
+<!--  Ask for votes before revealing the next slide. -->
+:::
+
+
+## Din tur - Ændrer svaret sig, hvis vi ser på kundetype?
+
+Lav samme sammenligning for nye og tilbagevendende kunder hver for sig.
+
+```{r}
+#| label: campaign_by_customer
+#| eval: false
+by_customer <- campaign_orders |>
+  group_by(customer_type, campaign) |>
+  summarise(emails = n(), orders = sum(ordered), .groups = "drop") |>
+  mutate(order_rate = 100 * orders / emails)
+by_customer
+
+ggplot(by_customer, aes(campaign, order_rate, fill = campaign)) +
+  geom_col(show.legend = FALSE) +
+  facet_wrap(~ customer_type) +
+  scale_fill_manual(values = c(A = "#0072B2", B = "#C34F00")) +
+  coord_cartesian(ylim = c(0, 35)) +
+  labs(x = "Campaign", y = "Emails leading to an order (%)")
+```
+
+::: {.question}
+- Hvad ændrer sig i figurerne? Brug antallet af mails til at forklare hvorfor.
+:::
+
+
+
+::: {.notes}
+```{r}
+#| eval: true
+by_customer <- campaign_orders |>
+  group_by(customer_type, campaign) |>
+  summarise(emails = n(), orders = sum(ordered), .groups = "drop") |>
+  mutate(order_rate = 100 * orders / emails)
+by_customer
+
+ggplot(by_customer, aes(campaign, order_rate, fill = campaign)) +
+  geom_col(show.legend = FALSE) +
+  facet_wrap(~ customer_type) +
+  scale_fill_manual(values = c(A = "#0072B2", B = "#C34F00")) +
+  coord_cartesian(ylim = c(0, 35)) +
+  labs(x = "Campaign", y = "Emails leading to an order (%)")
+```
+
+| Kundetype | A, ordrer / mails | B, ordrer / mails |
+|:----------|------------------:|------------------:|
+| Nye kunder | 80 / 1.000 (8 %) | 7 / 100 (7 %) |
+| Tilbagevendende kunder | 30 / 100 (30 %) | 280 / 1.000 (28 %) |
+
+A har den højeste ordrerate i begge kundegrupper. B blev sendt til 1.000 tilbagevendende kunder, mens A kun blev sendt til 100. Tilbagevendende kunder bestilte oftere i begge kampagner. Deres større andel i B trækker derfor den samlede ordrerate for B op. Lad de studerende forklare skiftet ud fra tallene, før du introducerer Simpsons paradoks.
+:::
+
+## Din tur - Hvad skal webshoppen gøre nu?
+
+Skriv to sætninger til lederen. Hvad fandt du ud af, og hvad vil du
+teste, før du vælger næste måneds kampagne? Sammenlign svar med din sidemakker.
+
+::: {.notes}
+Et muligt svar til lederen er, at B havde den højeste samlede ordrerate, mens A klarede sig bedst inden for hver kundegruppe. Før vi vælger en kampagne, bør vi inden for hver gruppe tilfældigt fordele kunderne mellem A og B og sammenligne ordreraterne over samme periode.
+
+Ordreraterne beskriver, hvad der skete i dette datasæt. Den samlede forskel afspejler både kampagnen og målgruppens sammensætning. Spørg de studerende, hvorfor vi stadig har brug for et kontrolleret forsøg, før vi kan konkludere, at A fører til flere ordrer.
+:::
+
+## Skal jeg bruge AI på kurset?
+
+- Skriv og kør først din egen kode. Du skal kende det grundlæggende for at stille gode spørgsmål og vurdere svarene.
+- På kurset må du bruge en AI-chat i en separat browser til at få hjælp og forklaringer.
+- Slå AI-assistance og AI-chat fra i RStudio. Almindelig kodefuldførelse er tilladt.
+- Til den fire timer lange skriftlige eksamen må du hverken bruge AI eller internet. Det gælder også chat i browseren.
+
+::: {.notes}
+Spørg de studerende, hvordan de vil undersøge, om en foreslået linje R-kode virker. Knyt det til de færdigheder, de skal træne inden eksamen.
+:::
+
+## Slå AI-assistance fra i RStudio
+
+1. Åbn *Tools > Global Options > Assistant*.
+2. Sæt *Use code assistant* til *(None)*.
+3. Klik på *Apply* og derefter på *OK*.
+
+Afinstallér den separate chat *Posit Assistant*, hvis den er installeret. Indstillingen *Assistant* styrer kodeforslag. RStudios almindelige fuldførelse af eksisterende navne må gerne være slået til.
+
+::: {.notes}
+- Hvis de studerende har brug for hjælp til den separate chat, så henvis til afsnittet “How to use AI during the course” i kursusnoterne.
+- Inddrag instruktorerne.
+:::
+
+
+## Bed AI om ét hint ad gangen
+
+Prøv selv først. Hvis du går i stå, så forklar, hvad du forventede, og hvad R gjorde.
+
+**Spørg sådan**<br/>
+“Vær min underviser i R. Her er mit forsøg og det, jeg ikke forstår. Giv mig ét hint ad gangen med begreber fra kurset. Bed mig forklare mine overvejelser, før vi går videre. Giv mig ikke hele løsningen.”
+
+**Undgå**<br/>
+“Skriv den færdige R-kode, og fortæl mig, hvad jeg skal aflevere.”
+
+Afprøv hintet i R. Luk derefter chatten, og prøv selv at løse en lignende opgave.
+
+
+## Reproducerbare rapporter
+
+- En analyse er reproducerbar, når andre kan genskabe resultaterne med de oprindelige data, den samme software og koden.
+- Der er forskellige grader af reproducerbarhed. I praksis kan det være svært at genskabe et projekt fuldstændigt.
+- Med [litterær programmering][wiki-literate-programming] fletter du kode og forklarende tekst sammen.
+- I én rapport kan du samle R-kode til import, klargøring og analyse med forklaringer, figurer og resultater.
+- I Quarto kombinerer du R-kode og Markdown og kan danne en HTML-, PDF- eller Word-fil.
+- Det er nyttigt, når du skriver rapporter på studiet. Når du har sat rapporten op, kan du opdatere den uden at kopiere resultaterne manuelt.
+
+## Din tur - Render filen i Quarto
+
+<!-- lecture-template: executable examples -->
+
+Forudsig rapportens indhold. Åbn `lectures/01.qmd`, og tjek med *Render*.
+
+```r
+#| eval: false
+forecast_orders <- 90
+forecast_orders
+```
+
+```r
+#| echo: false
+#| eval: true
+actual_orders <- 110
+actual_orders
+```
+
+```r
+#| include: false
+#| eval: true
+target_orders <- 100
+target_orders
+```
+
+::: {.question}
+- Hvilke kodeblokke viser kode? Hvilke viser et resultat?
+- Hvilket tal vises i sætningen? Hvorfor kan R bruge `target_orders` her?
+- Tilføj: Vi fik <code>&#96;{r} actual_orders - target_orders&#96;</code> flere ordrer end målet. Render filen, og tjek, at der står **10**.
+:::
+
+::: {.notes}
+- `eval: false` viser koden uden at køre den. Der kommer intet resultat, og objektet `forecast_orders` oprettes ikke.
+- `echo: false` kører koden og viser `110`. Selve koden er skjult.
+- `include: false` kører koden og opretter `target_orders`. Både koden og det udskrevne resultat er skjult.
+- Den sidste sætning viser **10**. Quarto beregner udtrykket i teksten, efter at kodeblokkene har defineret `actual_orders` og `target_orders`.
+:::
+
+# God fornøjelse med at kode på kurset! {.center footer=false style="text-align: center;"}
+
+```{r}
+#| label: link_definitions
+#| child: !expr slide_links_file
+#| include: false
+```

@@ -1,4 +1,5 @@
 ---
+lang: en-GB
 title: "Welcome to Data Science"
 subtitle: "Lecture L1"
 author: "Lars Relund Nielsen, Lau Abild Holgersen and Benjamin Dybro Liengaard"
@@ -12,7 +13,7 @@ editor_options:
 ```{r}
 #| label: shared_setup
 #| include: false
-here::i_am("book/slides/01-slides.qmd")
+here::i_am("book/slides/01-slides-uk.qmd")
 source(here::here("book", "setup.R"), local = TRUE)
 library(countdown) 
 slide_links_file <- here::here("book", "_links.md")
@@ -198,7 +199,7 @@ students to discuss alternative solutions, rather than only sharing answers.
 
 ## Let us open RStudio
 
-![](img/rstudio-anatomy.png){width="70%" fig-align="center"}
+![](img/rstudio-anatomy.png){width="59%" fig-align="center"}
 
 ## Let get started
 
@@ -467,7 +468,7 @@ explain my reasoning before continuing. Do not provide the complete solution.”
 
 Test the hint in R. Then close the chat and try a similar problem on your own.
 
-## Writing reproducible reports
+## Writing reproducible reports {.smaller}
 
   - Reproducible means that the results can be reproduced given access to the original data, software, and code.
   - In practice it may be hard to make your project totally reproducible. There are different levels of reproducibility.

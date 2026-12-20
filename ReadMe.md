@@ -42,10 +42,10 @@ quarto::quarto_render(here::here("book"), output_format = "html")
 
 ```r
 quarto::quarto_preview(
-  here::here("book/slides/01-slides.qmd"), 
+  here::here("book/slides/01-slides-uk.qmd"),
   browse = function(url) {
     rstudioapi::viewer(
-      sub("^(https?://[^/]+).*$", "\\1/01-slides.html", url)
+      sub("^(https?://[^/]+).*$", "\\1/01-slides-uk.html", url)
     )
   }
 )
@@ -67,15 +67,20 @@ Lecture notes are placed in `book` and slides in `book/slides/`. To add a new le
   it `NN.qmd` where `NN` is the lecture number. 
 - Add the lecture to `book/_quarto.yml`. 
 - Add the lectures slides by copying and modifying an existing file (e.g. 
-  01-slides.qmd). Name it `NN-slides.qmd` where `NN` is the lecture number. 
+  `01-slides-uk.qmd`). Name it `NN-slides-uk.qmd` where `NN` is the lecture number.
+- Use GPT to translate it to Danish and save it as `NN-slides-dk.qmd`.
+  Follow the Danish translation instructions in `AGENTS.md`.
+  Update the path in `here::i_am()` in each deck. In the chapter, use
+  `lecture_slide_links(number, title)` in an as-is R chunk to link available languages.
+  The English deck supplies the shared exercises when both languages exist.
 - Put images in `book/img/`.
 - Put guiding solutions and presenter notes in `::: {.notes}` blocks.
 - Start a slide heading with `Your turn` to include it in the student lecture
   template. The build generates `ds-package/inst/lectures/NN-template.qmd` from
   these slides for lectures listed in `book/_quarto.yml`. Students can copy
   the result to `lectures/01.qmd` with `ds::get_lecture(1)` or download it from the book.
-- Presenter notes are stored in `book/slides-notes/NN-slides-notes.qmd`. They are
-  generated automatically from slides with non-empty presenter notes. Slide
+- Presenter notes are stored in `book/slides-notes/NN-slides-notes-{uk,dk}.qmd`. They are
+  rendered to HTML by `Rscript scripts/render-book.R` for each available language. Slide
   content is shown in a static preview box styled by the tracked
   `book/slides-notes/slides-notes.css`. Generated files in this directory are
   ignored by Git, and the entire directory is excluded from website publication.

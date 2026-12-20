@@ -3,7 +3,8 @@ project:
   output-dir: _output
 
   render:
-    - "*-slides.qmd"
+    - "*-slides-uk.qmd"
+    - "*-slides-dk.qmd"
 
   pre-render:
     - Rscript ../../scripts/prepare-slide-assets.R

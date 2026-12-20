@@ -12,7 +12,7 @@ Lecture slides for the introduction and R modules of the Data Science course. Us
 to move between slides. Press **S** for speaker view in RevealJS, or **P** for presenter mode in legacy xaringan slides.
 
 ```{r, results='asis', echo=FALSE, message=FALSE}
-here::i_am("slides/index.Rmd")
+here::i_am("scripts/render-slides.R")
 source(here::here("scripts", "generate-lecture-templates.R"), local = TRUE)
 files <- lecture_deck_sources(here::here())
 titles <- vapply(files, function(f) {

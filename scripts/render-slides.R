@@ -34,24 +34,25 @@ render_slides <- function() {
     if (!rmarkdown::pandoc_available()) stop("Install Pandoc or Quarto to render slides.")
   }
   root <- here::here()
+  # Archived decks in old-slides/ are not active course material. Only reuse
+  # their index template. Keep the staging area separate from the sources.
   source_dir <- file.path(root, "slides")
-  output_dir <- file.path(source_dir, "_output")
-  dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
-  # Render a staged copy so figures and widget dependencies cannot overwrite
-  # source assets. Refresh that staging directory on each build.
-  unlink(list.files(output_dir, full.names = TRUE, all.files = TRUE,
-                    no.. = TRUE), recursive = TRUE)
-  # Legacy R Markdown decks depend on local CSS, images and bundled remark.js.
-  # The staged copies may be rendered in place without touching their sources.
-  sources <- list.files(source_dir, pattern = "\\.(Rmd|css)$", full.names = TRUE)
-  if (!all(file.copy(sources, output_dir, overwrite = TRUE))) stop("Cannot stage slide sources.")
-  for (asset_dir in c("img", "assets")) {
-    if (!file.copy(file.path(source_dir, asset_dir), output_dir, recursive = TRUE)) {
-      stop("Cannot stage slide assets: ", asset_dir)
+  output_dir <- tempfile("slide-stage-", tmpdir = root)
+  dir.create(output_dir)
+  on.exit(unlink(output_dir, recursive = TRUE), add = TRUE)
+  index <- file.path(root, "old-slides", "index.Rmd")
+  if (!file.copy(index, output_dir)) stop("Cannot stage the slide index.")
+  if (dir.exists(source_dir)) {
+    sources <- list.files(source_dir, pattern = "[.](Rmd|css)$", full.names = TRUE)
+    if (!all(file.copy(sources, output_dir, overwrite = TRUE))) stop("Cannot stage slide sources.")
+    for (asset_dir in c("img", "assets")) {
+      if (!file.copy(file.path(source_dir, asset_dir), output_dir, recursive = TRUE)) {
+        stop("Cannot stage slide assets: ", asset_dir)
+      }
     }
+    source(file.path(root, "scripts/prepare-slide-assets.R"), local = TRUE)
+    prepare_slide_assets(root, output_dir)
   }
-  source(file.path(root, "scripts/prepare-slide-assets.R"), local = TRUE)
-  prepare_slide_assets(root, output_dir)
   # Reuse the same source discovery rules as the student-template generator.
   source(file.path(root, "scripts/generate-lecture-templates.R"), local = TRUE)
   decks <- lecture_deck_sources(root)
@@ -68,10 +69,17 @@ render_slides <- function() {
     expected <- file.path(reveal_output, sub("\\.qmd$", ".html", basename(reveal_decks)))
     if (!all(file.exists(expected))) stop("Missing rendered RevealJS deck(s).")
     # Merge Quarto output into the common staging directory used for publication.
+    # Do not publish old HTML from deleted translations or pre-migration decks.
     assets <- list.files(reveal_output, full.names = TRUE)
+    assets <- assets[!endsWith(assets, ".html") | assets %in% expected]
     if (!all(file.copy(assets, output_dir, recursive = TRUE, overwrite = TRUE))) {
       stop("Cannot stage rendered RevealJS decks and assets.")
     }
+  }
+  # The notes project is a sibling of the decks, outside the publishing tree.
+  notes <- file.path(root, "book", "slides-notes")
+  if (length(list.files(notes, "^[0-9]{2}-slides-notes.*[.]qmd$"))) {
+    quarto::quarto_render(notes, output_format = "html")
   }
   # Legacy decks use xaringan rather than Quarto; the index remains R Markdown.
   # Render each in its own evaluation environment to isolate deck variables.

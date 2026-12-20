@@ -65,7 +65,7 @@ local({
   config_parsed <- yaml::read_yaml(notes_config)
   stopifnot(
     identical(config_parsed$project$type, "default"),
-    identical(config_parsed$project$render, "*-slides-notes.qmd"),
+    identical(config_parsed$project$render, "*-slides-notes*.qmd"),
     identical(config_parsed$format$html$css, "slides-notes.css"),
     !file.exists(old_notes), !file.exists(old_html),
     identical(readLines(handwritten), "Hand-written notes.")
@@ -194,7 +194,7 @@ local({
   file.copy("book/img/logo.png", file.path(root, "book", "img", "logo.png"))
   writeLines(c("project:", "  type: default", "format:", "  revealjs:",
                "    slide-level: 2"), file.path(root, "book", "slides", "_quarto.yml"))
-  reveal <- file.path(root, "book", "slides", "01-slides.qmd")
+  reveal <- file.path(root, "book", "slides", "01-slides-uk.qmd")
   # Include nested columns, an annotated ordinary slide, literal code that
   # resembles Markdown markup, and blank notes that must not create a handout
   # section.
@@ -212,11 +212,24 @@ local({
   ), reveal)
   writeLines(c("## Your turn - Legacy", "???", "Legacy notes"),
              file.path(root, "slides", "02-slides.Rmd"))
+  danish <- sub("-uk.qmd", "-dk.qmd", reveal, fixed = TRUE)
+  dk_lines <- sub("Teaching reminder.", "Husk dette.", readLines(reveal), fixed = TRUE)
+  dk_lines <- sub("Your turn", "Din tur", dk_lines, fixed = TRUE)
+  writeLines(dk_lines, danish)
   templates <- generate_lecture_templates(root)
   stopifnot(setequal(basename(templates), c("01-template.qmd", "02-template.qmd")))
   student <- readLines(templates[basename(templates) == "01-template.qmd"])
   notes_dir <- file.path(root, "book", "slides-notes")
-  notes <- readLines(file.path(notes_dir, "01-slides-notes.qmd"))
+  notes <- readLines(file.path(notes_dir, "01-slides-notes-uk.qmd"))
+  dk <- readLines(file.path(notes_dir, "01-slides-notes-dk.qmd"))
+  stopifnot(
+    "lang: en-GB" %in% notes, "lang: da" %in% dk,
+    'title: "Forelæsning 1 - Undervisernoter"' %in% dk,
+    "Husk dette." %in% dk, !"Husk dette." %in% notes,
+    "## Din tur - Quarto example (Slide 3)" %in% dk,
+    !any(grepl("^## Din tur", student)),
+    sum(dk == "### Vejledende løsning og undervisernoter") == 2L
+  )
   # Both source formats must produce templates; only the instructor document
   # should contain notes, with the original slide title and displayed number.
   stopifnot(
@@ -236,6 +249,11 @@ local({
     sum(notes == "### Guiding solution and presenter notes") == 2L
   )
   stopifnot(file.exists(file.path(notes_dir, "02-slides-notes.qmd")))
+  # The Danish-only fallback still recognises the translated interaction.
+  unlink(reveal)
+  generate_lecture_templates(root)
+  stopifnot(any(grepl("^## Din tur", readLines(file.path(root, "ds-package",
+    "inst", "lectures", "01-template.qmd")))))
   # Handouts can be generated without any image copies. The Quarto hook then
   # stages the same canonical files for interactive and batch rendering.
   stopifnot(!dir.exists(file.path(root, "book", "slides", "img")))

@@ -16,3 +16,22 @@ link_slide_file_text <- function(module_number_prefix, module_name) {
                   "_", module_name, "-slides.html"),
     "Slides for this module", target = "_blank"))
 }
+
+#' Link available slide translations in the order used throughout the book.
+#'
+#' The book is built before the slides, so check the source decks. The slide
+#' build verifies that every linked HTML file was actually rendered.
+#' @param number Lecture number, with or without a leading zero.
+#' @param title English lecture title.
+#' @param root Course repository root.
+#' @return Markdown for the lecture heading and links, or an empty string.
+lecture_slide_links <- function(number, title, root = here::here()) {
+  number <- as.integer(number)
+  labels <- c(uk = "English", dk = "Dansk")
+  stems <- sprintf("%02d-slides-%s", number, names(labels))
+  available <- file.exists(file.path(root, "book", "slides", paste0(stems, ".qmd")))
+  if (!any(available)) return("")
+  links <- sprintf("[%s](slides/%s.html)", labels[available], stems[available])
+  sprintf("### Lecture %d – %s\n\n**Lecture slides** · %s\n\n",
+          number, title, paste(links, collapse = " | "))
+}
