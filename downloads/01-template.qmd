@@ -18,13 +18,11 @@ to create an HTML document. Run code interactively while working; change
 `eval: false` to `eval: true` in a chunk when it is ready to run during rendering.
 -->
 
-
 ## Your turn - What would you ask the shop?
 
 An online shop tried two email campaigns, A and B. The manager asks:
 
 **Which campaign should we repeat to get more orders next month?**
-
 
 Talk to a neighbour for two minutes. No R or laptop needed.
 
@@ -32,7 +30,6 @@ Talk to a neighbour for two minutes. No R or laptop needed.
 - If you could ask the manager for two pieces of information, what would they be?
 
 Add you answers to your lecture file.
-
 
 
 
@@ -52,13 +49,11 @@ campaign_orders <- readr::read_csv(fn)
 glimpse(campaign_orders)
 ```
 
-With a neighbour, 
+With a neighbour,
 
-
-- explain what one row represents. 
+- explain what one row represents.
 - Which columns would you use to compare the campaigns?
-- Can write `readr::read_csv()` without `readr::`? 
-
+- Can write `readr::read_csv()` without `readr::`?
 
 
 
@@ -143,7 +138,6 @@ target_orders
 ```
 
 We received `{r} actual_orders - target_orders` more orders than our target.
-
 
 - Which chunks show code? Which show a result?
 - What number appears in the sentence? Why can R use `target_orders` there?
