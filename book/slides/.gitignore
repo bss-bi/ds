@@ -1,0 +1,10 @@
+/.quarto/
+/_output/
+/img/
+*_cache/
+*_files/
+*.html
+*.knit.md
+*.utf8.md
+
+**/*.quarto_ipynb

@@ -32,7 +32,8 @@ file in the R Console. In a non-interactive session it keeps existing files.
 is no bundled template. Use `path = "an/existing/project"` to choose the project
 folder. Open the saved file in RStudio and use *Render* to create an HTML document.
 
-Instructors edit `slides/NN-slides.Rmd` in the repository. The build generates
+Instructors edit `book/slides/NN-slides.qmd` (RevealJS) or existing legacy
+`slides/NN-slides.Rmd` (xaringan) in the repository. The build generates
 `inst/lectures/NN-template.qmd` from slides whose first heading starts with
 `Your turn`, preserving that heading and omitting presenter notes. Run
 `Rscript scripts/generate-lecture-templates.R` from the repository root before a

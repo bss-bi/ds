@@ -1,6 +1,25 @@
 # Run from the repository root: Rscript scripts/render-slides.R
+#
+# This script can also be sourced by the full book build to expose the render
+# function without automatically running or installing the local package.
+
+#' Render and stage the RevealJS and legacy xaringan lecture presentations.
+#'
+#' Quarto renders its independent project under book/slides/. The remaining
+#' xaringan decks and slide index render from a clean staging directory, so
+#' generated figures and dependencies do not overwrite source assets. Merge
+#' rendered output from both formats and copy it to book/_book/slides/ for
+#' the shared GitHub Pages publication target. This function expects the
+#' current course package to be installed by the calling build script.
+#' @return Invisibly NULL; creates HTML presentations and supporting files in
+#'   the staging and book output directories as side effects.
 render_slides <- function() {
   here::i_am("scripts/render-slides.R")
+  # A terminal session may not inherit the path to RStudio's bundled Quarto.
+  if (is.null(quarto::quarto_path())) {
+    bundled <- "/Applications/RStudio.app/Contents/Resources/app/quarto/bin/quarto"
+    if (file.exists(bundled)) Sys.setenv(QUARTO_PATH = bundled)
+  }
   # Quarto bundles Pandoc, but its tools directory may not be on PATH in CI.
   if (!rmarkdown::pandoc_available()) {
     quarto_path <- quarto::quarto_path()
@@ -22,6 +41,8 @@ render_slides <- function() {
   # source assets. Refresh that staging directory on each build.
   unlink(list.files(output_dir, full.names = TRUE, all.files = TRUE,
                     no.. = TRUE), recursive = TRUE)
+  # Legacy R Markdown decks depend on local CSS, images and bundled remark.js.
+  # The staged copies may be rendered in place without touching their sources.
   sources <- list.files(source_dir, pattern = "\\.(Rmd|css)$", full.names = TRUE)
   if (!all(file.copy(sources, output_dir, overwrite = TRUE))) stop("Cannot stage slide sources.")
   for (asset_dir in c("img", "assets")) {
@@ -31,10 +52,30 @@ render_slides <- function() {
   }
   source(file.path(root, "scripts/prepare-slide-assets.R"), local = TRUE)
   prepare_slide_assets(root, output_dir)
-  decks <- sort(list.files(output_dir,
-                            pattern = "^[0-9]{2}([_-].+)?-slides\\.Rmd$"))
+  # Reuse the same source discovery rules as the student-template generator.
+  source(file.path(root, "scripts/generate-lecture-templates.R"), local = TRUE)
+  decks <- lecture_deck_sources(root)
   if (!length(decks)) stop("No numbered slide decks found.")
-  for (deck in c(decks, "index.Rmd")) {
+  reveal_decks <- decks[endsWith(decks, ".qmd")]
+  if (length(reveal_decks)) {
+    # Render the independent project just as RStudio does. Its pre-render
+    # hook stages the shared images, regenerates handouts and Quarto writes
+    # the presentations and their assets to _output/.
+    reveal_dir <- file.path(root, "book", "slides")
+    message("Rendering RevealJS project: ", reveal_dir)
+    quarto::quarto_render(reveal_dir, output_format = "revealjs")
+    reveal_output <- file.path(reveal_dir, "_output")
+    expected <- file.path(reveal_output, sub("\\.qmd$", ".html", basename(reveal_decks)))
+    if (!all(file.exists(expected))) stop("Missing rendered RevealJS deck(s).")
+    # Merge Quarto output into the common staging directory used for publication.
+    assets <- list.files(reveal_output, full.names = TRUE)
+    if (!all(file.copy(assets, output_dir, recursive = TRUE, overwrite = TRUE))) {
+      stop("Cannot stage rendered RevealJS decks and assets.")
+    }
+  }
+  # Legacy decks use xaringan rather than Quarto; the index remains R Markdown.
+  # Render each in its own evaluation environment to isolate deck variables.
+  for (deck in c(basename(decks[endsWith(decks, ".Rmd")]), "index.Rmd")) {
     message("Rendering slides: ", deck)
     rmarkdown::render(file.path(output_dir, deck),
                       envir = new.env(parent = globalenv()), quiet = TRUE)
@@ -54,6 +95,8 @@ render_slides <- function() {
   message("Slides ready: ", file.path(destination, "index.html"))
 }
 
+# A direct invocation owns package installation; render-book.R already
+# performs both of these preparation steps before sourcing this file.
 if (sys.nframe() == 0L) {
   source("scripts/generate-lecture-templates.R")
   generate_lecture_templates()

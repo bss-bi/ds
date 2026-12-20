@@ -1,52 +1,26 @@
 ---
 title: "Welcome to Data Science"
 subtitle: "Lecture L1"
-author: "Lars Relund Nielsen, Lau Abild Holgersen and <br/>Benjamin Dybro Liengaard"
-# author:
-#   - "Lars Relund Nielsen"
-#   - "Lau Abild Holgersen"
-#   - "Benjamin Dybro Liengaard"
-output:
-  xaringan::moon_reader:
-    css: [default, metropolis, metropolis-fonts, style.css]
-    chakra: "assets/remark.min.js"
-    lib_dir: libs
-    nature:
-      ratio: "16:9"
-      highlightLines: true
-      highlightStyle: monokai # default # github,  , , , 
-      countIncrementalSlides: false
+author: "Lars Relund Nielsen, Lau Abild Holgersen and Benjamin Dybro Liengaard"
+format:
+  revealjs:
+    footer: "[Slides for Lecture L1](https://bss-bi.github.io/ds/01.html)"
 editor_options:
   chunk_output_type: console
 ---
 
 ```{r}
-#| label: project_root
-#| include: false
-here::i_am("slides/01-slides.Rmd")
-```
-
-```{r}
 #| label: shared_setup
 #| include: false
-source(here::here("slides", "setup.R"), local = TRUE)
-# To preview slides (current active file)
-# xaringan::inf_mr(cast_from = ".", quiet = T)
+here::i_am("book/slides/01-slides.qmd")
+source(here::here("book", "setup.R"), local = TRUE)
+library(countdown)
+slide_links_file <- here::here("book", "_links.md")
 ```
-
-layout: true
-
-```{r}
-#| label: slide_footer
-#| echo: false
-add_footer("01.qmd")
-```
-
----
 
 ## Learning goals
 
-By the end of this module, you should be able to:
+By the end of this module, you should be able to:  
 
 - Understand the course structure and how to use the course book.
 - Explain what Data Science is and how it relates to Business Analytics.
@@ -60,87 +34,82 @@ By the end of this module, you should be able to:
 <!-- algorithms · compare · contrast · explain causes · analyse · relate · derive · -->
 <!-- evaluate · apply · argue · theorise · generalise · hypothesise · solve · reflect -->
 
----
-
 ## Your turn - What would you ask the shop?
 
 An online shop tried two email campaigns, A and B. The manager asks:
 
 **Which campaign should we repeat to get more orders next month?**
 
-.question[
+::: {.question}
 Talk to a neighbour for two minutes. No R or laptop needed.
 
 - What would count as success for the shop?
 - If you could ask the manager for two pieces of information, what would they be?
 
 Add you answers to your lecture file.
-]
+:::
 
-```{r echo=FALSE}
+```{r}
+#| echo: false
 countdown(minutes = 2, bottom = "40px")
 ```
 
-???
-
+::: {.notes}
 - Success is to get more orders next month. An objective could be to maximise the number of orders (absolute or relative), or to maximise the order rate (orders per email sent).
 - Two useful questions are how many emails each campaign delivered and how many recipients placed an order. Together
 these give an order rate, which lets us compare campaigns that may have reached
-different numbers of people. 
+different numbers of people.
 - If next month's audience is a different size or
 mix, ask who will receive each campaign before predicting total orders.
-
----
+:::
 
 ## About us
 
-.pull-third.teacher-profile.center[
+:::: {.columns}
 
-.left[
+::: {.column width="33%"}
+
 **Lars Relund Nielsen**
 
 Professor<br/>
 [larsrn@econ.au.dk](mailto:larsrn@econ.au.dk)<br/>
 Office: 1816-448<br/>
 [AU Pure profile](https://pure.au.dk/portal/en/persons/larsrn@econ.au.dk/)
-]
 
-![Lars Relund Nielsen](img/teachers/lars_relund_nielsen.jpg)
-]
+![](img/lars_relund_nielsen.jpg){height="200px" fig-alt="Lars Relund Nielsen"}
+:::
 
-.pull-third.teacher-profile.center[
+::: {.column width="33%"}
 
-.left[
 **Lau Abild Holgersen**
 
 Assistant Professor<br/>
 [lholgersen@econ.au.dk](mailto:lholgersen@econ.au.dk)<br/>
 Office: 1816-450<br/>
 [AU Pure profile](https://pure.au.dk/portal/en/persons/lholgersen@econ.au.dk/)
-]
 
-![Lau Abild Holgersen](img/teachers/lau_abild_holgersen.jpg)
-]
+![](img/lau_abild_holgersen.jpg){height="200px" fig-alt="Lau Abild Holgersen"}
+:::
 
-.pull-third.teacher-profile.center[
+::: {.column width="33%"}
 
-.left[
 **Benjamin Dybro Liengaard**
 
 Associate Professor<br/>
 [benlien@econ.au.dk](mailto:benlien@econ.au.dk)<br/>
 Office: 1816-446<br/>
 [AU Pure profile](https://pure.au.dk/portal/en/persons/benlien@econ.au.dk/)
-]
 
-![Benjamin Dybro Liengaard](img/teachers/benjamin_dybro_liengaard.jpg)
-]
+![](img/benjamin_dybro_liengaard.jpg){height="200px" fig-alt="Benjamin Dybro Liengaard"}
+:::
 
----
+::::
 
 ## Teaching form and style
 
-.pull-left[
+:::: {.columns}
+
+::: {.column width="50%"}
 - Prepare by reading the teaching material **before** a lecture.
 - Attend the lecture.
 - Work on exercises individually.
@@ -148,86 +117,88 @@ Office: 1816-446<br/>
 - Attend the tutorial session (1-2 weeks after the lecture). Some tutorials take the form of study cafés.
 
 Practise each week. Learning to program requires writing and running code. You only learn by doing!
-]
+:::
 
-.pull-right[
-![Notebook sketch. The plan is to read the notes, run the code, and get the answer. In practice, the code throws an error, a friend helps, and fixing one line makes it work.](img/five-minute-exercise-sketch.png)
-]
+::: {.column width="50%"}
+![](img/five-minute-exercise-sketch.png){fig-alt="Notebook sketch. The plan is to read the notes, run the code, and get the answer. In practice, the code throws an error, a friend helps, and fixing one line makes it work."}
+:::
 
-???
+::::
 
+::: {.notes}
 The approved course description lists lectures and classroom instruction, with
 some tutorials replaced by study cafés. Use the current course schedule for
 specific dates and locations.
-
----
+:::
 
 ## Course notes
 
-.pull-left[
+:::: {.columns}
+
+::: {.column width="50%"}
 - Each lecture has accompanying notes, slides, and exercises which are available in the [course notes][course-notes].
 - Follow the links in the curriculum on Brightspace.
 - Download lecture files before class.
-]
+:::
 
-.pull-right[
-![A student asks what today's topic is. A classmate turns around a laptop showing Notes, Slides, and Exercises. The caption reads “Check the course notes!”](img/course-notes-cartoon.png)
-]
+::: {.column width="50%"}
+![](img/course-notes-cartoon.png){fig-alt="A student asks what today's topic is. A classmate turns around a laptop showing Notes, Slides, and Exercises. The caption reads “Check the course notes!”"}
+:::
 
-???
+::::
 
+::: {.notes}
 Open the course book and demonstrate how students can find notes, slides and
 exercise templates. Show how to make a private annotation. The “Slides for
 Lecture L1” footer link opens this lecture's page in the course book.
 
 The slides are adapted from Lars Relund Nielsen's Tools for Analytics course.
 The book introduction contains the acknowledgements and content license.
-
----
+:::
 
 ## Groups
 
-.pull-left[
+:::: {.columns}
+
+::: {.column width="50%"}
 - Try the exercises yourself before meeting the group. You are alone at the exam!
 - Use your study group to discuss exercises and compare approaches.
 - Explain your code and reasoning to each other.
-- Schedule fixed meeting times and locations. 
-]
+- Schedule fixed meeting times and locations.
+:::
 
-.pull-right[
-![A group chat asks, “Everyone tried the code, right?” Three people give a thumbs-up. At the study table, someone asks, “So… which button runs it?”](img/group-chat-cartoon.png)
-]
+::: {.column width="50%"}
+![](img/group-chat-cartoon.png){fig-alt="A group chat asks, “Everyone tried the code, right?” Three people give a thumbs-up. At the study table, someone asks, “So… which button runs it?”"}
+:::
 
-???
+::::
 
+::: {.notes}
 Agree practical expectations for preparation and collaboration. Encourage
 students to discuss alternative solutions, rather than only sharing answers.
-
----
+:::
 
 ## Exam
 
-.pull-left[
+:::: {.columns}
+
+::: {.column width="50%"}
 - Four-hour written exam on your own PC, submitted in WISEflow.
 - Device Monitor is used.
 - Internet access and generative AI tools are not allowed during the exam.
 - Keep permitted notes and resources available offline.
 - Practise solving the course exercises in R and RStudio.
-]
+:::
 
-.pull-right[
+::: {.column width="50%"}
 ![](img/exam.jpeg)
-]
+:::
 
----
+::::
 
 ## Let us open RStudio
 
-```{r echo=FALSE, out.width="70%", fig.align="center"}
-knitr::include_graphics(slide_image_path("rstudio-anatomy.png"))
-```
-
----
+![](img/rstudio-anatomy.png){width="70%" fig-align="center"}
 
 ## Let get started
 
@@ -246,8 +217,6 @@ ds::get_lecture(01)
 
 - Open the lecture template file `01.qmd` in the `lectures` folder. Modify the yaml and render it.
 
----
-
 ## What is data science?
 
 Data science combines programming, statistical thinking and knowledge of a
@@ -260,11 +229,9 @@ problem to learn from data.
 
 Business Analytics applies these ideas to business questions and decisions.
 
----
-
 ## The tidyverse package collection
 
-.font90[
+::: {.font90}
 
 During the course we will use the [tidyverse][tidyverse-main-page] which is a collection of R packages designed for data science. All packages share an underlying design philosophy, grammar, and data structures. The main packages are loaded using `library(tidyverse)`. We focus on
 
@@ -275,9 +242,7 @@ During the course we will use the [tidyverse][tidyverse-main-page] which is a co
   * [tibble][tidyverse-tibble] is a modern re-imagining of the data frame, keeping what time has proven to be effective, and throwing out what has not.
 
 Small introductions (with examples) to the packages are given on their documentation pages.
-]
-
----
+:::
 
 ## Your turn - Open the campaign data
 
@@ -294,16 +259,15 @@ campaign_orders <- readr::read_csv(fn)
 glimpse(campaign_orders)
 ```
 
-With a neighbour, 
+With a neighbour,
 
-.question[
-- explain what one row represents. 
+::: {.question}
+- explain what one row represents.
 - Which columns would you use to compare the campaigns?
-- Can write `readr::read_csv()` without `readr::`? 
-]
+- Can write `readr::read_csv()` without `readr::`?
+:::
 
-???
-
+::: {.notes}
 ```{r}
 #| eval: true
 library(tidyverse)
@@ -317,12 +281,13 @@ Each row is one delivered email. `campaign` identifies the message, and
 `customer_type` records whether the recipient had ordered before. `ordered`
 is 1 if the recipient placed an order and 0 otherwise. Its mean is the share of
 delivered emails that led to an order. Start by comparing that share by campaign.
-
----
+:::
 
 ## Analytics as a data driven process
 
-.pull-left[
+:::: {.columns}
+
+::: {.column width="50%"}
 Given a business question, the analytics process is iterative and involves:
 
 - **Import** data from relevant sources.
@@ -331,13 +296,13 @@ Given a business question, the analytics process is iterative and involves:
 - **Model** when the business question requires it.
 - **Communicate** results to decision makers.
 - Use **programming** throughout the process.
-]
+:::
 
-.pull-right[
-![The analytics process, with programming surrounding import, tidying, exploration, modelling and communication.](img/process.png)
-]
+::: {.column width="50%"}
+![](img/process.png){fig-alt="The analytics process, with programming surrounding import, tidying, exploration, modelling and communication."}
+:::
 
----
+::::
 
 ## Your turn - Which campaign wins overall?
 
@@ -360,8 +325,7 @@ ggplot(overall, aes(campaign, order_rate, fill = campaign)) +
   labs(x = "Campaign", y = "Emails leading to an order (%)")
 ```
 
-???
-
+::: {.notes}
 ```{r}
 #| eval: true
 overall <- campaign_orders |>
@@ -380,8 +344,7 @@ ggplot(overall, aes(campaign, order_rate, fill = campaign)) +
 Both campaigns sent 1,100 emails. Campaign A generated 110 orders (10.0%) and
 Campaign B generated 287 (26.1%). B leads in the overall comparison. Ask for
 votes before revealing the next slide.
-
----
+:::
 
 ## Your turn - Does your answer change by customer type?
 
@@ -405,8 +368,7 @@ ggplot(by_customer, aes(campaign, order_rate, fill = campaign)) +
   labs(x = "Campaign", y = "Emails leading to an order (%)")
 ```
 
-???
-
+::: {.notes}
 ```{r}
 #| eval: true
 by_customer <- campaign_orders |>
@@ -432,16 +394,14 @@ A leads within both customer types. B went to 1,000 returning customers while
 A went to only 100. Returning customers ordered more often with either
 campaign, so their larger share lifts B's overall rate. Let students explain
 the reversal using the counts before naming it Simpson's paradox.
-
----
+:::
 
 ## Your turn - What should the shop do next?
 
 Write two sentences for the manager. What did you find, and what would you
 test before choosing next month's campaign? Compare answers with a neighbour.
 
-???
-
+::: {.notes}
 Example response: Campaign B had the higher overall order rate, but A had the
 higher rate within each customer type. Before choosing a campaign, randomly
 assign A and B within each customer type and compare the order rates over the
@@ -450,8 +410,7 @@ same period.
 The order rates describe what happened in this dataset. The overall difference
 mixes campaign and audience composition. Ask students why the group comparisons
 still need a fair test before they can claim that A causes more orders.
-
----
+:::
 
 ## Should I use AI during this course?
 
@@ -460,12 +419,10 @@ still need a fair test before they can claim that A causes more orders.
 - Keep AI assistance and AI chat off in RStudio. Ordinary code completion is fine.
 - The four-hour written exam allows neither AI nor internet access, including browser chat.
 
-???
-
+::: {.notes}
 Ask students how they would tell whether a suggested line of R works. Connect
 that skill to the practice they will need for the exam.
-
----
+:::
 
 ## Turn off AI assistance in RStudio
 
@@ -477,12 +434,10 @@ If the separate *Posit Assistant* chat is installed, leave it unused. The
 Assistant setting controls code suggestions. RStudio's ordinary completion
 of existing names can stay on.
 
-???
-
+::: {.notes}
 If students need help with the separate chat, point them to the instructions
 under “How to use AI during the course” in the lecture notes.
-
----
+:::
 
 ## Ask AI for one hint at a time
 
@@ -496,8 +451,6 @@ explain my reasoning before continuing. Do not provide the complete solution.”
 
 Test the hint in R. Then close the chat and try a similar problem on your own.
 
----
-
 ## Writing reproducible reports
 
   - Reproducible means that the results can be reproduced given access to the original data, software, and code.
@@ -507,8 +460,6 @@ Test the hint in R. Then close the chat and try a similar problem on your own.
   - Focus on Quarto. In Quarto, you can weave R code together with text (written in Markdown) to produce rendered output in html, pdf or Word.
   - Very useful when you have to write reports in your study!
   - This may seem complicated at first. However, after setup, it makes life much easier, since don't have to copy/paste anymore.
-
----
 
 ## Your turn - Render the Quarto lecture
 
@@ -537,35 +488,24 @@ target_orders <- 100
 target_orders
 ```
 
-We received `{r} actual_orders - target_orders` more orders than our target.
+We received <code>&#96;{r} actual_orders - target_orders&#96;</code> more orders than our target.
 
-.question[
+::: {.question}
 - Which chunks show code? Which show a result?
 - What number appears in the sentence? Why can R use `target_orders` there?
-]
+:::
 
-???
-
+::: {.notes}
 - `eval: false` displays the code without running it. It produces no result and creates no `forecast_orders` object.
 - `echo: false` runs the code and displays `110`. The report hides the code.
 - `include: false` runs the code and creates `target_orders`. It hides both the code and the printed result.
 - The final sentence shows **10**. Quarto evaluates the inline expression after the chunks have defined `actual_orders` and `target_orders`.
+:::
 
----
-
-layout: false
-class: inverse, middle, center
-
-# Happy coding during the course!
+## Happy coding during the course! {.center background-color="#23373b"}
 
 ```{r}
 #| label: link_definitions
 #| child: !expr slide_links_file
 #| include: false
 ```
-
-
-
-
-
-

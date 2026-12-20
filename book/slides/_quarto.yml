@@ -1,0 +1,28 @@
+project:
+  type: default
+  output-dir: _output
+  render:
+    - "*-slides.qmd"
+  pre-render:
+    - Rscript ../../scripts/prepare-slide-assets.R
+    - Rscript ../../scripts/generate-lecture-templates.R
+  resources:
+    - img/**
+
+format:
+  revealjs:
+    theme: [default, reveal.scss]
+    # width: 1280
+    # height: 720
+    # slide-level: 2
+    slide-number: c/t
+    logo: img/logo.png
+    code-copy: true
+    highlight-style: monokai
+    # incremental: false
+    # auto-stretch: false
+    smaller: true
+
+execute:
+  echo: true
+  message: false

@@ -92,11 +92,18 @@ Run commands from the repository root unless stated otherwise.
 
 ## Lecture slides
 
-- Use `slides/setup.R` for shared slide helpers and `slides/slides.css` for
-  styling. 
+- Use Quarto RevealJS for new lecture decks, saved as `book/slides/NN-slides.qmd`.
+  Keep slide images directly in `book/img/` (no subfolders) and use
+  `book/slides/reveal.scss` for shared RevealJS styling. `book/slides/_quarto.yml`
+  is a separate Quarto project so the RStudio Render button works. Its pre-render
+  hook stages image copies in `book/slides/img/` and regenerates the student
+  templates and presenter notes. Quarto writes to
+  `book/slides/_output/`; keep both generated directories out of commits. Legacy xaringan decks
+  still use `slides/setup.R` and `slides/slides.css`.
 - Read shared link definitions directly from `book/_links.md`;
 - `Rscript scripts/render-slides.R` installs the local package and renders the
-  decks and index. `Rscript scripts/render-book.R` builds both book and slides.
+  decks and index, staging slides in `slides/_output/` and publishing them
+  under `book/_book/slides/`. `Rscript scripts/render-book.R` builds both book and slides.
 - Do not spend time checking slide layout, taking screenshots or doing visual
   reviews unless the user explicitly requests it. Validate rendering and relevant
   links or functionality. Rebuild all decks after shared changes.
@@ -106,7 +113,17 @@ Run commands from the repository root unless stated otherwise.
   slides and commit the updated generated templates. To regenerate without
   rendering, run `Rscript scripts/generate-lecture-templates.R`. Students copy
   the result to `lectures/01.qmd` with `ds::get_lecture(1)` or download it from the book.
-  Put guiding solutions after `???` on the same slides. The generator pairs
-  each task with its notes in `slides/NN-slides-solution.qmd`. The website
-  downloads and the package contain the student templates. The rendered slides
+  Put guiding solutions and presenter notes in `::: {.notes}` blocks on
+  RevealJS slides (after `???` on legacy xaringan slides).
+  The generator includes every slide with non-empty presenter notes in
+  `book/slides-notes/NN-slides-notes.qmd`, retaining the slide content and adding its
+  displayed slide number and a "Guiding solution and presenter notes" heading.
+  The slide content is wrapped in a static `.slide-preview` div with RevealJS-like
+  styling from the manually maintained `book/slides-notes/slides-notes.css`;
+  preserve static layout classes without loading RevealJS JavaScript.
+  The generator also creates an independent HTML Quarto project there so
+  notes can be rendered in RStudio. Track the stylesheet only; keep all
+  generated files in `book/slides-notes/` ignored by Git and exclude the
+  entire directory from website publication.
+  The website downloads and the package contain the student templates. The rendered slides
   still include the presenter notes. Add a timer to the slides using `countdown(...)`

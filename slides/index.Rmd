@@ -9,19 +9,20 @@ output:
 [Course book](../index.html)
 
 Lecture slides for the introduction and R modules of the Data Science course. Use the arrow keys
-to move between slides and **P** to open presenter mode.
+to move between slides. Press **S** for speaker view in RevealJS, or **P** for presenter mode in legacy xaringan slides.
 
 ```{r, results='asis', echo=FALSE, message=FALSE}
 here::i_am("slides/index.Rmd")
-files <- sort(list.files(here::here("slides"),
-                         pattern = "^[0-9]{2}([_-].+)?-slides\\.Rmd$"))
+source(here::here("scripts", "generate-lecture-templates.R"), local = TRUE)
+files <- lecture_deck_sources(here::here())
 titles <- vapply(files, function(f) {
-  rmarkdown::yaml_front_matter(here::here("slides", f))$title
+  rmarkdown::yaml_front_matter(f)$title
 }, character(1))
 for (i in seq_along(files)) {
-  prefix <- sub("^([0-9]{2}(-[a-z])?)[_-].*$", "\\1", files[i])
+  file <- basename(files[i])
+  prefix <- sub("^([0-9]{2}(-[a-z])?)[_-].*$", "\\1", file)
   cat(sprintf("- [%s — %s](%s)\n", prefix, titles[i],
-              sub("\\.Rmd$", ".html", files[i])))
+              sub("\\.(Rmd|qmd)$", ".html", file)))
 }
 ```
 

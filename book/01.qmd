@@ -1,5 +1,7 @@
 ---
 lecture-number: "01"  # Important: must be present since used by _lecture-files.qmd
+editor_options: 
+  chunk_output_type: console
 ---
 
 # Introduction to data science and tools {#sec-mod-intro}
@@ -22,7 +24,7 @@ file_name <- "01.qmd"
 
 By the end of this module, you should be able to:
 
-* Describe how a computer works.
+* Describe how a computer works. 
 * Describe what Data Science (DS) is and relate DS to Business Analytics (BA).
 * Understand how to use AI and how to not use AI in this course.
 * Installed and tested R, RStudio and Quarto on your laptop.
@@ -53,6 +55,8 @@ Before the lecture, you should do the following:
   
 
 ### Slides and files needed for the lecture
+
+Open the [Lecture 1 slides](slides/01-slides.html).
 
 First, open RStudio and create an R project `ds` for the course where you can store your work. 
   

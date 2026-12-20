@@ -1,0 +1,38 @@
+/*-- scss:defaults --*/
+$body-color: #23373b;
+$link-color: #1e5c65;
+$presentation-font-size-root: 30px;
+$presentation-heading-color: #23373b;
+$presentation-heading-font-weight: 600;
+
+/*-- scss:rules --*/
+.reveal .slides section:not(#title-slide) > h2:first-of-type {
+  background-color: #23373b;
+  color: #fafafa;
+  padding: 0.25em 0.4em;
+  margin-bottom: 0.5em;
+}
+
+.reveal .question {
+  border-left: 5px solid #1e5c65;
+  background-color: #d2dee0;
+  padding: 0.3em 0.6em;
+  margin: 0.5em 0;
+}
+
+.reveal .columns img {
+  max-height: 430px;
+  object-fit: contain;
+}
+
+.reveal .font90 {
+  font-size: 90%;
+}
+
+.reveal .slide-logo {
+  max-height: 60px !important;
+}
+
+.reveal .footer a {
+  color: #333;
+}

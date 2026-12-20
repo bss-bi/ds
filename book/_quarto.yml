@@ -1,5 +1,7 @@
 project:
   type: book
+  resources:
+    - "!slides-notes/**"
   pre-render:
     - Rscript ../scripts/publish-lecture-templates.R --stage
   post-render:

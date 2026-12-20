@@ -28,75 +28,67 @@ source("scripts/render-book.R")
 
 The build script installs the local `ds` package and renders the book and lecture slides. 
 
-After the first build, preview changes with:
+**Preview course notes using**:
 
 ```r
 # Open a live preview
-quarto::quarto_preview("book", navigate = TRUE)
-
-# Stop the preview
-quarto::quarto_preview_stop()
+quarto::quarto_preview(here::here("book"), navigate = TRUE)
 
 # Build the complete book
-quarto::quarto_render("book", output_format = "html")
-
-# To preview slides (current active file)
-xaringan::inf_mr(cast_from = ".", quiet = T)
+quarto::quarto_render(here::here("book"), output_format = "html")
 ```
 
-## Adding content
+**Preview the slides**:
 
-- Add lectures by copying and modifying an existing in `book` and add the lecture 
-  to `book/_quarto.yml`. Name if `NN.qmd` where `NN` is the lecture number. 
-  Add a link to the lecture in the index page `book/index.qmd`.
-- Add slides for for lecture in `slides` by copying and modifying an existing file.
-  Name the file `NN-slides.Rmd` where `NN` is the lecture number.
+```r
+quarto::quarto_preview(
+  here::here("book/slides/01-slides.qmd"), 
+  browse = function(url) {
+    rstudioapi::viewer(
+      sub("^(https?://[^/]+).*$", "\\1/01-slides.html", url)
+    )
+  }
+)
+```
+
   To rebuild only the slides from the repository root:
 
    ```sh
    Rscript scripts/render-slides.R
    ```
 
+## Publish the book and slides
+
+Commit and push. GitHub actions automatically rebuild and publish the book and slides.
+
+
+## Adding content
+
+Lecture notes are placed in `book` and slides in `book/slides/`. To add a new lecture:
+
+- Add the lecture by copying and modifying an existing file (e.g. 01.qmd). Name 
+  it `NN.qmd` where `NN` is the lecture number. 
+- Add the lecture to `book/_quarto.yml`. 
+- Add the lectures slides by copying and modifying an existing file (e.g. 
+  01-slides.qmd). Name it `NN-slides.qmd` where `NN` is the lecture number. 
+- Put images in `book/img/`.
+- Put guiding solutions and presenter notes in `::: {.notes}` blocks.
 - Start a slide heading with `Your turn` to include it in the student lecture
   template. The build generates `ds-package/inst/lectures/NN-template.qmd` from
-  these slides for lectures listed under `book.chapters` in `book/_quarto.yml`,
-  retaining the headings and omitting presenter notes. Edit the
-  slides and commit the updated generated templates. To regenerate without
-  rendering, run `Rscript scripts/generate-lecture-templates.R`. Students copy
+  these slides for lectures listed in `book/_quarto.yml`. Students can copy
   the result to `lectures/01.qmd` with `ds::get_lecture(1)` or download it from the book.
-  Put guiding solutions after `???` on the same slides. The generator pairs
-  each task with its notes in `slides/NN-slides-solution.qmd`. The website
-  downloads and the package contain the student templates. The rendered slides
-  still include the presenter notes.
-  See [BUILDING.md](BUILDING.md) for the extraction rules.
-
+- Presenter notes are stored in `book/slides-notes/NN-slides-notes.qmd`. They are
+  generated automatically from slides with non-empty presenter notes. Slide
+  content is shown in a static preview box styled by the tracked
+  `book/slides-notes/slides-notes.css`. Generated files in this directory are
+  ignored by Git, and the entire directory is excluded from website publication.
 - You may need to use data in the exercises. These are stored in the local package `ds` 
   which stores datasets in `ds-package/inst/extdata`. Once installed, load CSV files explicitly:
 
-```r
-companies <- readr::read_csv(
-  system.file("extdata", "companies.csv", package = "ds")
-)
-```
+   ```r
+   companies <- readr::read_csv(
+     system.file("extdata", "companies.csv", package = "ds")
+   )
+   ```
 
-Run the build script again after changing the package. 
-
-
-## Repository structure
-
-| Path | Contents |
-| --- | --- |
-| `book/` | Quarto chapters (`.qmd`), images, bibliography and shared R setup. |
-| `book/_quarto.yml` | Book metadata, chapter order and output settings. |
-| `slides/` | R Markdown/xaringan slide decks, shared setup, styling and source images. |
-| `ds-package/` | The `ds` package: course datasets and the DS Exercise Quarto template. |
-| `scripts/render-book.R` | Installs the course package and compiles the book and slides. |
-| `scripts/render-slides.R` | Compiles numbered slide decks and the slide index into the book output. |
-| `scripts/generate-lecture-templates.R` | Generates lecture Quarto templates from Your turn slides. |
-| `DESCRIPTION` | R dependencies used to build the book. |
-| `renv/`, `renv.lock` | Project environment configuration and recorded package versions. |
-| `.github/workflows/render_book.yml` | Automated build and GitHub Pages publishing. |
-| `AGENTS.md` | Instructions for agents working in this repository. |
-
-
-
+  Run the build script again after changing the package.

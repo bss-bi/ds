@@ -5,6 +5,8 @@
 /book/_book/
 /book/.quarto/
 /book/downloads/
+/book/slides-notes/*
+!/book/slides-notes/slides-notes.css
 .httr-oauth
 .DS_Store
 **temp

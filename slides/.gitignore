@@ -2,6 +2,7 @@ _output/
 libs/
 img/logo.png
 img/process.png
+img/rstudio-anatomy.png
 img/*-unnamed-chunk-*
 *_cache/
 *_files/

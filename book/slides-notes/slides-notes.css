@@ -1,0 +1,95 @@
+/* Static slide previews for the instructor handouts.
+   Adapted from the palette and layout classes in book/slides/reveal.scss.
+   Keep the preview in normal document flow: no RevealJS positioning,
+   screen scaling, navigation or fragment visibility rules. */
+.slide-preview {
+  --slide-ink: #23373b;
+  --slide-accent: #1e5c65;
+  --slide-question: #d2dee0;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0.75em 0 1.25em;
+  padding: 1em 1.15em;
+  border: 1px solid var(--slide-ink);
+  border-top: 0.35em solid var(--slide-ink);
+  border-radius: 3px;
+  background-color: #fff;
+  color: var(--slide-ink);
+  font-size: 0.85em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.slide-preview > :first-child {
+  margin-top: 0;
+}
+
+.slide-preview > :last-child {
+  margin-bottom: 0;
+}
+
+.slide-preview a {
+  color: var(--slide-accent);
+}
+
+.slide-preview .columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75em;
+}
+
+.slide-preview .column {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.slide-preview .question {
+  border-left: 5px solid var(--slide-accent);
+  background-color: var(--slide-question);
+  padding: 0.3em 0.6em;
+  margin: 0.5em 0;
+}
+
+.slide-preview .question > :last-child {
+  margin-bottom: 0;
+}
+
+.slide-preview img {
+  max-width: 100%;
+  max-height: 250px;
+  height: auto;
+  object-fit: contain;
+}
+
+.slide-preview .columns img {
+  max-height: 220px;
+}
+
+.slide-preview .font90 {
+  font-size: 90%;
+}
+
+.slide-preview pre,
+.slide-preview pre code {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 540px) {
+  .slide-preview .columns {
+    flex-wrap: wrap;
+  }
+
+  .slide-preview .column {
+    flex-basis: 100%;
+  }
+}
+
+@media print {
+  .slide-preview {
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
