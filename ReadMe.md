@@ -51,11 +51,8 @@ quarto::quarto_preview(
 )
 ```
 
-  To rebuild only the slides from the repository root:
+Feel free to edit the layour of the slides by modifying `book/slides/reveal.scss`. 
 
-   ```sh
-   Rscript scripts/render-slides.R
-   ```
 
 ## Publish the book and slides
 

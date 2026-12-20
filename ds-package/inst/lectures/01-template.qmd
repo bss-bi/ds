@@ -20,7 +20,7 @@ to create an HTML document. Run code interactively while working; change
 
 ## Your turn - What would you ask the shop?
 
-An online shop tried two email campaigns, A and B. The manager asks:
+An online shop tried two email campaigns, A and B. The manager asks: 
 
 **Which campaign should we repeat to get more orders next month?**
 
@@ -37,7 +37,7 @@ Add you answers to your lecture file.
 ## Your turn - Open the campaign data
 
 Let's find out what happened in the shop's two email campaigns. Open
-`lectures/01.qmd` and run the campaign chunks in order using each chunk's *Run*
+`lectures/01.qmd` and run the chunk using its *Run*
 button.
 
 ```{r}
@@ -49,9 +49,9 @@ campaign_orders <- readr::read_csv(fn)
 glimpse(campaign_orders)
 ```
 
-With a neighbour,
+With a neighbour:
 
-- explain what one row represents.
+- Explain what one row represents.
 - Which columns would you use to compare the campaigns?
 - Can write `readr::read_csv()` without `readr::`?
 
@@ -59,8 +59,7 @@ With a neighbour,
 
 ## Your turn - Which campaign wins overall?
 
-Run the code to compare the share of emails that led to an order. Vote for a
-campaign and explain your choice using the plot.
+Run the code to compare the share of emails that led to an order. 
 
 ```{r}
 #| eval: false
@@ -78,12 +77,15 @@ ggplot(overall, aes(campaign, order_rate, fill = campaign)) +
   labs(x = "Campaign", y = "Emails leading to an order (%)")
 ```
 
+- Which campaign will you choose?
+- Explain your choice using the plot.
 
 
-## Your turn - Does your answer change by customer type?
 
-Run the same comparison separately for new and returning customers. What changes
-in the plots? Use the email counts to explain why.
+
+## Your turn - Does your answer change if consider customer type?
+
+Run the same comparison separately for new and returning customers. 
 
 ```{r}
 #| eval: false
@@ -101,6 +103,10 @@ ggplot(by_customer, aes(campaign, order_rate, fill = campaign)) +
   coord_cartesian(ylim = c(0, 35)) +
   labs(x = "Campaign", y = "Emails leading to an order (%)")
 ```
+
+- What changes in the plots? Use the email counts to explain why.
+
+
 
 
 
@@ -137,10 +143,16 @@ target_orders <- 100
 target_orders
 ```
 
-We received `{r} actual_orders - target_orders` more orders than our target.
-
 - Which chunks show code? Which show a result?
 - What number appears in the sentence? Why can R use `target_orders` there?
+- Add a sentence: We received `{r} actual_orders - target_orders` more orders than our target. Render the file and check that it shows **10**.
 
 
+# Happy coding during the course! {.center footer=false style="text-align: center;"}
+
+```{r}
+#| label: link_definitions
+#| child: !expr slide_links_file
+#| include: false
+```
 

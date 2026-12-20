@@ -6,7 +6,7 @@ format:
   revealjs:
     footer: "[Slides for Lecture L1](https://bss-bi.github.io/ds/01.html)"
 editor_options:
-  chunk_output_type: console
+  chunk_output_type: console 
 ---
 
 ```{r}
@@ -14,13 +14,13 @@ editor_options:
 #| include: false
 here::i_am("book/slides/01-slides.qmd")
 source(here::here("book", "setup.R"), local = TRUE)
-library(countdown)
+library(countdown) 
 slide_links_file <- here::here("book", "_links.md")
 ```
 
 ## Learning goals
 
-By the end of this module, you should be able to:  
+By the end of this module, you should be able to:   
 
 - Understand the course structure and how to use the course book.
 - Explain what Data Science is and how it relates to Business Analytics.
@@ -36,7 +36,7 @@ By the end of this module, you should be able to:
 
 ## Your turn - What would you ask the shop?
 
-An online shop tried two email campaigns, A and B. The manager asks:
+An online shop tried two email campaigns, A and B. The manager asks: 
 
 **Which campaign should we repeat to get more orders next month?**
 
@@ -120,7 +120,7 @@ Practise each week. Learning to program requires writing and running code. You o
 :::
 
 ::: {.column width="50%"}
-![](img/five-minute-exercise-sketch.png){fig-alt="Notebook sketch. The plan is to read the notes, run the code, and get the answer. In practice, the code throws an error, a friend helps, and fixing one line makes it work."}
+![](img/five-minute-exercise-sketch.png){fig-align="right" fig-alt="Notebook sketch. The plan is to read the notes, run the code, and get the answer. In practice, the code throws an error, a friend helps, and fixing one line makes it work."}
 :::
 
 ::::
@@ -135,14 +135,14 @@ specific dates and locations.
 
 :::: {.columns}
 
-::: {.column width="50%"}
+::: {.column width="60%"}
 - Each lecture has accompanying notes, slides, and exercises which are available in the [course notes][course-notes].
 - Follow the links in the curriculum on Brightspace.
 - Download lecture files before class.
 :::
 
-::: {.column width="50%"}
-![](img/course-notes-cartoon.png){fig-alt="A student asks what today's topic is. A classmate turns around a laptop showing Notes, Slides, and Exercises. The caption reads “Check the course notes!”"}
+::: {.column width="40%"}
+![](img/course-notes-cartoon.png){fig-align="right" fig-alt="A student asks what today's topic is. A classmate turns around a laptop showing Notes, Slides, and Exercises. The caption reads “Check the course notes!”"}
 :::
 
 ::::
@@ -160,15 +160,15 @@ The book introduction contains the acknowledgements and content license.
 
 :::: {.columns}
 
-::: {.column width="50%"}
+::: {.column width="60%"}
 - Try the exercises yourself before meeting the group. You are alone at the exam!
 - Use your study group to discuss exercises and compare approaches.
 - Explain your code and reasoning to each other.
 - Schedule fixed meeting times and locations.
 :::
 
-::: {.column width="50%"}
-![](img/group-chat-cartoon.png){fig-alt="A group chat asks, “Everyone tried the code, right?” Three people give a thumbs-up. At the study table, someone asks, “So… which button runs it?”"}
+::: {.column width="40%"}
+![](img/group-chat-cartoon.png){fig-align="right" fig-alt="A group chat asks, “Everyone tried the code, right?” Three people give a thumbs-up. At the study table, someone asks, “So… which button runs it?”"}
 :::
 
 ::::
@@ -191,7 +191,7 @@ students to discuss alternative solutions, rather than only sharing answers.
 :::
 
 ::: {.column width="50%"}
-![](img/exam.jpeg)
+![](img/exam.jpeg){fig-align="right"}
 :::
 
 ::::
@@ -247,7 +247,7 @@ Small introductions (with examples) to the packages are given on their documenta
 ## Your turn - Open the campaign data
 
 Let's find out what happened in the shop's two email campaigns. Open
-`lectures/01.qmd` and run the campaign chunks in order using each chunk's *Run*
+`lectures/01.qmd` and run the chunk using its *Run*
 button.
 
 ```{r}
@@ -259,10 +259,10 @@ campaign_orders <- readr::read_csv(fn)
 glimpse(campaign_orders)
 ```
 
-With a neighbour,
+With a neighbour:
 
 ::: {.question}
-- explain what one row represents.
+- Explain what one row represents.
 - Which columns would you use to compare the campaigns?
 - Can write `readr::read_csv()` without `readr::`?
 :::
@@ -277,10 +277,10 @@ campaign_orders <- readr::read_csv(
 glimpse(campaign_orders)
 ```
 
-Each row is one delivered email. `campaign` identifies the message, and
-`customer_type` records whether the recipient had ordered before. `ordered`
-is 1 if the recipient placed an order and 0 otherwise. Its mean is the share of
-delivered emails that led to an order. Start by comparing that share by campaign.
+- Each row is one delivered email. 
+- `campaign` identifies the message, and
+- `customer_type` records whether the recipient had ordered before. 
+- `ordered` is 1 if the recipient placed an order and 0 otherwise. Its mean is the share of delivered emails that led to an order. Start by comparing that share by campaign.
 :::
 
 ## Analytics as a data driven process
@@ -304,10 +304,10 @@ Given a business question, the analytics process is iterative and involves:
 
 ::::
 
+
 ## Your turn - Which campaign wins overall?
 
-Run the code to compare the share of emails that led to an order. Vote for a
-campaign and explain your choice using the plot.
+Run the code to compare the share of emails that led to an order. 
 
 ```{r}
 #| label: campaign_overall
@@ -325,6 +325,11 @@ ggplot(overall, aes(campaign, order_rate, fill = campaign)) +
   labs(x = "Campaign", y = "Emails leading to an order (%)")
 ```
 
+::: {.question}
+- Which campaign will you choose?
+- Explain your choice using the plot.
+:::
+
 ::: {.notes}
 ```{r}
 #| eval: true
@@ -341,15 +346,18 @@ ggplot(overall, aes(campaign, order_rate, fill = campaign)) +
   labs(x = "Campaign", y = "Emails leading to an order (%)")
 ```
 
-Both campaigns sent 1,100 emails. Campaign A generated 110 orders (10.0%) and
-Campaign B generated 287 (26.1%). B leads in the overall comparison. Ask for
-votes before revealing the next slide.
+Both campaigns sent 1,100 emails. 
+
+- Campaign A generated 110 orders (10.0%) and
+- Campaign B generated 287 (26.1%). 
+- B leads in the overall comparison.
+<!--  Ask for votes before revealing the next slide. -->
 :::
 
-## Your turn - Does your answer change by customer type?
 
-Run the same comparison separately for new and returning customers. What changes
-in the plots? Use the email counts to explain why.
+## Your turn - Does your answer change if consider customer type?
+
+Run the same comparison separately for new and returning customers. 
 
 ```{r}
 #| label: campaign_by_customer
@@ -367,6 +375,12 @@ ggplot(by_customer, aes(campaign, order_rate, fill = campaign)) +
   coord_cartesian(ylim = c(0, 35)) +
   labs(x = "Campaign", y = "Emails leading to an order (%)")
 ```
+
+::: {.question}
+- What changes in the plots? Use the email counts to explain why.
+:::
+
+
 
 ::: {.notes}
 ```{r}
@@ -430,14 +444,16 @@ that skill to the practice they will need for the exam.
 2. Set *Use code assistant* to *(None)*.
 3. Click *Apply*, then *OK*.
 
-If the separate *Posit Assistant* chat is installed, leave it unused. The
+If the separate *Posit Assistant* chat is installed, uninstall it. The
 Assistant setting controls code suggestions. RStudio's ordinary completion
 of existing names can stay on.
 
 ::: {.notes}
-If students need help with the separate chat, point them to the instructions
+- If students need help with the separate chat, point them to the instructions
 under “How to use AI during the course” in the lecture notes.
+- Use the tutors.
 :::
+
 
 ## Ask AI for one hint at a time
 
@@ -488,21 +504,20 @@ target_orders <- 100
 target_orders
 ```
 
-We received <code>&#96;{r} actual_orders - target_orders&#96;</code> more orders than our target.
-
 ::: {.question}
 - Which chunks show code? Which show a result?
 - What number appears in the sentence? Why can R use `target_orders` there?
+- Add a sentence: We received <code>&#96;{r} actual_orders - target_orders&#96;</code> more orders than our target. Render the file and check that it shows **10**.
 :::
 
 ::: {.notes}
 - `eval: false` displays the code without running it. It produces no result and creates no `forecast_orders` object.
 - `echo: false` runs the code and displays `110`. The report hides the code.
 - `include: false` runs the code and creates `target_orders`. It hides both the code and the printed result.
-- The final sentence shows **10**. Quarto evaluates the inline expression after the chunks have defined `actual_orders` and `target_orders`.
-:::
+- The final sentence shows **10**. Quarto evaluates the inline expression after the chunks have defined `actual_orders` and `target_orders`. 
+::: 
 
-## Happy coding during the course! {.center background-color="#23373b"}
+# Happy coding during the course! {.center footer=false style="text-align: center;"}
 
 ```{r}
 #| label: link_definitions
