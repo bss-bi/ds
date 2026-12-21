@@ -52,65 +52,179 @@ Before the lecture, you should do the following:
 **Files needed for the lecture**
 
 {{< include _lecture-files.qmd >}}
+
+
+## Conditionals and control flow {#sec-r-dc-loops-cond}
+
+An excellent introduction to conditionals and if statements is given in [Chapter 1][datacamp-r-intermediate-chap1] of the interactive DataCamp course [Intermediate R][datacamp-r-intermediate]. Please complete the chapter before continuing.
+
+Some functions are also useful for comparing logical data types. Consider this example:
+
+```{r}
+x <- c(1, 3, 5, 10, 2, 17, 11, NA, 4)
+x > 10  # are the elements greater that 10
+any(x > 10)  # are any of the elements greater that 10
+all(x > 10)  # are all of the elements greater that 10
+all(x < 20)  # are all of the elements greater that 20
+all(x < 20, na.rm = TRUE)  # are all of the elements greater that 20
+```
+That is, functions `any` and `all` can be used to join logical values in vectors.
+
+Some if statements can be written alternatively using function `if_else`:
+
+```r
+if_else(condition, true, false, missing = NULL)
+```
+
+For example:
+
+```{r}
+x <- c(-5:5, NA)
+x
+
+## using if and for
+res <- rep("", length(x))
+for (i in seq_along(x)) {
+  if (is.na(x[i])) res[i] <- "missing"
+  else if (x[i] < 0) res[i] <- "negative"
+  else res[i] <- "positive"
+}
+res
+
+## implicit if statement
+res <- rep("", length(x))
+res
+res[x < 0] <- "negative"
+res[x >= 0] <- "positive"
+res[is.na(x)] <- "missing"
+res
+
+## using if_else
+res <- if_else(x < 0, "negative", "positive", "missing")
+res
+```
+
+
+## Loops {#sec-r-loops}
+
+An excellent introduction to conditionals and if statements is given in [Chapter 2][datacamp-r-intermediate-chap2] of the interactive DataCamp course [Intermediate R][datacamp-r-intermediate]. Please complete the chapter before continuing (stop when Chapter 2 finishes).
+
+Loops in R may be slow. However, not if you follow some golden rules:
+
+* Do not use a loop when a vectorized alternative exists.
+* Do not grow objects (via `c`, `cbind`, etc) during the loop - R has to create a new object and copy across the information just to add a new element or row/column. Instead, allocate an object to hold the results and fill it in during the loop.
+
+As an example, consider the for loop with 4 iterations:
+
+```{r}
+i_val <- c(1,2,6,9)
+res <- rep(NA,4)
+res
+for (idx in 1:length(i_val)) {
+  res[idx] <- 6 * i_val[idx] + 9
+}
+res
+```
+
+Note we allocate memory for the result vector before the loop so we do not have to grow the result object. Next, we calculate results $6i+9$ using a loop. Be careful here! This is not the same:
+
+```{r}
+res <- rep(NA,4)
+for (i in i_val) {
+  res[i] <- 6 * i + 9
+}
+res
+```
+
+In this example, however, we can use a vectorized alternative:
+
+```{r}
+res <- 6 * i_val + 9
+res
+```
+
+where the operation is applied to each element in the vector.
+
+Nested for loops is also possible. A simple example of a nested loop:
+
+```{r}
+for (i in 1:3) {
+  for (j in 1:2) {
+    cat(str_c("i =", i, " j = ",j, "\n"))
+  }
+}
+```
+
+We here use the function `cat` to print out a string (`\n` indicates new line). Note how the nested loops are executed:
+
+* Set `i = 1` (outer loop)
+   - Set `j = 1` (inner loop), `i` stays 1
+   - Set `j = 2` (inner loop), `i` stays 1
+   - Inner loop finishes, proceed with outer loop.
+* Increase `i = 2` (outer loop)
+   - Set `j = 1` (inner loop), `i` stays 2
+   - Set `j = 2` (inner loop), `i` stays 2
+   - Inner loop finishes, proceed with outer loop.
+* Increase `i = 3` (outer loop)
+   - Set `j = 1` (inner loop), `i` stays 3
+   - Set `j = 2` (inner loop), `i` stays 3
+   - Inner loop finishes, proceed with outer loop.
+* Outer loop finishes as well (we looped over `i in 1:3`). Job done.
+
+Nested loops can be used to iterate over matrices or data frames:
+
+```{r}
+mat <- matrix(NA, nrow = 2, ncol = 3)
+mat
+for (i in 1:nrow(mat)) {
+  for (j in 1:ncol(mat)) {
+     mat[i,j] <- (i-1)*ncol(mat) + j
+     cat(str_c("Entry (", i, ", ", j, ") = ", mat[i,j], "\n"))
+  }
+}
+mat
+```
+
+Often you can replace nested loops with a single loop by using `expand_grid`:
+
+```{r}
+library(tidyverse)  # load function expand_grid
+mat <- matrix(NA, nrow = 2, ncol = 3)
+ite <- expand_grid(i = 1:2, j=1:3)
+ite
+for (r in 1:nrow(ite)) { # iterate over rows
+   i <- ite$i[r]
+   j <- ite$j[r]
+   mat[i,j] <- (i-1)*ncol(mat) + j
+   cat(str_c("Entry (", i, ", ", j, ") = ", mat[i,j], "\n"))
+}
+mat
+```
+
+Note `expand_grid` creates a data frame with all combinations. This way of looping is a more flexible approach since you can
+
+* nest more loops by adding more columns to `ite`,
+* add different values in each column.
+
+For instance, if you only want to calculate values for row 2 and columns 1 and 3 the code becomes:
+
+```{r}
+mat <- matrix(NA, nrow = 2, ncol = 3)
+ite <- expand_grid(i = 2, j = c(1,3))
+ite
+for (r in 1:nrow(ite)) { # iterate over rows
+   i <- ite$i[r]
+   j <- ite$j[r]
+   mat[i,j] <- (i-1)*ncol(mat) + j
+   cat(str_c("Entry (", i, ", ", j, ") = ", mat[i,j], "\n"))
+}
+mat
+```
+
+
+
+
  
-## Pipes {#sec-basics1-pipes}
-
-Most functions support the pipe operator which is a powerful tool for clearly expressing a sequence of multiple operations. The native pipe operator is `|>`, but you may also use the pipe operator `%>%`, that comes from the magrittr package and is loaded automatically when you load tidyverse.
-
-To insert the pipe operator, you may use the RStudio keyboard shortcut Ctrl+Shift+M. This by default uses the `%>%` pipe operator. If you want to use the native open *Tools > Global Options... > Code* and check mark *Use native pipe operator ...* (recommended).
-
-Consider the following code:
-
-```{r}
-# calculate x as a sequence of operations
-x <- 16
-x <- sqrt(x)
-x <- log2(x)
-x
-# same as
-y <- log2(sqrt(16))
-y
-```
-
-Note we here calculate `x` using a sequence of operations:
-
-$$ \mbox{original data (x)}
-\rightarrow \mbox{ sqrt }
-\rightarrow \mbox{ log2 }. $$
-
-That is, we take what is left of the arrow (the object `x`) and put it into the function on the right of the arrow. These operations can be done using the pipe operator:
-
-```{r}
-library(tidyverse)
-x <- 16
-x <- x |>
-   sqrt() |>
-   log2()
-x
-```
-In general, the pipe _sends_ the result of the left side of the pipe to be the first argument of the function on the right side of the pipe. That is, you may have other arguments in your functions:
-
-```{r}
-16 |> sqrt() |> log2()
-16 |> sqrt() |> log(base = 2)   # equivalent
-```
-
-The above example is simple but illustrates that you can use pipes to skip intermediate assignment operations. Later you will do more complex pipes when we consider data wrangling. For instance,
-
-```{r}
-mtcars |> select(cyl, gear, hp, mpg) |> filter(gear == 4, cyl == 4)
-```
-
-selects the columns related to cylinders, gears, horse power and miles, and then rows with cars having four cylinders and gears. For a more detailed introduction to pipes see [Chapter 18][r4ds-pipes] in @r4ds.
-
-
-```{r}
-#| label: "end_rbasics"
-#| include: false
-unlink(c("avg_x.txt", "toy_line_plot.pdf"))
-```
-
-
 
 
 
@@ -118,199 +232,6 @@ unlink(c("avg_x.txt", "toy_line_plot.pdf"))
 
 {{< include _exercise-text.qmd >}}
 
-### Exercise (piping)
-
-*Solve this exercise using a script file (e.g. `exercises/2-5-1_pipe.R`), i.e don't use the exercise template. Remember that you can run a line in the file using Ctrl+Enter.*
-
-The pipe `|>` can be used to perform operations sequentially without having to define intermediate objects (Ctrl+Shift+M). Have a look at the dataset `mtcars`:
-
-```{r}
-#| eval: false
-head(mtcars)
-?mtcars
-```
-
-The pipe
-
-```{r}
-library(tidyverse)
-mtcars |> select(cyl, gear, hp, mpg) |> filter(gear == 4 & cyl == 4)
-```
-
-selects the columns related to cylinders, gears, horse power and miles, and then rows with cars having four cylinders and (operator `&`) gears.
-
-1) Create a pipe that selects columns related to miles, horsepower, transmission and gears.
-
-   ::: {.callout-warning collapse="true" title="Hint"}
-   ```{r}
-   #| eval: false
-   mtcars |>
-      select(___, ___, ___, ___)
-   ```
-   :::
-
-   ::: {.callout-warning collapse="true" title="Solution"}
-   ```{r}
-   mtcars |>
-      select(mpg, hp, am, gear)
-   ```
-   :::
-
-
-2) Given the answer in 1), filter so cars have miles less than 20 and 4 gears.
-
-   ::: {.callout-warning collapse="true" title="Hint"}
-   ```{r}
-   #| eval: false
-   mtcars |>
-      select(mpg, hp, am, gear) |>
-      filter(___, ___)
-   ```
-   :::
-
-   ::: {.callout-warning collapse="true" title="Solution"}
-   ```{r}
-   mtcars |>
-      select(mpg, hp, am, gear) |>
-      filter(mpg < 20, gear == 4)
-   ```
-   :::
-
-
-3) Given the answer in 1), filter so cars have miles less than 20 or 4 gears. The "or" operator in R is `|`.
-
-   ::: {.callout-warning collapse="true" title="Hint"}
-   ```{r}
-   #| eval: false
-   mtcars |>
-      select(mpg, hp, am, gear) |>
-      filter(___ | ___)
-   ```
-   :::
-
-   ::: {.callout-warning collapse="true" title="Solution"}
-   ```{r}
-   mtcars |>
-      select(mpg, hp, am, gear) |>
-      filter(mpg < 20 | gear == 4)
-   ```
-   :::
-
-
-4) Create a pipe that filters the cars having miles less than 20 and 4 gears and selects columns related to weight and engine.
-
-   ::: {.callout-warning collapse="true" title="Hint"}
-   ```{r}
-   #| eval: false
-   mtcars |>
-      filter(mpg < 20, gear == 4) |>
-      select(___, ___)
-   ```
-   :::
-
-   ::: {.callout-warning collapse="true" title="Solution"}
-   ```{r}
-   mtcars |>
-      filter(mpg < 20, gear == 4) |>
-      select(wt, vs)
-   ```
-   :::
-
-
-5) Solve Question 4 without the pipe operator.
-
-   ::: {.callout-warning collapse="true" title="Hint"}
-   ```{r}
-   #| eval: false
-   dat <- mtcars
-   dat <- filter(dat, ___)
-   dat <- select(dat, ___)
-   dat
-   ```
-   :::
-
-   ::: {.callout-warning collapse="true" title="Solution"}
-   ```{r}
-   dat <- mtcars
-   dat <- filter(dat, mpg < 20, gear == 4)
-   dat <- select(dat, wt, vs)
-   dat
-   ```
-   :::
-
-
-### Exercise (working dir)
-
-*Do this exercise from the Console in RStudio.*
-
-When reading and writing to local files, your working directory becomes important. You can get and set the working directory using functions `getwd` and `setwd`.
-
-Set the working directory to the project directory using the menu: **Session > Set Working Directory > To Project Directory**. Now let us create some files:
-
-```{r}
-#| eval: false
-   library(tidyverse)
-   dir.create("subfolder", showWarnings = FALSE)
-   write_file("Some text in a file", file = "test1.txt")
-   write_file("Some other text in a file", file = "subfolder/test2.txt")
-```
-
-1) Which folders and files have been created? You may have a look in the **Files** tab in RStudio.
-
-We can read the file again using:
-
-```{r}
-#| eval: false
-read_file("test1.txt")
-```
-
-
-2) Read the file `test2.txt`.
-
-   ::: {.callout-warning collapse="true" title="Hint"}
-   ```{r}
-   #| eval: false
-   read_file("subfolder/___")
-   ```
-   :::
-
-   ::: {.callout-warning collapse="true" title="Solution"}
-   ```{r}
-   #| eval: false
-   read_file("subfolder/test2.txt")
-   ```
-   :::
-
-
-3) Set the working directory to `subfolder` using function `setwd`. Note that `setwd` supports relative paths. Check that you are in the right working directory using `getwd`. You may also have a look at the files in the directory using function `list.files`.
-
-
-4) Read files `test1.txt` and `test2.txt`. Note that in relative paths `../` means going to the parent folder.  What is different compared to Question 2?
-
-   ::: {.callout-warning collapse="true" title="Hint"}
-   ```{r}
-   #| eval: false
-   setwd("subfolder")  # done in Q3
-   read_file("../___")
-   read_file("___")
-   ```
-   :::
-
-   ::: {.callout-warning collapse="true" title="Solution"}
-   ```{r}
-   #| eval: false
-   setwd("subfolder")  # done in Q3
-   read_file("../test1.txt")
-   read_file("test2.txt")
-   ```
-   :::
-
-
-```{r}
-#| include: false
-unlink("subfolder", recursive = TRUE)
-unlink("test1.txt")
-```
 
 
 ### Exercise (vectors)
@@ -466,160 +387,7 @@ unlink("test1.txt")
     :::
 
 
-### Exercise (matrices)
 
-*Solve this exercise using a script file, i.e don't use the exercise template..*
-
-Consider matrices
-
-```{r}
-m1 <- matrix(c(37, 8, 51, NA, 50, 97, 86, NA, 84, 46, 17, 62L), nrow = 3)
-m2 <- matrix(c(37, 8, 51, NA, 50, 97, 86, NA, 84, 46, 17, 62L), nrow = 3, byrow = TRUE)
-m3 <- matrix(c(37, 8, 51, NA, 50, 97, 86, NA, 84, 46, 17, 62L), ncol = 3)
-```
-
-1) What is the difference between the three matrices (think/discuss before running the code).
-
-
-2) Calculate the row sums of `m1` and column sums of `m2` ignoring `NA` values. Hint: have a look at the documentation of `rowSums`.
-
-   ::: {.callout-warning collapse="true" title="Hint"}
-   ```{r}
-   #| eval: false
-   rowSums(___, na.rm = ___)
-   colSums(___, na.rm = ___)
-   ```
-   :::
-
-   ::: {.callout-warning collapse="true" title="Solution"}
-   ```{r}
-   rowSums(m1, na.rm = T)
-   colSums(m2, na.rm = T)
-   ```
-   :::
-
-
-3) Add row `c(1, 2, 3, 4)` as last row to `m1`.
-
-   ::: {.callout-warning collapse="true" title="Hint"}
-   ```{r}
-   #| eval: false
-   rbind(___, ___)
-   ```
-   :::
-
-   ::: {.callout-warning collapse="true" title="Solution"}
-   ```{r}
-   rbind(m1, c(1, 2, 3, 4))
-   ```
-   :::
-
-
-4) Add row `c(1, 2, 3, 4)` as first row to `m1`.
-
-   ::: {.callout-warning collapse="true" title="Hint"}
-   ```{r}
-   #| eval: false
-   rbind(___, ___)
-   ```
-   :::
-
-   ::: {.callout-warning collapse="true" title="Solution"}
-   ```{r}
-   rbind(c(1, 2, 3, 4), m1)
-   ```
-   :::
-
-
-5) Add column `c(1, 2, 3, 4)` as last column to `m3`.
-
-   ::: {.callout-warning collapse="true" title="Hint"}
-   ```{r}
-   #| eval: false
-   cbind(___, ___)
-   ```
-   :::
-
-   ::: {.callout-warning collapse="true" title="Solution"}
-   ```{r}
-   cbind(m3, c(1, 2, 3, 4))
-   ```
-   :::
-
-
-6) Select the element in row 2 and column 4 of `m1`.
-
-   ::: {.callout-warning collapse="true" title="Solution"}
-   ```{r}
-   m1[2,4]
-   ```
-   :::
-
-
-7) Select elements in rows 2-3 and columns 1-2 of `m1`.
-
-   ::: {.callout-warning collapse="true" title="Hint"}
-   ```{r}
-   #| eval: false
-   m1[2:3,___]
-   ```
-   :::
-
-   ::: {.callout-warning collapse="true" title="Solution"}
-   ```{r}
-   m1[2:3,1:2]
-   ```
-   :::
-
-
-8) Select elements in row 3 and columns 1, 3 and 4 of `m1`.
-
-   ::: {.callout-warning collapse="true" title="Hint"}
-   ```{r}
-   #| eval: false
-   m1[3,___]
-   ```
-   :::
-
-   ::: {.callout-warning collapse="true" title="Solution"}
-   ```{r}
-   m1[3, c(1,3,4)]
-   ```
-   :::
-
-
-9) Select elements in row 3 of `m1`.
-
-   ::: {.callout-warning collapse="true" title="Solution"}
-   ```{r}
-   m1[3,]
-   ```
-   :::
-
-
-10) Select all `NA` elements in `m2`.
-
-    ::: {.callout-warning collapse="true" title="Hint"}
-    ```{r}
-    #| eval: false
-    m2[is.na(___)]
-    ```
-    :::
-
-    ::: {.callout-warning collapse="true" title="Solution"}
-    ```{r}
-    m2[is.na(m2)]
-    ```
-    :::
-
-
-11) Select all elements greater that 50 in `m2`.
-
-    ::: {.callout-warning collapse="true" title="Solution"}
-    ```{r}
-    m2[m2 > 50]
-    ```
-    :::
 
 
 ### Exercise (data frames)
@@ -962,6 +730,546 @@ str_detect(str2, "BA")  # detect a pattern
 
 
 
+
+
+
+### Exercise (conditional expressions) {#sec-ex-r-conditional-expressions}
+
+*Solve this exercise using a script file*
+
+1) Consider object `x`:
+
+   ```{r}
+   x <- c(1,2,-3,4)
+   ```
+
+   What will this conditional expression return?
+
+   ```{r}
+   #| eval: false
+   if(all(x>0)){
+    print("All Postives")
+   } else {
+    print("Not all positives")
+   }
+   ```
+
+2) What will the following expressions return?
+
+   ```{r}
+   #| eval: false
+   x <- c(TRUE, FALSE, TRUE, TRUE)
+   all(x)
+   any(x)
+   any(!x)
+   all(!x)
+   ```
+
+3) Which of the expressions above is always `FALSE` when at least one entry of a logical vector `x` is TRUE?
+
+Consider vector:
+
+```{r}
+library(tidyverse)
+x <- 1:15
+x
+```
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+if_else(x < 7, as.integer(0), x)
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r}
+#| eval: false
+if_else(x < 7, as.integer(___), ___)
+```
+:::
+
+4) Use the `if_else` function to set elements with value below 7 to 0.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+if_else(x < 7 | x > 10, NA_integer_, x)
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r}
+#| eval: false
+if_else(___, NA_integer_, ___)
+```
+:::
+
+5) Use the `if_else` function to set elements with value below 7 or above 10 to `NA_integer_` (which is the NA/missing value of an integer).
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+x <- sample(c(1:10,NA,5.5), 1)
+if (is.na(x)) {
+  y <- "missing"
+} else if (x %% 2 == 0) {
+  y <- "even"
+} else if (x %% 2 == 1) {
+  y <- "odd"
+} else if (x %% 1 > 0) {
+  y <- "decimal"
+}
+x
+y
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r}
+#| eval: false
+x <- sample(c(1:10,NA,5.5), 1)
+if (is.na(x)) {
+  y <- ___
+} else if (x %% 2 == 0) {
+  ___
+} else if (___) {
+  ___
+} else if (___) {
+  y <- "decimal"
+}
+x
+y
+```
+:::
+
+6) Consider code
+
+   ```{r}
+   x <- sample(c(1:10,NA,5.5), 1)
+   x
+   ```
+
+   which generates a number from the vector `c(1:10,NA,5.5)`.
+
+   Write code which set object `y` equal to "even" if `x` is even, "odd" if `x` is odd, "decimal" if `x` has a decimal not zero and "missing" if `x` is `NA`. Hint: have a look at `?'%%'` (the modulo operator).
+
+
+### Exercise (loops) {#sec-ex-r-loops}
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+x <- rep(NA,4)
+for (i in 1:4) {
+  x[i] <- 2 * i + 4
+}
+x
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r}
+#| eval: false
+x <- rep(NA,4)
+for (i in 1:4) {
+  x[i] <- ___
+}
+x
+```
+:::
+
+1) Using a `for` loop, create a vector having values $2i + 4$ given $i=1\ldots 4$.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+i_val <- c(2, 5, 6, 12)
+x <- rep(NA, length(i_val))
+for (idx in 1:length(i_val)) {
+  x[idx] <- 2 * i_val[idx] + 4
+}
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r}
+#| eval: false
+i_val <- c(2, 5, 6, 12)
+x <- rep(NA, length(i_val))
+for (idx in 1:length(i_val)) {
+  x[idx] <- ___
+}
+```
+:::
+
+2) Using a `for` loop, create a vector having values $2i + 4$ given $i=2,5,6,12$.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+i_val <- c(2, 5, 6, 12)
+x <- rep(NA, length(i_val))
+idx <- 1
+while (idx < 5) {
+  x[idx] <- 2 * i_val[idx] + 4
+  idx <- idx + 1
+}
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r}
+#| eval: false
+i_val <- c(2, 5, 6, 12)
+x <- rep(NA, length(i_val))
+idx <- 1
+while (idx < 5) {
+  x[idx] <- ___
+  idx <- ___
+}
+```
+:::
+
+3) Solve Question 2 using a `while` loop.
+
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+2 * 1:4 + 4             # Q1
+2* c(2, 5, 6, 12) + 4   # Q2
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r}
+#| eval: false
+2 * ___ + 4             # Q1
+___   # Q2
+```
+:::
+
+4) Solve Questions 1 and 2 using a vectorized alternative.
+
+
+### Exercise (search vector) {#sec-ex-r-search-vector}
+
+*This exercise is a slightly modified version an exam assignment (reexam 2021-A1).*
+
+Consider the vector:
+
+```{r}
+v <- c(9, 19, 2, 8, NA, 12, 9, 23, NA, 34)
+v
+```
+
+<!-- Q1 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+any(v <= 2)
+```
+
+Yes since the vector contains 2.
+:::
+
+1) Is any of the entries in `v` below or equal to 2?
+
+<!-- Q2 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+all(v >= 2)
+```
+
+We don't know since we have missing values.
+:::
+
+2) Is all of the entries in `v` above or equal to 2?
+
+<!-- Q3 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+any(is.na(v))
+```
+
+Yes, since `v` contains `NA` values.
+:::
+
+3) Does `v` have missing values?
+
+<!-- Q4 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+which(v > 10)
+```
+
+The indicies are show above.
+:::
+
+4) Which entries in `v` are above 10? You must return the indices, e.g. the index of `v[3]` is 3.
+
+
+<!-- Q5 -->
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+res <- if_else(v < 10, v, 0, 0)
+res
+```
+
+We use `if_else` to set values.
+:::
+
+5) Create a vector `res` where `res[i]` is equal to `v[i]` if `v[i]` is less than 10 and otherwise zero (also if `v[i]` is `NA`).
+
+
+### Exercise (calculating distances) {#sec-ex-dist}
+
+Consider zip codes in Jutland:
+
+```{r}
+library(tidyverse)
+zips <- read_csv(system.file("extdata", "zips.csv", package = "ds"))
+zips
+```
+
+We want to calculate distances between a subset of zip areas:
+
+```{r}
+idx <- sample(1:nrow(zips), 5, replace = F)
+dat <- zips[idx,]
+dat
+distance_mat <- matrix(NA, nrow = length(idx), ncol = length(idx))
+colnames(distance_mat) <- str_c(dat$postal_code, dat$place_name, sep = " ")
+rownames(distance_mat) <- colnames(distance_mat)
+distance_mat
+```
+
+We can find average distances between two zip codes in `dat` using function:
+
+```{r}
+library(geodist)
+get_dist <- function(i, j) {
+   return(geodist(dat[i, ], dat[j, ], measure = "haversine") / 1000)  # convert to km (return in meters)
+}
+get_dist(1, 3) # distance between row 1 and 3
+```
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+for(i in 1:nrow(distance_mat)) {
+   for(j in 1:ncol(distance_mat)) {
+      if (i>j) {distance_mat[i,j] <- distance_mat[j,i]; next}   # assume symmetric distances
+      if (!is.na(distance_mat[i,j])) next   # value already calculated
+      if (i==j) {distance_mat[i,j] <- 0; next}
+      distance_mat[i,j] <- get_dist(i, j)
+   }
+}
+distance_mat
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r}
+#| eval: false
+for(i in 1:nrow(distance_mat)) {
+   for(j in 1:ncol(distance_mat)) {
+      if (i>j) {__}   # assume symmetric distances
+      if (!is.na(distance_mat[i,j])) next   # value already calculated
+      if (i==j) {__; next}
+      __
+   }
+}
+distance_mat
+```
+:::
+
+Use nested for loops to fill `distance_mat` with distances. Assume that the distance from a to b is the same as from b to a. That is, you only have to call the function once for two zip codes.
+
+
+### Exercise (expand_grid) {#sec-ex-r-expand}
+
+::: {.callout-warning collapse="true" title="Solution"}
+```{r}
+ite <- expand_grid(i = c(1,5), j = 2:3)
+ite
+distance_mat <- matrix(NA, nrow = length(idx), ncol = length(idx))
+for(r in 1:nrow(ite)) {
+   i <- ite$i[r]
+   j <- ite$j[r]
+   if (!is.na(distance_mat[j,i])) {distance_mat[i,j] <- distance_mat[j,i]; next}   # assume symmetric distances
+   if (!is.na(distance_mat[i,j])) next   # value already calculated
+   if (i==j) {distance_mat[i,j] <- 0; next}
+   distance_mat[i,j] <- get_dist(i, j)
+}
+distance_mat
+```
+:::
+::: {.callout-warning collapse="true" title="Hint"}
+```{r}
+#| eval: false
+ite <- expand_grid(i = __, j = __)
+ite
+distance_mat <- matrix(NA, nrow = length(idx), ncol = length(idx))
+for(r in 1:nrow(ite)) {
+   i <- ite$i[r]
+   j <- __
+   if (!is.na(distance_mat[j,i])) {__; next}   # assume symmetric distances
+   if (!is.na(distance_mat[i,j])) next   # value already calculated
+   if (i==j) {distance_mat[i,j] <- 0; next}
+   distance_mat[i,j] <- __
+}
+distance_mat
+```
+:::
+
+Consider the solution of Exercise @sec-ex-dist and assume that you only want to calculate the distance from rows 1 and 5 to rows 2 and 3 in `dat`. Modify the solution using `expand_grid` so only one loop is used.
+
+
+
+
+### Exercise (matrices)
+
+*Solve this exercise using a script file, i.e don't use the exercise template..*
+
+Consider matrices
+
+```{r}
+m1 <- matrix(c(37, 8, 51, NA, 50, 97, 86, NA, 84, 46, 17, 62L), nrow = 3)
+m2 <- matrix(c(37, 8, 51, NA, 50, 97, 86, NA, 84, 46, 17, 62L), nrow = 3, byrow = TRUE)
+m3 <- matrix(c(37, 8, 51, NA, 50, 97, 86, NA, 84, 46, 17, 62L), ncol = 3)
+```
+
+1) What is the difference between the three matrices (think/discuss before running the code).
+
+
+2) Calculate the row sums of `m1` and column sums of `m2` ignoring `NA` values. Hint: have a look at the documentation of `rowSums`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   rowSums(___, na.rm = ___)
+   colSums(___, na.rm = ___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   rowSums(m1, na.rm = T)
+   colSums(m2, na.rm = T)
+   ```
+   :::
+
+
+3) Add row `c(1, 2, 3, 4)` as last row to `m1`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   rbind(___, ___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   rbind(m1, c(1, 2, 3, 4))
+   ```
+   :::
+
+
+4) Add row `c(1, 2, 3, 4)` as first row to `m1`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   rbind(___, ___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   rbind(c(1, 2, 3, 4), m1)
+   ```
+   :::
+
+
+5) Add column `c(1, 2, 3, 4)` as last column to `m3`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   cbind(___, ___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   cbind(m3, c(1, 2, 3, 4))
+   ```
+   :::
+
+
+6) Select the element in row 2 and column 4 of `m1`.
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   m1[2,4]
+   ```
+   :::
+
+
+7) Select elements in rows 2-3 and columns 1-2 of `m1`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   m1[2:3,___]
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   m1[2:3,1:2]
+   ```
+   :::
+
+
+8) Select elements in row 3 and columns 1, 3 and 4 of `m1`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   m1[3,___]
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   m1[3, c(1,3,4)]
+   ```
+   :::
+
+
+9) Select elements in row 3 of `m1`.
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   m1[3,]
+   ```
+   :::
+
+
+10) Select all `NA` elements in `m2`.
+
+    ::: {.callout-warning collapse="true" title="Hint"}
+    ```{r}
+    #| eval: false
+    m2[is.na(___)]
+    ```
+    :::
+
+    ::: {.callout-warning collapse="true" title="Solution"}
+    ```{r}
+    m2[is.na(m2)]
+    ```
+    :::
+
+
+11) Select all elements greater that 50 in `m2`.
+
+    ::: {.callout-warning collapse="true" title="Solution"}
+    ```{r}
+    m2[m2 > 50]
+    ```
+    :::
 
 
 
