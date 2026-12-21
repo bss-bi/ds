@@ -12,15 +12,6 @@ here::i_am("book/01.qmd")
 source("setup.R")
 ```
 
-```{r}
-#| include: false
-file_name <- "01.qmd"
-# module_number_prefix <- str_split_fixed(file_name, "-", 2)[1]
-# module_number <- as.numeric(module_number_prefix)
-# module_name <- str_split_fixed(file_name, "-", 2)[2]
-```
-
-
 ## Learning outcomes {#sec-intro-lo}
 
 By the end of this module, you should be able to:
@@ -54,12 +45,6 @@ Before the lecture, you should do the following:
   
 - Understand what reproducible research and reproducible code is. Read @sec-intro-reproducible.
   
-
-```{r}
-#| echo: false
-#| output: asis
-cat(lecture_slide_links(tools::file_path_sans_ext(file_name), "Introduction to Data Science"))
-```
 
 ### Files needed for the lecture
 

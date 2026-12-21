@@ -1,10 +1,21 @@
-For this lecture, you will need to download the lecture template file. From the RStudio run:
+```{r}
+#| include: false
+lecture_number <- rmarkdown::metadata[["lecture-number"]]
+slide_labels <- c(uk = "English", dk = "Danish")
+slide_files <- paste0(lecture_number, "-slides-", names(slide_labels))
+# The book renders before the slides, so check the source decks.
+available <- file.exists(here::here("book", "slides", paste0(slide_files, ".qmd")))
+slide_links <- sprintf("[%s](slides/%s.html)", slide_labels[available], slide_files[available])
+```
 
+`r I(if (length(slide_links)) paste("The lecture slides can be found here:", paste(slide_links, collapse = " | ")) else "")`
+
+The lecture template file can be downloaded from the RStudio:
 
 ```r
 # install.packages("remotes")  # run this if remotes is not installed.
-remotes::install_github("bss-bi/ds", subdir = "ds-package") # so you have the latest version of the ds package
+remotes::install_github("bss-bi/ds", subdir = "ds-package") # run so have the latest version of the ds package
 ds::get_lecture({{< meta lecture-number >}})
 ```
 
-You can also download the file for this lecture <a href="downloads/{{< meta lecture-number >}}-template.qmd" download="{{< meta lecture-number >}}.qmd">here</a> and save it in your `lectures` folder.
+You can also download it <a href="downloads/{{< meta lecture-number >}}-template.qmd" download="{{< meta lecture-number >}}.qmd">here</a> and save it in your `lectures` folder.

@@ -21,7 +21,7 @@ book:
   chapters:
     - index.qmd
     - 01.qmd
-    # - 02.qmd
+    - 02.qmd
     # - 03.qmd
     - references.qmd
   appendices:

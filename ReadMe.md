@@ -70,8 +70,9 @@ Lecture notes are placed in `book` and slides in `book/slides/`. To add a new le
   `01-slides-uk.qmd`). Name it `NN-slides-uk.qmd` where `NN` is the lecture number.
 - Use GPT to translate it to Danish and save it as `NN-slides-dk.qmd`.
   Follow the Danish translation instructions in `AGENTS.md`.
-  Update the path in `here::i_am()` in each deck. In the chapter, use
-  `lecture_slide_links(number, title)` in an as-is R chunk to link available languages.
+  Update the path in `here::i_am()` in each deck. Set the chapter's `lecture-number`
+  metadata to `"NN"` and include `_lecture-files.qmd` to link available slide decks
+  and the student template.
   The English deck supplies the shared exercises when both languages exist.
 - Put images in `book/img/`.
 - Put guiding solutions and presenter notes in `::: {.notes}` blocks.
