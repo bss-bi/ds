@@ -71,7 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./references.html" rel="next">
+<link href="./02.html" rel="next">
 <link href="./index.html" rel="prev">
 <link href="./img/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
@@ -165,6 +165,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="./01.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction to data science and tools</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">R basics</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -279,22 +285,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Setup R, RStudio and Quarto on your laptop and install the necessary packages. Follow the instructions in module <a href="99-r-install.html" class="quarto-xref"><span>Appendix A</span></a>.</p></li>
 <li><p>Understand what reproducible research and reproducible code is. Read <a href="#sec-intro-reproducible" class="quarto-xref"><span>Section 1.5</span></a>.</p></li>
 </ul>
-<section id="lecture-1-introduction-to-data-science" class="level3 cell" data-layout-align="center" data-number="1.2.1">
-<h3 data-number="1.2.1" class="anchored" data-anchor-id="lecture-1-introduction-to-data-science"><span class="header-section-number">1.2.1</span> Lecture 1 – Introduction to Data Science</h3>
-<p><strong>Lecture slides</strong> · <a href="slides/01-slides-uk.html">English</a> | <a href="slides/01-slides-dk.html">Dansk</a></p>
-</section>
-<section id="files-needed-for-the-lecture" class="level3" data-number="1.2.2">
-<h3 data-number="1.2.2" class="anchored" data-anchor-id="files-needed-for-the-lecture"><span class="header-section-number">1.2.2</span> Files needed for the lecture</h3>
+<section id="files-needed-for-the-lecture" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="files-needed-for-the-lecture"><span class="header-section-number">1.2.1</span> Files needed for the lecture</h3>
 <p>First, open RStudio and create an R project <code>ds</code> for the course where you can store your work.</p>
 <ul>
 <li>Open RStudio and do <em>File &gt; New Project &gt; New Directory &gt; New Project</em>. In the dialog box, enter <code>ds</code> as the directory name and select a location (e.g.&nbsp;<code>~/ds/</code>) on your laptop (do not use network folders such as OneDrive). Click <code>Create Project</code>.</li>
 <li>Create two subfolders <code>exercises</code> and <code>lectures</code> inside you project.</li>
 </ul>
-<p>For this lecture, you will need to download the lecture template file. From the RStudio run:</p>
+<p>The lecture slides can be found here: <a href="slides/01-slides-uk.html">English</a> | <a href="slides/01-slides-dk.html">Danish</a></p>
+<p>The lecture template file can be downloaded from the RStudio:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("remotes")  # run this if remotes is not installed.</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"bss-bi/ds"</span>, <span class="at">subdir =</span> <span class="st">"ds-package"</span>) <span class="co"># so you have the latest version of the ds package</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"bss-bi/ds"</span>, <span class="at">subdir =</span> <span class="st">"ds-package"</span>) <span class="co"># run so have the latest version of the ds package</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>ds<span class="sc">::</span><span class="fu">get_lecture</span>(<span class="dv">01</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>You can also download the file for this lecture <a href="downloads/01-template.qmd" download="01.qmd">here</a> and save it in your <code>lectures</code> folder.</p>
+<p>You can also download it <a href="downloads/01-template.qmd" download="01.qmd">here</a> and save it in your <code>lectures</code> folder.</p>
 </section>
 </section>
 <section id="sec-intro-ds-ba" class="level2" data-number="1.3">
@@ -950,8 +953,8 @@ Figure&nbsp;1.2: Four types of business analytics, illustrated with questions ab
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./references.html" class="pagination-link" aria-label="References">
-        <span class="nav-page-text">References</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./02.html" class="pagination-link" aria-label="R basics">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">R basics</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
