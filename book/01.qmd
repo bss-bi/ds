@@ -23,7 +23,7 @@ By the end of this module, you should be able to:
 * Installed some packages on your laptop.
 * Understand what reproducible research and reproducible code is.
 
-This module contributes to the [course learning goals](99_learning-goals.qmd#sec-lg-course) 1, 4, 10 and 12.
+This module contributes to the [course learning goals](99_learning-goals.qmd#sec-lg-course) 1, 4, and 11.
 
 <!-- SOLO increasing: identify · memorise · name · do simple procedure · collect data · -->
 <!-- enumerate · describe · interpret · formulate · list · paraphrase · combine · do -->
@@ -42,11 +42,13 @@ Before the lecture, you should do the following:
 - Identify how to use generative AI (and how not to use it) in this course. Read @sec-intro-ai.
 
 - Setup R, RStudio and Quarto on your laptop and install the necessary packages. Follow the instructions in module @sec-apdx-r-install.
+
+- Read the info about R in @sec-intro-console OR read [Chapter 2][r4ds-workflow] in @r4ds. 
   
 - Understand what reproducible research and reproducible code is. Read @sec-intro-reproducible.
   
 
-### Files needed for the lecture
+**Files needed for the lecture** 
 
 First, open RStudio and create an R project `ds` for the course where you can store your work. 
   
@@ -166,6 +168,164 @@ For each lecture, ask yourself:
 - Can I solve a similar exercise without AI?
 
 If you still need AI to guide every step, return to the examples, ask for a smaller hint or bring your question to a tutorial. That identifies something useful to practise before the exam.
+
+
+## Working with R in RStudio {#sec-intro-console}
+
+R is a programming language and free software environment. The R language is widely used among statisticians and data miners for data analysis. We will use R via RStudio. First time users often confuse the two. At its simplest, R is like a car's engine while RStudio is like a car's dashboard as illustrated in @fig-r-vs-rstudio-1.
+
+```{r}
+#| label: "fig-r-vs-rstudio-1"
+#| echo: false
+#| fig-align: "center"
+#| fig-cap: "Analogy of difference between R and RStudio."
+#| out-width: "95%"
+#| purl: false
+knitr::include_graphics("img/R_vs_RStudio_1.png")
+```
+
+More precisely, R is a programming language that runs computations, while RStudio is an *integrated development environment (IDE)* that provides an interface by adding many convenient features and tools. So just as the way of having access to a speedometer, rear-view mirrors, and a navigation system makes driving much easier, using RStudio's interface makes using R much easier as well. 
+
+Compared to Excel, the benefit of using Excel is that the initial learning curve is quite minimal, and most analysis can be done via point-and-click on the top panel. Once a user imports their data into the program, it's not exceedingly hard to make basic graphs and charts. R is a programming language, however, meaning the initial learning curve is steeper. It will take you some time to become familiar with the interface and master the various functions. Luckily, using R can quickly become second-nature with practice. For a detailed comparison you may see [Excel vs R: A Brief Introduction to R][excel-vs-r] by Jesse Sadler.
+
+One day you will need to quit R, do something else and return to your analysis later.
+One day you will have multiple analyses going that use R and you want to keep them separate.
+One day you will need to bring data from the outside world into R and send numerical results and figures from R back out into the world.
+
+To handle these real life situations, you need to store your work in a project that keeps all the files associated with a project organized together (such as input data, R scripts, analytical results and figures). RStudio has built-in support for this via its projects. You may think of a project as a folder where you store all you work.
+
+You should [already have created a project](01.qmd#sec-basics1-todo for this course called `ds`. If not created, create one by doing **File > New Project... > New Directory > New Project >**. The directory name you choose here will be the project name.  
+
+Launch your R project and consider the panes:
+
+* Console (left)
+* Environment/History (tabbed in upper right)
+* Files/Plots/Packages/Help (tabbed in lower right)
+
+FYI: you can change the default location of the panes, among many other things: [Customizing RStudio][rstudio-customizing].
+
+Now that you are set up with R and RStudio, you are probably asking yourself, "OK - now how do I use R?". The first thing to note is that unlike other software programs like Excel or SPSS that provide point-and-click interfaces, R is an [interpreted language][wiki-interpreted]. This means you have to type in commands written in *R code*. In other words, you have to code/program in R. Note that we will use the terms "coding" and "programming" interchangeably.
+
+Go into the Console, where we interact with the live R process.
+
+Make an assignment and then inspect the object you just created:
+
+```{r}
+#| label: "start_rbasics"
+x <- 3 * 4. # assign a value to x
+x
+```
+
+All R statements where you create objects -- "assignments" -- have this form:
+```{r}
+#| eval: false
+object_name <- value
+```
+and in my head I hear, e.g., "x equals 12". You will make lots of assignments and the operator `<-` is a pain to type. Do not be lazy and use `=`, although it would work, because it will just sow confusion later. Instead, utilize RStudio's keyboard shortcut: Alt+- (the minus sign).
+
+Note that RStudio automatically surrounds `<-` with spaces, which demonstrates a useful code formatting practice. Give your eyes a break and use spaces.
+
+RStudio offers many handy [keyboard shortcuts][rstudio-key-shortcuts]. Also, check **Tools > Keyboard Shortcuts Help** which brings up a keyboard shortcut reference card.
+
+Make another assignment:
+```{r}
+this_is_a_long_name <- 2.5
+```
+
+To inspect this, try out RStudio's completion facility: type the first few characters, press TAB, add characters until you agree, then press return.
+
+In R we use functions which always return an object. R has a mind-blowing collection of built-in functions that are accessed like so:
+
+```{r}
+#| eval: false
+#| tidy: false
+function_name(arg1 = val1, arg2 = val2, ...)
+```
+
+Let's try function `seq()` which makes regular sequences of numbers and at the same time demo more helpful features of RStudio.
+
+Type `se` and hit TAB. A pop-up shows you possible completions. Specify `seq()` by typing more or use the up/down arrows to select. Note the floating tool-tip-type help that pops up, reminding you of a function's arguments. If you want even more help, press F1 as directed to get the full documentation in the help tab of the lower right pane. Now open the parentheses and note the automatic addition of the closing parenthesis and the placement of the cursor in the middle. Type the arguments `1, 10` and hit return.
+
+```{r}
+seq(1, 10)
+```
+
+The above also demonstrates something about how R resolves function arguments. Type seq and press F1 or type:
+
+```{r}
+#| eval: false
+?seq
+```
+
+The Help tab of the lower right pane will show the help documentation of function `seq` with a description of usage, arguments, return value etc. Note all function arguments have names. You can always specify arguments using `name = value` form. But if you do not, R attempts to resolve by position. So above, it is assumed that we want a sequence `from = 1` that goes `to = 10`. Since we did not specify step size, the default value of `by` in the function definition is used, which ends up being 1 in this case. Note since the default value for `from` is 1, the same result is obtained by typing:
+
+```{r}
+seq(to = 10)
+```
+
+Make this assignment and note similar help with quotation marks.
+```{r}
+yo <- "hello world"
+```
+
+If you just create an assignment, you do not see the value. You may see the value by:
+
+```{r}
+yo          # same as print(yo)
+print(yo)
+```
+
+Now look at your Environment tab in the upper right pane where user-defined objects accumulate. You can also get a listing of these objects with commands:
+
+```{r}
+objects()
+ls()
+```
+
+If you want to remove the object named `yo`, you can do this:
+
+```{r}
+rm(yo)
+```
+
+To remove everything:
+
+```{r}
+#| eval: false
+rm(list = ls())
+```
+
+or click the broom in RStudio's Environment pane.
+
+
+Until now we have not discussed how to store your R code in a file. You now need a way to store R code in your project. We will mainly use Quarto files; however, you may also use an R script file which stores lines of R code in a file with file suffix `.R`. A script file contains a line for each R command to run (think of each line as a command added to the console). Create a new script file: **File > New File > R Script**. Let us add some R code to the file:
+
+```{r}
+#| label: "script"
+#| eval: false
+# this is a comment
+a <- 2
+b <- -3
+sig_sq <- 0.5
+x <- runif(40)
+y <- a + b * x + rnorm(40, sd = sqrt(sig_sq))
+(avg_x <- mean(x))
+write(avg_x, "avg_x.txt")
+plot(x, y)
+abline(a, b, col = "purple")
+dev.print(pdf, "toy_line_plot.pdf")
+```
+
+Save the file as `testing.R` Now run each line by setting the cursor at the first line, hit Ctrl+Enter (runs the line in the Console and moves the cursor to the next line). Repeat Ctrl+Enter until you have run all the lines. Alternatively you may select all the code and hit Ctrl+Enter.
+
+Change some things in your code. For instance set a sample size `n` at the top, e.g. `n <- 40`, and then replace all the hard-wired 40's with `n`. Change some other minor, but detectable, stuff, e.g. alter the sample size `n`, the slope of the line `b`, the color of the line etc. Practice the different ways to rerun the code:
+
+* Walk through line by line by keyboard shortcut (Ctrl+Enter) or mouse (click "Run" in the upper right corner of editor pane).
+
+* Source the entire document by entering `source('testing.R')` in the Console or use keyboard shortcut (Shift+Ctrl+S) or mouse (click "Source" in the upper right corner of editor pane or select from the mini-menu accessible from the associated down triangle).
+
+* Source with echo from the Source mini-menu.
+
 
 
 ## Reproducible research and reproducible code {#sec-intro-reproducible}

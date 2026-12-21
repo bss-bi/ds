@@ -1,39 +1,32 @@
 # Learning goals {#sec-lg-course}
 
-<!-- Source: admin/course-desc/Data Science F27 (A)_godkendt.docx;
-     final revision view, Purpose and Academic objectives. -->
-
-The purpose and learning goals below follow the approved Data Science course description for spring 2027. The goals are numbered for reference from the teaching modules; the wording and categories follow the approved description.
-
-## Purpose {#sec-lg-purpose}
-
 The purpose of the course is to provide students with a practical foundation in the data science process as applied to business problems. The course introduces the main stages of working with data, from defining goals and identifying relevant data sources to acquiring, organising, transforming, and exploring data, and communicating results to relevant stakeholders. Particular emphasis is placed on developing students' ability to use programming and data-handling tools to turn raw data into a form that supports analysis and decision making.
 
 The course develops the technical and analytical competences required to work systematically with data across different business disciplines. It provides students with a foundation for courses with data-driven analysis, while strengthening their ability to connect business problems, data, and analytical solutions.
 
 After having participated in this course, the student must, in addition to having acquired general academic skills, be able to demonstrate:
 
-## Knowledge of {#sec-lg-knowledge}
+**Knowledge of**
 
-1. [The data science process from goal definition to result communication.]{#sec-lg-1}
-2. [Common sources for getting data.]{#sec-lg-2}
-3. [Common formats used for storing data.]{#sec-lg-3}
-4. [Tools for data wrangling.]{#sec-lg-4}
+1. The data science process from goal definition to result communication.
+2. Common sources for getting data.
+3. Common formats used for storing data.
+4. Tools for data wrangling.
 
-## Skills to {#sec-lg-skills}
+**Skills to**
 
-5. [Import datasets from spreadsheets, databases, surveys, and the web.]{#sec-lg-5}
-6. [Store data in a tidy form matching the semantics of the data.]{#sec-lg-6}
-7. [Clean, transform and organise data for the modelling process.]{#sec-lg-7}
-8. [Explore data using visualisations.]{#sec-lg-8}
-9. [Produce effective milestone documentation.]{#sec-lg-9}
+5. Import datasets from spreadsheets, databases, surveys, and the web.
+6. Store data in a tidy form matching the semantics of the data.
+7. Clean, transform and organise data for the modelling process.
+8. Explore data using visualisations.
+9. Produce effective milestone documentation.
 
-## Competences to {#sec-lg-competences}
+**Competences to**
 
-10. [Map business problems to relevant data sources.]{#sec-lg-10}
-11. [Communicate data understanding to relevant stakeholders.]{#sec-lg-11}
-12. [Use programming as a tool in every part of a data science project.]{#sec-lg-12}
-13. [Build a simple application that deploys a decision-making model.]{#sec-lg-13}
+10. Map business problems to relevant data sources.
+11. Communicate data understanding to relevant stakeholders.
+12. Use programming as a tool in every part of a data science project.
+13. Build a simple application that deploys a decision-making model.
 
 
 {{< include _links.md >}}

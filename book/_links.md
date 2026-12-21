@@ -20,7 +20,7 @@
 [datacamp-r-intermediate-chap2]: https://campus.datacamp.com/courses/intermediate-r/chapter-2-loops
 [datacamp-r-intermediate-chap3]: https://campus.datacamp.com/courses/intermediate-r/chapter-3-functions
 [datacamp-r-intermediate-chap4]: https://campus.datacamp.com/courses/intermediate-r/chapter-4-the-apply-family
-[datacamp-r-functions]: https://learn.datacamp.com/courses/introduction-to-writing-functions-in-r
+[datacamp-r-functions]: https://www.datacamp.com/courses/introduction-to-writing-functions-in-r
 [datacamp-r-tidyverse]: https://learn.datacamp.com/courses/introduction-to-the-tidyverse
 [datacamp-r-strings]: https://learn.datacamp.com/courses/string-manipulation-with-stringr-in-r
 [datacamp-r-dplyr]: https://learn.datacamp.com/courses/data-manipulation-with-dplyr
@@ -77,6 +77,8 @@
 
 [r4ds-intro]: https://r4ds.hadley.nz/intro.html
 [r4ds-intro-video]: https://youtu.be/avN18_Icgi0?si=9vgMWV3uhTTObDaG
+[r4ds-workflow]: https://r4ds.hadley.nz/workflow-basics.html
+[r4ds-base-r]: https://r4ds.hadley.nz/base-R.html
 
 [r4ds-pipes]: https://r4ds.had.co.nz/pipes.html
 [r4ds-factors]: https://r4ds.had.co.nz/factors.html

@@ -45,7 +45,7 @@ local({
     "## Your turn - Second question", "Keep this table.",
     "| A | B |", "|---|---|", "| 1 | 2 |", "???", "  "
   ), source)
-  # Exercise migration from both earlier handout names, while verifying that
+  # Test migration from both earlier handout names, while verifying that
   # a similarly named handwritten file is not deleted.
   legacy <- file.path(root, "slides", "01-slides-solution.qmd")
   writeLines(c(lecture_document_header(legacy), "Old generated solution."), legacy)
@@ -152,32 +152,52 @@ local({
   stopifnot(identical(readLines(files), text), identical(readLines(notes), notes_text),
             identical(readLines(notes_css), ".slide-preview { color: black; }"),
             identical(file.info(c(files, notes, notes_config, notes_css))$mtime, previous_time))
-  # Registering another lecture includes it until it is removed again.
-  writeLines(c("book:", "  chapters:", "    - 01.qmd", "    - 08.qmd"), config)
-  stopifnot(setequal(basename(generate_lecture_templates(root)),
-                     c("01-template.qmd", "08-template.qmd")))
+  # Registering lectures includes them even before any slide deck exists.
+  writeLines(c("book:", "  chapters:", "    - 01.qmd", "    - 02.qmd", "    - 08.qmd"), config)
+  registered <- generate_lecture_templates(root)
+  starter <- file.path(dirname(files), "02-template.qmd")
+  starter_text <- readLines(starter)
+  stopifnot(
+    setequal(basename(registered), c("01-template.qmd", "02-template.qmd", "08-template.qmd")),
+    identical(head(starter_text, length(lecture_document_header(starter))),
+              lecture_document_header(starter)),
+    !any(grepl("^## Your turn", starter_text)),
+    !file.exists(file.path(notes_dir, "02-slides-notes.qmd"))
+  )
   writeLines(c("book:", "  chapters:", "    - 01.qmd"), config)
   stopifnot(identical(generate_lecture_templates(root), files),
+            !file.exists(starter),
             !file.exists(file.path(dirname(files), "08-template.qmd")))
-  # An annotated lecture with no student tasks still generates presenter notes.
+  # A lecture without interactions retains its starter and any presenter notes.
   writeLines(c("## Ordinary slide", "???", "Teaching reminder."), source)
-  stopifnot(length(generate_lecture_templates(root)) == 0L,
-            !file.exists(files), file.exists(notes))
+  stopifnot(identical(generate_lecture_templates(root), files), file.exists(notes),
+            !any(grepl("^## Your turn", readLines(files))))
+  blank_text <- readLines(files)
   # Removing the notes must remove the obsolete generated file.
   notes_html <- sub("\\.qmd$", ".html", notes)
   writeLines("Rendered notes.", notes_html)
   writeLines("## Ordinary slide", source)
-  stopifnot(length(generate_lecture_templates(root)) == 0L,
-            !file.exists(files), !file.exists(notes), !file.exists(notes_html))
-  # Never overwrite a hand-written file that happens to use the target name.
+  stopifnot(identical(generate_lecture_templates(root), files),
+            identical(readLines(files), blank_text), !file.exists(notes), !file.exists(notes_html))
+  # Removing and recreating the deck retains and then populates the starter.
+  unlink(source)
+  stopifnot(identical(generate_lecture_templates(root), files),
+            identical(readLines(files), blank_text), !file.exists(notes))
   writeLines("## Your turn - New", source)
+  stopifnot(identical(generate_lecture_templates(root), files),
+            "## Your turn - New" %in% readLines(files), !file.exists(notes))
+  # Never overwrite a hand-written file that happens to use the target name.
+  generated_text <- readLines(files)
   writeLines("Student answers", files)
   error <- tryCatch(generate_lecture_templates(root), error = identity)
   stopifnot(inherits(error, "error"), readLines(files) == "Student answers")
+  writeLines(generated_text, files)
   writeLines(c("## Ordinary slide", "???", "Teaching reminder."), source)
   writeLines("Private notes", notes)
   error <- tryCatch(generate_lecture_templates(root), error = identity)
-  stopifnot(inherits(error, "error"), readLines(notes) == "Private notes")
+  stopifnot(inherits(error, "error"),
+            grepl(normalizePath(notes), conditionMessage(error), fixed = TRUE),
+            readLines(notes) == "Private notes")
 })
 
 # RevealJS uses headings rather than remark's separators and native notes divs.

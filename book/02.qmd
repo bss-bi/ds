@@ -4,9 +4,9 @@ editor_options:
   chunk_output_type: console
 ---
 
-# R basics {#sec-mod-r}
+# Programming basics I {#sec-mod-basics1}
 
-This module contains an introduction to using R, the syntax, data types etc. You may learn about the topic using either the [DataCamp] platform or by reading the material in @r4ds. 
+This module contains an introduction to programmng basics to using R. We will consider the R syntax, data types, loops and conditionals. You may learn about the topic using either the [DataCamp] platform or by reading the material in @r4ds. 
 
 ```{r}
 #| include: false 
@@ -15,16 +15,20 @@ here::i_am(file_name)
 source(here::here("book", "setup.R"), local = TRUE)
 ```
 
-## Learning outcomes {#sec-r-lo}
+## Learning outcomes {#sec-basics1-lo}
 
 By the end of this module, you should be able to:
 
 * Tried R and RStudio.
 * Learned how the RStudio IDE works.
 * Finished your first course on DataCamp.
-* Solved your first exercises.
+* Describe the basic data types in R.
+* Formulate conditional statements.
+* Use functions `any` and `all`.
+* Formulate loops in R using for and while statements.
+* Use function `if_else`.
 
-This module contributes to the [course learning goals](99_learning-goals.qmd#sec-lg-course) ??
+This module contributes to the [course learning goals](99_learning-goals.qmd#sec-lg-course) 3, 4, 11 and 12. 
 
 <!-- SOLO increasing: identify · memorise · name · do simple procedure · collect data · -->
 <!-- enumerate · describe · interpret · formulate · list · paraphrase · combine · do -->
@@ -32,158 +36,24 @@ This module contributes to the [course learning goals](99_learning-goals.qmd#sec
 <!-- evaluate · apply · argue · theorise · generalise · hypothesise · solve · reflect -->
 
 
-## What to do before the lecture {#sec-r-todo}
+## What to do before the lecture {#sec-basics1-todo}
 
 Before the lecture, you should do the following:
 
-- Read the info about R in @sec-r-console. 
-
 - [DataCamp] is an online platform for learning data science. We are going to use the platform for online tutorials. To do so, sign up to the class __Data Science__ at DataCamp __using your university e-mail__ [here][datacamp-signup] (IMPORTANT do this before running the course/tutorial below!).
 
-- Complete the course [Introduction to R][datacamp-r-intro] before class! DataCamp runs all the courses in your browser. That is, R is run on a server and you do not use RStudio here. 
+- Complete the course [Introduction to R][datacamp-r-intro] before class! DataCamp runs all the courses in your browser. That is, R is run on a server and you do not use RStudio here. You may skip parts if you already know the material.
+
+- Read about pipes in @sec-basics1-pipes.
+
+- Complete Chapter 1 and 2 of the course [Intermediate R][datacamp-r-intermediate] before class!
 
 
-
-
-### Files needed for the lecture
-
-First, open RStudio and create an R project `ds` for the course where you can store your work. 
-  
-- Open RStudio and do *File > New Project > New Directory > New Project*. In the dialog box, enter `ds` as the directory name and select a location (e.g. `~/ds/`) on your laptop (do not use network folders such as OneDrive). Click `Create Project`.
-- Create two subfolders `exercises` and `lectures` inside you project.
+**Files needed for the lecture**
 
 {{< include _lecture-files.qmd >}}
  
-
-
-
-
-
-
-## Working with R at the command line in RStudio {#sec-r-console}
-
-R is a programming language and free software environment. The R language is widely used among statisticians and data miners for data analysis. We will use R via RStudio. First time users often confuse the two. At its simplest, R is like a car's engine while RStudio is like a car's dashboard as illustrated in @fig-r-vs-rstudio-1.
-
-```{r}
-#| label: "fig-r-vs-rstudio-1"
-#| echo: false
-#| fig-align: "center"
-#| fig-cap: "Analogy of difference between R and RStudio."
-#| out-width: "95%"
-#| purl: false
-knitr::include_graphics("img/R_vs_RStudio_1.png")
-```
-
-More precisely, R is a programming language that runs computations, while RStudio is an *integrated development environment (IDE)* that provides an interface by adding many convenient features and tools. So just as the way of having access to a speedometer, rear-view mirrors, and a navigation system makes driving much easier, using RStudio's interface makes using R much easier as well. 
-
-Compared to Excel, the benefit of using Excel is that the initial learning curve is quite minimal, and most analysis can be done via point-and-click on the top panel. Once a user imports their data into the program, it's not exceedingly hard to make basic graphs and charts. R is a programming language, however, meaning the initial learning curve is steeper. It will take you some time to become familiar with the interface and master the various functions. Luckily, using R can quickly become second-nature with practice. For a detailed comparison you may see [Excel vs R: A Brief Introduction to R][excel-vs-r] by Jesse Sadler.
-
-Launch your R project which you set up in @sec-mod-intro. Consider the panes:
-
-* Console (left)
-* Environment/History (tabbed in upper right)
-* Files/Plots/Packages/Help (tabbed in lower right)
-
-FYI: you can change the default location of the panes, among many other things: [Customizing RStudio][rstudio-customizing].
-
-Now that you are set up with R and RStudio, you are probably asking yourself, "OK - now how do I use R?". The first thing to note is that unlike other software programs like Excel or SPSS that provide point-and-click interfaces, R is an [interpreted language][wiki-interpreted]. This means you have to type in commands written in *R code*. In other words, you have to code/program in R. Note that we will use the terms "coding" and "programming" interchangeably.
-
-Go into the Console, where we interact with the live R process.
-
-Make an assignment and then inspect the object you just created:
-
-```{r}
-#| label: "start_rbasics"
-x <- 3 * 4
-x
-```
-
-All R statements where you create objects -- "assignments" -- have this form:
-```{r}
-#| eval: false
-object_name <- value
-```
-and in my head I hear, e.g., "x equals 12". You will make lots of assignments and the operator `<-` is a pain to type. Do not be lazy and use `=`, although it would work, because it will just sow confusion later. Instead, utilize RStudio's keyboard shortcut: Alt+- (the minus sign).
-
-Note that RStudio automatically surrounds `<-` with spaces, which demonstrates a useful code formatting practice. Give your eyes a break and use spaces.
-
-RStudio offers many handy [keyboard shortcuts][rstudio-key-shortcuts]. Also, check **Tools > Keyboard Shortcuts Help** which brings up a keyboard shortcut reference card.
-
-Make another assignment:
-```{r}
-this_is_a_long_name <- 2.5
-```
-
-To inspect this, try out RStudio's completion facility: type the first few characters, press TAB, add characters until you agree, then press return.
-
-In R we use functions which always return an object. R has a mind-blowing collection of built-in functions that are accessed like so:
-
-```{r}
-#| eval: false
-#| tidy: false
-function_name(arg1 = val1, arg2 = val2, ...)
-```
-
-Let's try function `seq()` which makes regular sequences of numbers and at the same time demo more helpful features of RStudio.
-
-Type `se` and hit TAB. A pop-up shows you possible completions. Specify `seq()` by typing more or use the up/down arrows to select. Note the floating tool-tip-type help that pops up, reminding you of a function's arguments. If you want even more help, press F1 as directed to get the full documentation in the help tab of the lower right pane. Now open the parentheses and note the automatic addition of the closing parenthesis and the placement of the cursor in the middle. Type the arguments `1, 10` and hit return.
-
-```{r}
-seq(1, 10)
-```
-
-The above also demonstrates something about how R resolves function arguments. Type seq and press F1 or type:
-
-```{r}
-#| eval: false
-?seq
-```
-
-The Help tab of the lower right pane will show the help documentation of function `seq` with a description of usage, arguments, return value etc. Note all function arguments have names. You can always specify arguments using `name = value` form. But if you do not, R attempts to resolve by position. So above, it is assumed that we want a sequence `from = 1` that goes `to = 10`. Since we did not specify step size, the default value of `by` in the function definition is used, which ends up being 1 in this case. Note since the default value for `from` is 1, the same result is obtained by typing:
-
-```{r}
-seq(to = 10)
-```
-
-Make this assignment and note similar help with quotation marks.
-```{r}
-yo <- "hello world"
-```
-
-If you just create an assignment, you do not see the value. You may see the value by:
-
-```{r}
-yo          # same as print(yo)
-print(yo)
-```
-
-Now look at your Environment tab in the upper right pane where user-defined objects accumulate. You can also get a listing of these objects with commands:
-
-```{r}
-objects()
-ls()
-```
-
-If you want to remove the object named `yo`, you can do this:
-
-```{r}
-rm(yo)
-```
-
-To remove everything:
-
-```{r}
-#| eval: false
-rm(list = ls())
-```
-
-or click the broom in RStudio's Environment pane.
-
-
-
-
-
-## Pipes
+## Pipes {#sec-basics1-pipes}
 
 Most functions support the pipe operator which is a powerful tool for clearly expressing a sequence of multiple operations. The native pipe operator is `|>`, but you may also use the pipe operator `%>%`, that comes from the magrittr package and is loaded automatically when you load tidyverse.
 
@@ -234,65 +104,870 @@ mtcars |> select(cyl, gear, hp, mpg) |> filter(gear == 4, cyl == 4)
 selects the columns related to cylinders, gears, horse power and miles, and then rows with cars having four cylinders and gears. For a more detailed introduction to pipes see [Chapter 18][r4ds-pipes] in @r4ds.
 
 
-## RStudio projects {#sec-rprojs}
-
-One day you will need to quit R, do something else and return to your analysis later.
-
-One day you will have multiple analyses going that use R and you want to keep them separate.
-
-One day you will need to bring data from the outside world into R and send numerical results and figures from R back out into the world.
-
-To handle these real life situations, you need to store your work in a project that keeps all the files associated with a project organized together (such as input data, R scripts, analytical results and figures). RStudio has built-in support for this via its [_projects_][rstudio-using-projects]. You may think of a project as a folder where you store all you work.
-
-On Posit Cloud you create a project inside a workspace. Projects have already been made for most modules. However, let us try to create a project in your _Your Workspace_ workspace. Expand the left menu and select your _Your Workspace_ workspace. Press the _New Project_ button and select _New RStudio Project_. The project is now created and you can rename it in the upper left corner. Go back to the project _01-module-12_ in the _Tools for Analytics_ workspace that we will use for the remaining of the module.
-
-For RStudio on your laptop you create a project for the rest of this module by doing this: **File > New Project... > New Directory > New Project >**. The directory name you choose here will be the project name. Call it whatever you want (or follow me for convenience). I used `tfa_testing` in my `tmp` directory (that is `tfa_testing` is now a subfolder of `tmp`.
-
-You now need a way to store R code in your project. We will use 2 ways of storing your code. An R script file or an R Markdown document. Normally you store lines of R code in a script file that you need to run.
-
-R Markdown provides an easy way to produce a rich, fully-documented reproducible analysis. Here you combine text, figures and metadata needed to reproduce the analysis from the beginning to the end in a single file. R Markdown compiles to nicely formatted HTML, PDF, or Word. We are going to use R Markdown for larger projects (e.g. the mandatory R report). We will come back to R Markdown later.
-
-
-### Storing your code in a script file
-
-R code can be stored in a script file with file suffix `.R`. A script file contains a line for each R command to run (think of each line as a command added to the console). Create a new script file **File > New File > R Script**. Let us add some R code to the file:
-
 ```{r}
-#| label: "script"
-#| eval: false
-# this is a comment
-a <- 2
-b <- -3
-sig_sq <- 0.5
-x <- runif(40)
-y <- a + b * x + rnorm(40, sd = sqrt(sig_sq))
-(avg_x <- mean(x))
-write(avg_x, "avg_x.txt")
-plot(x, y)
-abline(a, b, col = "purple")
-dev.print(pdf, "toy_line_plot.pdf")
+#| label: "end_rbasics"
+#| include: false
+unlink(c("avg_x.txt", "toy_line_plot.pdf"))
 ```
 
-Save the file as `testing.R` Now run each line by setting the cursor at the first line, hit Ctrl+Enter (runs the line in the Console and moves the cursor to the next line). Repeat Ctrl+Enter until you have run all the lines. Alternatively you may select all the code and hit Ctrl+Enter.
-
-Change some things in your code. For instance set a sample size `n` at the top, e.g. `n <- 40`, and then replace all the hard-wired 40's with `n`. Change some other minor, but detectable, stuff, e.g. alter the sample size `n`, the slope of the line `b`, the color of the line etc. Practice the different ways to rerun the code:
-
-* Walk through line by line by keyboard shortcut (Ctrl+Enter) or mouse (click "Run" in the upper right corner of editor pane).
-
-* Source the entire document by entering `source('testing.R')` in the Console or use keyboard shortcut (Shift+Ctrl+S) or mouse (click "Source" in the upper right corner of editor pane or select from the mini-menu accessible from the associated down triangle).
-
-* Source with echo from the Source mini-menu.
-
-Try to get an overview of the different planes and tabs. For instance in the Files tab (lower right plane) you can get an overview of your project files. You may also see this [video about projects][video-projects].
 
 
 
 
-
-
-## Exercises {#sec-r-ex}
+## Exercises {#sec-basics1-ex}
 
 {{< include _exercise-text.qmd >}}
+
+### Exercise (piping)
+
+*Solve this exercise using a script file (e.g. `exercises/2-5-1_pipe.R`), i.e don't use the exercise template. Remember that you can run a line in the file using Ctrl+Enter.*
+
+The pipe `|>` can be used to perform operations sequentially without having to define intermediate objects (Ctrl+Shift+M). Have a look at the dataset `mtcars`:
+
+```{r}
+#| eval: false
+head(mtcars)
+?mtcars
+```
+
+The pipe
+
+```{r}
+library(tidyverse)
+mtcars |> select(cyl, gear, hp, mpg) |> filter(gear == 4 & cyl == 4)
+```
+
+selects the columns related to cylinders, gears, horse power and miles, and then rows with cars having four cylinders and (operator `&`) gears.
+
+1) Create a pipe that selects columns related to miles, horsepower, transmission and gears.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   mtcars |>
+      select(___, ___, ___, ___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   mtcars |>
+      select(mpg, hp, am, gear)
+   ```
+   :::
+
+
+2) Given the answer in 1), filter so cars have miles less than 20 and 4 gears.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   mtcars |>
+      select(mpg, hp, am, gear) |>
+      filter(___, ___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   mtcars |>
+      select(mpg, hp, am, gear) |>
+      filter(mpg < 20, gear == 4)
+   ```
+   :::
+
+
+3) Given the answer in 1), filter so cars have miles less than 20 or 4 gears. The "or" operator in R is `|`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   mtcars |>
+      select(mpg, hp, am, gear) |>
+      filter(___ | ___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   mtcars |>
+      select(mpg, hp, am, gear) |>
+      filter(mpg < 20 | gear == 4)
+   ```
+   :::
+
+
+4) Create a pipe that filters the cars having miles less than 20 and 4 gears and selects columns related to weight and engine.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   mtcars |>
+      filter(mpg < 20, gear == 4) |>
+      select(___, ___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   mtcars |>
+      filter(mpg < 20, gear == 4) |>
+      select(wt, vs)
+   ```
+   :::
+
+
+5) Solve Question 4 without the pipe operator.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   dat <- mtcars
+   dat <- filter(dat, ___)
+   dat <- select(dat, ___)
+   dat
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   dat <- mtcars
+   dat <- filter(dat, mpg < 20, gear == 4)
+   dat <- select(dat, wt, vs)
+   dat
+   ```
+   :::
+
+
+### Exercise (working dir)
+
+*Do this exercise from the Console in RStudio.*
+
+When reading and writing to local files, your working directory becomes important. You can get and set the working directory using functions `getwd` and `setwd`.
+
+Set the working directory to the project directory using the menu: **Session > Set Working Directory > To Project Directory**. Now let us create some files:
+
+```{r}
+#| eval: false
+   library(tidyverse)
+   dir.create("subfolder", showWarnings = FALSE)
+   write_file("Some text in a file", file = "test1.txt")
+   write_file("Some other text in a file", file = "subfolder/test2.txt")
+```
+
+1) Which folders and files have been created? You may have a look in the **Files** tab in RStudio.
+
+We can read the file again using:
+
+```{r}
+#| eval: false
+read_file("test1.txt")
+```
+
+
+2) Read the file `test2.txt`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   read_file("subfolder/___")
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   #| eval: false
+   read_file("subfolder/test2.txt")
+   ```
+   :::
+
+
+3) Set the working directory to `subfolder` using function `setwd`. Note that `setwd` supports relative paths. Check that you are in the right working directory using `getwd`. You may also have a look at the files in the directory using function `list.files`.
+
+
+4) Read files `test1.txt` and `test2.txt`. Note that in relative paths `../` means going to the parent folder.  What is different compared to Question 2?
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   setwd("subfolder")  # done in Q3
+   read_file("../___")
+   read_file("___")
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   #| eval: false
+   setwd("subfolder")  # done in Q3
+   read_file("../test1.txt")
+   read_file("test2.txt")
+   ```
+   :::
+
+
+```{r}
+#| include: false
+unlink("subfolder", recursive = TRUE)
+unlink("test1.txt")
+```
+
+
+### Exercise (vectors)
+
+*Solve this exercise using a script file, i.e don't use the exercise template..*
+
+1) What is the sum of the first 100 positive integers? The formula for the sum of integers $1$ through $n$ is $n(n+1)/2$. Define $n=100$ and then use R to compute the sum of $1$ through $100$ using the formula. What is the sum?
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   n <- 100
+   n * (n+1) / 2
+   ```
+   :::
+
+
+2) Now use the same formula to compute the sum of the integers from 1 through 1000.
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   n <- 1000
+   n * (n+1) / 2
+   ```
+   :::
+
+
+3) Look at the result of typing the following code into R:
+
+   ```{r}
+   #| eval: false
+   n <- 1000
+   x <- seq(1, n)
+   sum(x)
+   ```
+
+   Based on the result, what do you think the functions `seq` and `sum` do?  You can use e.g `help("sum")` or `?sum`.
+
+   a. `sum` creates a list of numbers and `seq` adds them up.
+   b. `seq` creates a list of numbers and `sum` adds them up.
+   c. `seq` creates a random list and `sum` computes the sum of 1 through 1,000.
+   d. `sum` always returns the same number.
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+
+   The answer is b).
+   :::
+
+
+4) Run code. What does `sample.int` do (try running `?sample.int`)?
+
+   ```{r}
+   set.seed(123)
+   v <- sample.int(100,30)
+   v
+   ```
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+
+   Sample 30 integers in the range [1, 100].
+   :::
+
+
+5) What is the sum, mean, and standard deviation of `v`?
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   sum(v)
+   mean(v)
+   sd(v)
+   ```
+   :::
+
+
+6) Select elements 1, 6, 4, and 15 of `v`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   v[c(1, ___, ___, ___)]
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   v[c(1, 6, 4, 15)]
+   ```
+   :::
+
+
+7) Select elements with value above 50.
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   v[v > 50]
+   ```
+   :::
+
+
+8) Select elements with value above 75 or below 25.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   v[___ | ___]
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   v[v > 75 | v < 25]
+   ```
+   :::
+
+
+9) Select elements with value 43.
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   v[v == 43]
+   ```
+   :::
+
+
+10) Select elements with value `NA`.
+
+    ::: {.callout-warning collapse="true" title="Hint"}
+    ```{r}
+    #| eval: false
+    v[is.na(___)]
+    ```
+    :::
+
+    ::: {.callout-warning collapse="true" title="Solution"}
+    ```{r}
+    v[is.na(v)]
+    ```
+    :::
+
+
+11) Which elements have value above 75 or below 25? Hint: see the documentation of function `which` (`?which`).
+
+    ::: {.callout-warning collapse="true" title="Hint"}
+    ```{r}
+    #| eval: false
+    which(___ | ___)
+    ```
+    :::
+
+    ::: {.callout-warning collapse="true" title="Solution"}
+    ```{r}
+    which(v > 75 | v < 25)
+    ```
+    :::
+
+
+### Exercise (matrices)
+
+*Solve this exercise using a script file, i.e don't use the exercise template..*
+
+Consider matrices
+
+```{r}
+m1 <- matrix(c(37, 8, 51, NA, 50, 97, 86, NA, 84, 46, 17, 62L), nrow = 3)
+m2 <- matrix(c(37, 8, 51, NA, 50, 97, 86, NA, 84, 46, 17, 62L), nrow = 3, byrow = TRUE)
+m3 <- matrix(c(37, 8, 51, NA, 50, 97, 86, NA, 84, 46, 17, 62L), ncol = 3)
+```
+
+1) What is the difference between the three matrices (think/discuss before running the code).
+
+
+2) Calculate the row sums of `m1` and column sums of `m2` ignoring `NA` values. Hint: have a look at the documentation of `rowSums`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   rowSums(___, na.rm = ___)
+   colSums(___, na.rm = ___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   rowSums(m1, na.rm = T)
+   colSums(m2, na.rm = T)
+   ```
+   :::
+
+
+3) Add row `c(1, 2, 3, 4)` as last row to `m1`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   rbind(___, ___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   rbind(m1, c(1, 2, 3, 4))
+   ```
+   :::
+
+
+4) Add row `c(1, 2, 3, 4)` as first row to `m1`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   rbind(___, ___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   rbind(c(1, 2, 3, 4), m1)
+   ```
+   :::
+
+
+5) Add column `c(1, 2, 3, 4)` as last column to `m3`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   cbind(___, ___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   cbind(m3, c(1, 2, 3, 4))
+   ```
+   :::
+
+
+6) Select the element in row 2 and column 4 of `m1`.
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   m1[2,4]
+   ```
+   :::
+
+
+7) Select elements in rows 2-3 and columns 1-2 of `m1`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   m1[2:3,___]
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   m1[2:3,1:2]
+   ```
+   :::
+
+
+8) Select elements in row 3 and columns 1, 3 and 4 of `m1`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   m1[3,___]
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   m1[3, c(1,3,4)]
+   ```
+   :::
+
+
+9) Select elements in row 3 of `m1`.
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   m1[3,]
+   ```
+   :::
+
+
+10) Select all `NA` elements in `m2`.
+
+    ::: {.callout-warning collapse="true" title="Hint"}
+    ```{r}
+    #| eval: false
+    m2[is.na(___)]
+    ```
+    :::
+
+    ::: {.callout-warning collapse="true" title="Solution"}
+    ```{r}
+    m2[is.na(m2)]
+    ```
+    :::
+
+
+11) Select all elements greater that 50 in `m2`.
+
+    ::: {.callout-warning collapse="true" title="Solution"}
+    ```{r}
+    m2[m2 > 50]
+    ```
+    :::
+
+
+### Exercise (data frames)
+
+*Solve this exercise using a script file, i.e don't use the exercise template..*
+
+Data frames may be seen as cell blocks in Excel. They are representations of datasets in R where the rows correspond to *observations* and the columns correspond to *variables* that describe the observations.
+
+We consider the data frame `mtcars`:
+
+```{r}
+#| eval: false
+str(mtcars)
+glimpse(mtcars)
+?mtcars
+```
+
+1) Use the `head` and `tail` functions to have a look at the data.
+
+
+2) Select column `hp` using index (column 4), its name, and the `$` operator.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   mtcars[,___]
+   mtcars[,"___"]
+   mtcars$___
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   mtcars[,4]
+   mtcars[,"hp"]
+   mtcars$hp
+   ```
+   :::
+
+
+3) Update `mtcars` by adding row `c(34, 3, 87, 112, 4.5, 1.515, 167, 1, 1, 5, 3)`. Name the row 'Phantom XE'.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   mtcars1 <- rbind(mtcars, ___)
+   rownames(mtcars1)[___] <- "Phantom XE"
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   mtcars1 <- rbind(mtcars,
+      c(34, 3, 87, 112, 4.5, 1.515, 167, 1, 1, 5, 3))
+   rownames(mtcars1)[33] <- "Phantom XE"
+   ```
+   :::
+
+
+4) Update `mtcars` by adding column:
+
+   ```{r}
+   col <- c(NA, "green", "blue", "red", NA, "blue", "green", "blue", "red", "red",
+            "blue", "green", "blue", "blue", "green", "red", "red", NA, NA, "red",
+            "green", "red", "red", NA, "green", NA, "blue", "green", "green",
+            "red", "green", "blue", NA)
+   ```
+
+   What class is column `col`?
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   col <- c(NA, "green", ......)
+   mtcars1 <- cbind(mtcars1, ___)
+   class(mtcars1$___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   col <- c(NA, "green", "blue", "red", NA, "blue", "green", "blue", "red", "red",
+      "blue", "green", "blue", "blue", "green", "red", "red", NA, NA, "red",
+      "green", "red", "red", NA, "green", NA, "blue", "green", "green", "red",
+      "green", "blue", NA)
+   mtcars1 <- cbind(mtcars1, col)
+   class(mtcars1$col)
+   ```
+   :::
+
+
+5) Select cars with a V-shaped engine.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   mtcars1[mtcars1$___ == 0,]
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   mtcars1[mtcars1$vs == 0,]
+   ```
+   :::
+
+
+### Exercise (lists)
+
+*Solve this exercise using a script file, i.e don't use the exercise template..*
+
+Lists are general containers that can be used to store a set of different objects under one name (that is, the name of the list) in an ordered way. These objects can be matrices, vectors, data frames, even other lists, etc.
+
+Let us define a list:
+
+```{r}
+lst <- list(45, "Lars", TRUE, 80.5)
+lst
+```
+
+Elements can be accessed using brackets:
+
+```{r}
+x <- lst[2]
+x
+y <- lst[[2]]
+y
+```
+
+1) What is the class of the two objects `x` and `y`? What is the difference between using one or two brackets?
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   class(___)
+   class(___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   class(x)
+   class(y)
+   ```
+
+   One bracket always returns a list again.
+   :::
+
+
+2) Add names *age, name, male and weight* to the 4 components of the list.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   names(lst) <- c("age", ___, ___, ___)
+   lst
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   names(lst) <- c("age", "name", "male", "weight")
+   lst
+   ```
+   :::
+
+
+3) Extract the name component using the `$` operator.
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   lst$name
+   ```
+   :::
+
+
+You can add/change/remove components using:
+
+```{r}
+lst$height <- 173  # add component
+lst$name <- list(first = "Lars", last = "Nielsen")  # change the name component
+lst$male <- NULL   # remove male component
+lst
+```
+
+
+4) Extract the last name component using the `$` operator.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   lst$name$___
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   lst$name$last
+   ```
+   :::
+
+
+### Exercise (string management) {#sec-ex-strings}
+
+Strings in R can be defined using single or double quotes:
+
+```{r}
+str1 <- "Business Analytics (BA) refers to the scientific process of transforming data into insight for making better decisions in business."
+
+str2 <- 'BA can both be seen as the complete decision making process for solving a business problem or as a set of methodologies that enable the creation of business value.'
+
+str3 <- c(str1, str2)  # vector of strings
+```
+
+The stringr package in tidyverse provides many useful functions for string manipulation. We will consider a few.
+
+```{r}
+str4 <- str_c(str1,
+      str2,
+      "As a process it can be characterized by descriptive, predictive, and prescriptive model building using data sources.",
+      sep = " ")   # join strings
+str4
+str_c(str3, collapse = " ")    # collapse vector to a string
+
+str_replace(str2, "BA", "Business Analytics")  # replace first occurrence
+str_replace_all(str2, "the", "a")              # replace all occurrences
+
+str_remove(str1, " for making better decisions in business")
+
+str_detect(str2, "BA")  # detect a pattern
+```
+
+
+1) Is `Business` (case sensitive) contained in `str1` and `str2`?
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   str_detect(str1, ___)
+   str_detect(___, ___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   str_detect(str1, "Business")
+   str_detect(str2, "Business")
+   ```
+   :::
+
+
+2) Define a new string that replace `BA` with `Business Analytics` in `str2`
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   str5 <- str_replace(str2, ___, ___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   str5 <- str_replace(str2, "BA", "Business Analytics")
+   str5
+   ```
+   :::
+
+
+3) In the string from Question 2, remove ` or as a set of methodologies that enable the creation of business value`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   str5 <- str_remove(str5, ___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   str5 <- str_remove(str5, " or as a set of methodologies that enable the creation of business value")
+   str5
+   ```
+   :::
+
+
+4) In the string from Question 3, add `This course will focus on programming and descriptive analytics.`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   str5 <- str_c(str5, ___, sep= ___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   str5 <- str_c(str5, "This course will focus on programming and descriptive analytics.", sep= " ")
+   str5
+   ```
+   :::
+
+
+5) In the string from Question 4, replace `analytics` with `business analytics`.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   str5 <- str_replace(str5, ___, ___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   str5 <- str_replace(str5, "analytics", "business analytics")
+   str5
+   ```
+   :::
+
+
+6) Do all calculations in Question 2-5 using pipes.
+
+   ::: {.callout-warning collapse="true" title="Hint"}
+   ```{r}
+   #| eval: false
+   str_replace(str2, ___, ___) |>
+      str_remove(___) |>
+      str_c(___) |>
+      str_replace(___)
+   ```
+   :::
+
+   ::: {.callout-warning collapse="true" title="Solution"}
+   ```{r}
+   str_replace(str2, "BA", "Business Analytics") |>
+      str_remove(" or as a set of methodologies that enable the creation of business value") |>
+      str_c("This course will focus on programming and descriptive analytics.", sep= " ") |>
+      str_replace("analytics", "business analytics")
+   ```
+   :::
+
+
+
+
+
+
+
+
+
 
 
 

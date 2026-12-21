@@ -107,11 +107,12 @@ Run commands from the repository root unless stated otherwise.
 - Only check slide layout when translating slides into Danish, and only
   inspect the Danish deck. For other changes, validate rendering, links and
   functionality. Rebuild all decks after shared changes.
-- For "Your turn" slides, the build generates `ds-package/inst/lectures/NN-template.qmd` from
-  these slides for lectures listed under `book.chapters` in `book/_quarto.yml`,
-  retaining the headings and omitting presenter notes. Edit the
-  slides and commit the updated generated templates. To regenerate without
-  rendering, run `Rscript scripts/generate-lecture-templates.R`. Students copy
+- The build generates `ds-package/inst/lectures/NN-template.qmd` for every
+  lecture listed under `book.chapters` in `book/_quarto.yml`, even before slides
+  are available. It includes "Your turn" slide interactions, retaining the
+  headings and omitting presenter notes. Edit the slides and commit the updated
+  generated templates. To regenerate without rendering, run
+  `Rscript scripts/generate-lecture-templates.R`. Students copy
   the result to `lectures/01.qmd` with `ds::get_lecture(1)` or download it from the book.
   Put guiding solutions and presenter notes in `::: {.notes}` blocks on
   RevealJS slides (after `???` on legacy xaringan slides).

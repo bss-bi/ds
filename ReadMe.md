@@ -73,13 +73,14 @@ Lecture notes are placed in `book` and slides in `book/slides/`. To add a new le
   Update the path in `here::i_am()` in each deck. Set the chapter's `lecture-number`
   metadata to `"NN"` and include `_lecture-files.qmd` to link available slide decks
   and the student template.
-  The English deck supplies the shared exercises when both languages exist.
+  The English deck supplies the shared interactions when both languages exist.
 - Put images in `book/img/`.
 - Put guiding solutions and presenter notes in `::: {.notes}` blocks.
-- Start a slide heading with `Your turn` to include it in the student lecture
-  template. The build generates `ds-package/inst/lectures/NN-template.qmd` from
-  these slides for lectures listed in `book/_quarto.yml`. Students can copy
-  the result to `lectures/01.qmd` with `ds::get_lecture(1)` or download it from the book.
+- Start a slide interaction heading with `Your turn` to include it in the student
+  lecture template. The build generates `ds-package/inst/lectures/NN-template.qmd`
+  for every lecture listed in `book/_quarto.yml`, even before slides are available.
+  Students can copy the result to `lectures/01.qmd` with `ds::get_lecture(1)`
+  or download it from the book.
 - Presenter notes are stored in `book/slides-notes/NN-slides-notes-{uk,dk}.qmd`. They are
   rendered to HTML by `Rscript scripts/render-book.R` for each available language. Slide
   content is shown in a static preview box styled by the tracked

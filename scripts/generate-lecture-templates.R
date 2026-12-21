@@ -359,7 +359,7 @@ convert_lecture_chunk <- function(chunk, keep_eval = FALSE) {
   marker <- regmatches(header, regexpr("^(`{3,}|~{3,})", header))
   body <- chunk[-c(1L, length(chunk))]
   code <- body[!grepl("^\\s*#\\|", body)]
-  # Parsing does not execute code. Incomplete exercises may fail to parse;
+  # Parsing does not execute code. Incomplete interactions may fail to parse;
   # retain them, but identify valid standalone countdown calls for removal.
   expressions <- tryCatch(parse(text = code), error = function(e) NULL)
   is_timer <- function(expr) {
@@ -705,10 +705,11 @@ prepare_presenter_notes_project <- function(root) {
   notes_dir
 }
 
-#' Generate student lecture templates and presenter notes from registered decks.
+#' Generate student lecture templates and presenter notes for registered lectures.
 #'
-#' For each lecture registered in the book, copy slides with a heading beginning
-#' with "Your turn" into ds-package/inst/lectures/ without presenter notes.
+#' For each lecture registered in the book, create a student template in
+#' ds-package/inst/lectures/, even when no slides exist yet. Copy any "Your turn"
+#' interactions into the template without presenter notes.
 #' Include every slide with non-empty annotations in book/slides-notes/ with
 #' its displayed number and notes. Recognised, obsolete generated files are
 #' removed, including handouts in the previous slides/ location.
@@ -717,8 +718,9 @@ prepare_presenter_notes_project <- function(root) {
 #'   notes and their Quarto configuration are written as side effects.
 generate_lecture_templates <- function(root = here::here()) {
   root <- normalizePath(root, winslash = "/", mustWork = TRUE)
+  lecture_numbers <- book_lecture_numbers(root)
   sources <- lecture_deck_sources(root)
-  sources <- sources[substr(basename(sources), 1L, 2L) %in% book_lecture_numbers(root)]
+  sources <- sources[substr(basename(sources), 1L, 2L) %in% lecture_numbers]
   output_dir <- file.path(root, "ds-package", "inst", "lectures")
   dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
   notes_dir <- prepare_presenter_notes_project(root)
@@ -739,29 +741,29 @@ generate_lecture_templates <- function(root = here::here()) {
     } else {
       blocks <- split_lecture_slides(lines)
     }
-    # Keep one shared exercise file. Prefer English when both decks exist.
+    # Keep one shared lecture template. Prefer English when both decks exist.
     suffix <- if (is_reveal) sub("^[0-9]{2}-slides", "", tools::file_path_sans_ext(basename(source))) else ""
     key <- paste0(number, "-slides-notes", suffix)
     if (is_reveal) {
       counts[[number]] <- c(counts[[number]], length(blocks))
     }
-    duplicate_tasks <- suffix == "-dk" &&
+    duplicate_interactions <- suffix == "-dk" &&
       file.exists(sub("-dk[.]qmd$", "-uk.qmd", source))
-    tasks <- if (duplicate_tasks) list() else blocks
-    for (block in tasks) {
+    interaction_blocks <- if (duplicate_interactions) list() else blocks
+    for (block in interaction_blocks) {
       heading <- first_slide_heading(block$body)
       if (!grepl("^#{1,6}[[:space:]]+(Your turn|Din tur)\\b", heading, ignore.case = TRUE)) next
-      task <- convert_lecture_slide(block$body, source, root)
-      lectures[[number]] <- c(lectures[[number]], task, "")
+      interaction <- convert_lecture_slide(block$body, source, root)
+      lectures[[number]] <- c(lectures[[number]], interaction, "")
       # Report incomplete teaching material without preventing students from
-      # receiving the tasks that do not yet have a guiding solution.
+      # receiving interactions that do not yet have a guiding solution.
       if (!any(nzchar(trimws(block$notes)))) {
         heading_line <- block$start + match(heading, trimws(block$body)) - 1L
         message(basename(source), ":", heading_line, " Missing guiding solution for ", heading)
       }
     }
-    # Notes are selected independently of student tasks, so an ordinary slide
-    # with presenter notes is included even without a Your turn heading.
+    # Notes are selected independently of student interactions, so an ordinary
+    # slide with presenter notes is included even without a Your turn heading.
     notes <- if (is_reveal) {
       Filter(function(block) any(nzchar(trimws(block$notes))), blocks)
     } else {
@@ -781,10 +783,10 @@ generate_lecture_templates <- function(root = here::here()) {
   generated_notes <- character()
   # Student files are distributed via the package and book downloads; the
   # instructor handouts are written separately to the ignored notes project.
-  for (number in names(lectures)) {
+  for (number in lecture_numbers) {
     content <- c("<!--",
       "Save this file in your course project and replace the author above with your name.",
-      "Write your answers below each Your turn section. Use **Render** in RStudio",
+      "Write your answers below each Your turn interaction. Use **Render** in RStudio",
       "to create an HTML document. Run code interactively while working; change",
       "`eval: false` to `eval: true` in a chunk when it is ready to run during rendering.",
       "-->", "",
@@ -815,7 +817,7 @@ generate_lecture_templates <- function(root = here::here()) {
       }
     }
   }
-  message("Generated ", length(generated), " lecture template(s) from Your turn slides.")
+  message("Generated ", length(generated), " lecture template(s) for registered lectures.")
   message("Generated ", length(generated_notes), " presenter notes file(s) in book/slides-notes/.")
   invisible(generated)
 }

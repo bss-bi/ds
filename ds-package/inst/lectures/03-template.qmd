@@ -1,0 +1,19 @@
+---
+title: "Lecture 3"
+author: "Your name"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+execute:
+  echo: true
+  eval: false
+---
+
+<!--
+Save this file in your course project and replace the author above with your name.
+Write your answers below each Your turn interaction. Use **Render** in RStudio
+to create an HTML document. Run code interactively while working; change
+`eval: false` to `eval: true` in a chunk when it is ready to run during rendering.
+-->
