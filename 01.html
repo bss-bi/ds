@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -170,7 +189,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">R basics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Programming basics I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Programming basics II</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -231,8 +256,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#sec-intro-todo" id="toc-sec-intro-todo" class="nav-link" data-scroll-target="#sec-intro-todo"><span class="header-section-number">1.2</span> What to do before the lecture</a></li>
   <li><a href="#sec-intro-ds-ba" id="toc-sec-intro-ds-ba" class="nav-link" data-scroll-target="#sec-intro-ds-ba"><span class="header-section-number">1.3</span> What is data science and business analytics?</a></li>
   <li><a href="#sec-intro-ai" id="toc-sec-intro-ai" class="nav-link" data-scroll-target="#sec-intro-ai"><span class="header-section-number">1.4</span> How to use AI during the course and how not to use AI</a></li>
-  <li><a href="#sec-intro-reproducible" id="toc-sec-intro-reproducible" class="nav-link" data-scroll-target="#sec-intro-reproducible"><span class="header-section-number">1.5</span> Reproducible research and reproducible code</a></li>
-  <li><a href="#sec-intro-ex" id="toc-sec-intro-ex" class="nav-link" data-scroll-target="#sec-intro-ex"><span class="header-section-number">1.6</span> Exercises</a></li>
+  <li><a href="#sec-intro-console" id="toc-sec-intro-console" class="nav-link" data-scroll-target="#sec-intro-console"><span class="header-section-number">1.5</span> Working with R in RStudio</a></li>
+  <li><a href="#sec-intro-reproducible" id="toc-sec-intro-reproducible" class="nav-link" data-scroll-target="#sec-intro-reproducible"><span class="header-section-number">1.6</span> Reproducible research and reproducible code</a></li>
+  <li><a href="#sec-intro-ex" id="toc-sec-intro-ex" class="nav-link" data-scroll-target="#sec-intro-ex"><span class="header-section-number">1.7</span> Exercises</a></li>
   </ul>
 </nav>
     </div>
@@ -269,7 +295,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Installed some packages on your laptop.</li>
 <li>Understand what reproducible research and reproducible code is.</li>
 </ul>
-<p>This module contributes to the <a href="./99_learning-goals.html#sec-lg-course">course learning goals</a> 1, 4, 10 and 12.</p>
+<p>This module contributes to the <a href="./99_learning-goals.html#sec-lg-course">course learning goals</a> 1, 4, and 11.</p>
 <!-- SOLO increasing: identify · memorise · name · do simple procedure · collect data · -->
 <!-- enumerate · describe · interpret · formulate · list · paraphrase · combine · do -->
 <!-- algorithms · compare · contrast · explain causes · analyse · relate · derive · -->
@@ -283,10 +309,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Understand what Data Science (DS) is and how it relates to Business Analytics (BA). Read <a href="#sec-intro-ds-ba" class="quarto-xref"><span>Section 1.3</span></a>. You may also see this <a href="https://youtu.be/avN18_Icgi0?si=9vgMWV3uhTTObDaG">video</a> for a short introduction.</p></li>
 <li><p>Identify how to use generative AI (and how not to use it) in this course. Read <a href="#sec-intro-ai" class="quarto-xref"><span>Section 1.4</span></a>.</p></li>
 <li><p>Setup R, RStudio and Quarto on your laptop and install the necessary packages. Follow the instructions in module <a href="99-r-install.html" class="quarto-xref"><span>Appendix A</span></a>.</p></li>
-<li><p>Understand what reproducible research and reproducible code is. Read <a href="#sec-intro-reproducible" class="quarto-xref"><span>Section 1.5</span></a>.</p></li>
+<li><p>Read the info about R in <a href="#sec-intro-console" class="quarto-xref"><span>Section 1.5</span></a> OR read <a href="https://r4ds.hadley.nz/workflow-basics.html">Chapter 2</a> in <span class="citation" data-cites="r4ds">Wickham (<a href="references.html#ref-r4ds" role="doc-biblioref">2017</a>)</span>.</p></li>
+<li><p>Understand what reproducible research and reproducible code is. Read <a href="#sec-intro-reproducible" class="quarto-xref"><span>Section 1.6</span></a>.</p></li>
 </ul>
-<section id="files-needed-for-the-lecture" class="level3" data-number="1.2.1">
-<h3 data-number="1.2.1" class="anchored" data-anchor-id="files-needed-for-the-lecture"><span class="header-section-number">1.2.1</span> Files needed for the lecture</h3>
+<p><strong>Files needed for the lecture</strong></p>
 <p>First, open RStudio and create an R project <code>ds</code> for the course where you can store your work.</p>
 <ul>
 <li>Open RStudio and do <em>File &gt; New Project &gt; New Directory &gt; New Project</em>. In the dialog box, enter <code>ds</code> as the directory name and select a location (e.g.&nbsp;<code>~/ds/</code>) on your laptop (do not use network folders such as OneDrive). Click <code>Create Project</code>.</li>
@@ -298,7 +324,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"bss-bi/ds"</span>, <span class="at">subdir =</span> <span class="st">"ds-package"</span>) <span class="co"># run so have the latest version of the ds package</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>ds<span class="sc">::</span><span class="fu">get_lecture</span>(<span class="dv">01</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You can also download it <a href="downloads/01-template.qmd" download="01.qmd">here</a> and save it in your <code>lectures</code> folder.</p>
-</section>
 </section>
 <section id="sec-intro-ds-ba" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="sec-intro-ds-ba"><span class="header-section-number">1.3</span> What is data science and business analytics?</h2>
@@ -426,27 +451,148 @@ Figure&nbsp;1.2: Four types of business analytics, illustrated with questions ab
 </ul>
 <p>If you still need AI to guide every step, return to the examples, ask for a smaller hint or bring your question to a tutorial. That identifies something useful to practise before the exam.</p>
 </section>
-<section id="sec-intro-reproducible" class="level2" data-number="1.5">
-<h2 data-number="1.5" class="anchored" data-anchor-id="sec-intro-reproducible"><span class="header-section-number">1.5</span> Reproducible research and reproducible code</h2>
+<section id="sec-intro-console" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="sec-intro-console"><span class="header-section-number">1.5</span> Working with R in RStudio</h2>
+<p>R is a programming language and free software environment. The R language is widely used among statisticians and data miners for data analysis. We will use R via RStudio. First time users often confuse the two. At its simplest, R is like a car’s engine while RStudio is like a car’s dashboard as illustrated in <a href="#fig-r-vs-rstudio-1" class="quarto-xref">Figure&nbsp;<span>1.3</span></a>.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-r-vs-rstudio-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-r-vs-rstudio-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/R_vs_RStudio_1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-r-vs-rstudio-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.3: Analogy of difference between R and RStudio.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>More precisely, R is a programming language that runs computations, while RStudio is an <em>integrated development environment (IDE)</em> that provides an interface by adding many convenient features and tools. So just as the way of having access to a speedometer, rear-view mirrors, and a navigation system makes driving much easier, using RStudio’s interface makes using R much easier as well.</p>
+<p>Compared to Excel, the benefit of using Excel is that the initial learning curve is quite minimal, and most analysis can be done via point-and-click on the top panel. Once a user imports their data into the program, it’s not exceedingly hard to make basic graphs and charts. R is a programming language, however, meaning the initial learning curve is steeper. It will take you some time to become familiar with the interface and master the various functions. Luckily, using R can quickly become second-nature with practice. For a detailed comparison you may see [Excel vs R: A Brief Introduction to R][excel-vs-r] by Jesse Sadler.</p>
+<p>One day you will need to quit R, do something else and return to your analysis later. One day you will have multiple analyses going that use R and you want to keep them separate. One day you will need to bring data from the outside world into R and send numerical results and figures from R back out into the world.</p>
+<p>To handle these real life situations, you need to store your work in a project that keeps all the files associated with a project organized together (such as input data, R scripts, analytical results and figures). RStudio has built-in support for this via its projects. You may think of a project as a folder where you store all you work.</p>
+<p>You should [already have created a project](01.qmd#sec-basics1-todo for this course called <code>ds</code>. If not created, create one by doing <strong>File &gt; New Project… &gt; New Directory &gt; New Project &gt;</strong>. The directory name you choose here will be the project name.</p>
+<p>Launch your R project and consider the panes:</p>
+<ul>
+<li>Console (left)</li>
+<li>Environment/History (tabbed in upper right)</li>
+<li>Files/Plots/Packages/Help (tabbed in lower right)</li>
+</ul>
+<p>FYI: you can change the default location of the panes, among many other things: <a href="https://support.rstudio.com/hc/en-us/articles/200549016-Customizing-RStudio">Customizing RStudio</a>.</p>
+<p>Now that you are set up with R and RStudio, you are probably asking yourself, “OK - now how do I use R?”. The first thing to note is that unlike other software programs like Excel or SPSS that provide point-and-click interfaces, R is an <a href="https://en.wikipedia.org/wiki/Interpreted_language">interpreted language</a>. This means you have to type in commands written in <em>R code</em>. In other words, you have to code/program in R. Note that we will use the terms “coding” and “programming” interchangeably.</p>
+<p>Go into the Console, where we interact with the live R process.</p>
+<p>Make an assignment and then inspect the object you just created:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">3</span> <span class="sc">*</span> <span class="fl">4.</span> <span class="co"># assign a value to x</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>x</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>All R statements where you create objects – “assignments” – have this form:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>object_name <span class="ot">&lt;-</span> value</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>and in my head I hear, e.g., “x equals 12”. You will make lots of assignments and the operator <code>&lt;-</code> is a pain to type. Do not be lazy and use <code>=</code>, although it would work, because it will just sow confusion later. Instead, utilize RStudio’s keyboard shortcut: Alt+- (the minus sign).</p>
+<p>Note that RStudio automatically surrounds <code>&lt;-</code> with spaces, which demonstrates a useful code formatting practice. Give your eyes a break and use spaces.</p>
+<p>RStudio offers many handy <a href="https://support.rstudio.com/hc/en-us/articles/200711853-Keyboard-Shortcuts">keyboard shortcuts</a>. Also, check <strong>Tools &gt; Keyboard Shortcuts Help</strong> which brings up a keyboard shortcut reference card.</p>
+<p>Make another assignment:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>this_is_a_long_name <span class="ot">&lt;-</span> <span class="fl">2.5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>To inspect this, try out RStudio’s completion facility: type the first few characters, press TAB, add characters until you agree, then press return.</p>
+<p>In R we use functions which always return an object. R has a mind-blowing collection of built-in functions that are accessed like so:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">function_name</span>(<span class="at">arg1 =</span> val1, <span class="at">arg2 =</span> val2, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Let’s try function <code>seq()</code> which makes regular sequences of numbers and at the same time demo more helpful features of RStudio.</p>
+<p>Type <code>se</code> and hit TAB. A pop-up shows you possible completions. Specify <code>seq()</code> by typing more or use the up/down arrows to select. Note the floating tool-tip-type help that pops up, reminding you of a function’s arguments. If you want even more help, press F1 as directed to get the full documentation in the help tab of the lower right pane. Now open the parentheses and note the automatic addition of the closing parenthesis and the placement of the cursor in the middle. Type the arguments <code>1, 10</code> and hit return.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">10</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1]  1  2  3  4  5  6  7  8  9 10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The above also demonstrates something about how R resolves function arguments. Type seq and press F1 or type:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>?seq</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The Help tab of the lower right pane will show the help documentation of function <code>seq</code> with a description of usage, arguments, return value etc. Note all function arguments have names. You can always specify arguments using <code>name = value</code> form. But if you do not, R attempts to resolve by position. So above, it is assumed that we want a sequence <code>from = 1</code> that goes <code>to = 10</code>. Since we did not specify step size, the default value of <code>by</code> in the function definition is used, which ends up being 1 in this case. Note since the default value for <code>from</code> is 1, the same result is obtained by typing:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="at">to =</span> <span class="dv">10</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1]  1  2  3  4  5  6  7  8  9 10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Make this assignment and note similar help with quotation marks.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>yo <span class="ot">&lt;-</span> <span class="st">"hello world"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>If you just create an assignment, you do not see the value. You may see the value by:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>yo          <span class="co"># same as print(yo)</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "hello world"</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(yo)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "hello world"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Now look at your Environment tab in the upper right pane where user-defined objects accumulate. You can also get a listing of these objects with commands:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">objects</span>()</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1] "available"           "lecture_number"      "pandoc_dir"          "quarto_bin_path"    </span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [5] "slide_files"         "slide_labels"        "slide_links"         "this_is_a_long_name"</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [9] "x"                   "yo"</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>()</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1] "available"           "lecture_number"      "pandoc_dir"          "quarto_bin_path"    </span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [5] "slide_files"         "slide_labels"        "slide_links"         "this_is_a_long_name"</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [9] "x"                   "yo"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>If you want to remove the object named <code>yo</code>, you can do this:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(yo)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>To remove everything:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list =</span> <span class="fu">ls</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>or click the broom in RStudio’s Environment pane.</p>
+<p>Until now we have not discussed how to store your R code in a file. You now need a way to store R code in your project. We will mainly use Quarto files; however, you may also use an R script file which stores lines of R code in a file with file suffix <code>.R</code>. A script file contains a line for each R command to run (think of each line as a command added to the console). Create a new script file: <strong>File &gt; New File &gt; R Script</strong>. Let us add some R code to the file:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># this is a comment</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">3</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>sig_sq <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">40</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> a <span class="sc">+</span> b <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">40</span>, <span class="at">sd =</span> <span class="fu">sqrt</span>(sig_sq))</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>(avg_x <span class="ot">&lt;-</span> <span class="fu">mean</span>(x))</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="fu">write</span>(avg_x, <span class="st">"avg_x.txt"</span>)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x, y)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(a, b, <span class="at">col =</span> <span class="st">"purple"</span>)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="fu">dev.print</span>(pdf, <span class="st">"toy_line_plot.pdf"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Save the file as <code>testing.R</code> Now run each line by setting the cursor at the first line, hit Ctrl+Enter (runs the line in the Console and moves the cursor to the next line). Repeat Ctrl+Enter until you have run all the lines. Alternatively you may select all the code and hit Ctrl+Enter.</p>
+<p>Change some things in your code. For instance set a sample size <code>n</code> at the top, e.g.&nbsp;<code>n &lt;- 40</code>, and then replace all the hard-wired 40’s with <code>n</code>. Change some other minor, but detectable, stuff, e.g.&nbsp;alter the sample size <code>n</code>, the slope of the line <code>b</code>, the color of the line etc. Practice the different ways to rerun the code:</p>
+<ul>
+<li><p>Walk through line by line by keyboard shortcut (Ctrl+Enter) or mouse (click “Run” in the upper right corner of editor pane).</p></li>
+<li><p>Source the entire document by entering <code>source('testing.R')</code> in the Console or use keyboard shortcut (Shift+Ctrl+S) or mouse (click “Source” in the upper right corner of editor pane or select from the mini-menu accessible from the associated down triangle).</p></li>
+<li><p>Source with echo from the Source mini-menu.</p></li>
+</ul>
+</section>
+<section id="sec-intro-reproducible" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="sec-intro-reproducible"><span class="header-section-number">1.6</span> Reproducible research and reproducible code</h2>
 <p>The concept of <a href="https://en.wikipedia.org/wiki/Literate_programming">literate programming</a> was originally introduced by Donald Knuth in 1984. In a nutshell, Knuth envisioned a new programming paradigm where computer scientists focus on weaving code together with text as documentation.</p>
 <p>That is, when we do a project, we are interested in writing reports containing both R code for importing data, wrangling and analysis. Moreover, at the same time, the document should contain our comments about the code, plots, analysis, results, etc. The document is then rendered to an output format such as html, pdf or Word which is presented to the decision maker. Note the document can be seen as the “the source code” for the report communicated to the decision maker.</p>
 <p>Some developers have created tools to enable others to write better literate programs. They use a markup language made for authoring. We are going to focus on Quarto. In Quarto documents you can weave R code together with text (written in Markdown) to produce elegantly formatted output.</p>
 <p>Quarto documents are reproducible. Anybody who works with data has at some point heard a colleague say ‘Well, it works on my computer’, expressing dismay at the fact that you cannot reproduce their results. Ultimately, reproducible means that the results can be reproduced given access to the original data, software, and code. In practice it may be hard to make your project totally reproducible. For instance, people may be using a different operating system, other versions of the software, etc. That is, there are different levels of reproducibility. Your are going to solve the exercises and the exam with Quarto.</p>
 <p>An introduction to Quarto is given in Chapter <a href="https://r4ds.hadley.nz/quarto.html">28</a> in the data science book. Read Sections 28.1 to 28.5 before the lecture. See also the <a href="./99_quarto.html">Quarto appendix</a>.</p>
 </section>
-<section id="sec-intro-ex" class="level2" data-number="1.6">
-<h2 data-number="1.6" class="anchored" data-anchor-id="sec-intro-ex"><span class="header-section-number">1.6</span> Exercises</h2>
+<section id="sec-intro-ex" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="sec-intro-ex"><span class="header-section-number">1.7</span> Exercises</h2>
 <p>Exercises to be done after the lecture.</p>
 <ul>
 <li><p>Try to solve the exercises yourself before meeting with your study group in tutorial class.</p></li>
 <li><p>You may download an exercise template, e.g.&nbsp;if consider exercise 3.4.5:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"bss-bi/ds"</span>, <span class="at">subdir =</span> <span class="st">"ds-package"</span>)  <span class="co"># so always have the latest version of the package</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>ds<span class="sc">::</span><span class="fu">get_exercise</span>(<span class="at">number =</span> <span class="st">"3.4.5"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"bss-bi/ds"</span>, <span class="at">subdir =</span> <span class="st">"ds-package"</span>)  <span class="co"># so always have the latest version of the package</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>ds<span class="sc">::</span><span class="fu">get_exercise</span>(<span class="at">number =</span> <span class="st">"3.4.5"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Alternatively, download the file <a href="downloads/exercise.qmd" download="exercise.qmd">here</a> and save it in your <code>exercises</code> folder. Open the file in RStudio, replace author and add the exercise questions and your answers.</p></li>
 <li><p>Practice using the shortcuts. See <em>Tools &gt; Keyboard Shortcuts Help</em>.</p></li>
 </ul>
-<section id="sec-intro-ex-annotate" class="level3" data-number="1.6.1">
-<h3 data-number="1.6.1" class="anchored" data-anchor-id="sec-intro-ex-annotate"><span class="header-section-number">1.6.1</span> Exercise - How to annotate</h3>
+<section id="sec-intro-ex-annotate" class="level3" data-number="1.7.1">
+<h3 data-number="1.7.1" class="anchored" data-anchor-id="sec-intro-ex-annotate"><span class="header-section-number">1.7.1</span> Exercise - How to annotate</h3>
 <p>The online course notes can be annotated using <a href="https://web.hypothes.is/">hypothes.is</a>. You can create both private and public annotations. Collaborative annotation helps people connect to each other and what they’re reading, even when they’re keeping their distance. You may also use public notes to help indicate spell errors, unclear content etc. in the notes.</p>
 <!-- <img src="img/annotate.png" align="right" alt="Hypothes.is icons" title="Hypothes.is icons" style = "float: right; margin: 0 0 0 15px;"> -->
 <ol type="1">
@@ -456,8 +602,8 @@ Figure&nbsp;1.2: Four types of business analytics, illustrated with questions ab
 <li>Go to the slides for this lecture using the links above and try to annotate the page with a private comment.</li>
 </ol>
 </section>
-<section id="sec-intro-ex-groups" class="level3" data-number="1.6.2">
-<h3 data-number="1.6.2" class="anchored" data-anchor-id="sec-intro-ex-groups"><span class="header-section-number">1.6.2</span> Exercise - Working in groups</h3>
+<section id="sec-intro-ex-groups" class="level3" data-number="1.7.2">
+<h3 data-number="1.7.2" class="anchored" data-anchor-id="sec-intro-ex-groups"><span class="header-section-number">1.7.2</span> Exercise - Working in groups</h3>
 <p>After working with the exercises on your own (in your own <code>ds</code> project folder), you should discuss your solutions with your study group. Here it is a good idea to agree on a set of group rules. Discuss the following in your group:</p>
 <ol type="1">
 <li>Agree on a <a href="99_coding-convention.html">coding convention</a>.</li>
@@ -466,6 +612,11 @@ Figure&nbsp;1.2: Four types of business analytics, illustrated with questions ab
 </ol>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-r4ds" class="csl-entry" role="listitem">
+Wickham, H. 2017. <em>R for Data Science</em>. O’Reilly. <a href="https://r4ds.had.co.nz/">https://r4ds.had.co.nz/</a>.
+</div>
+</div>
 </section>
 </section>
 
@@ -953,8 +1104,8 @@ Figure&nbsp;1.2: Four types of business analytics, illustrated with questions ab
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./02.html" class="pagination-link" aria-label="R basics">
-        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">R basics</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./02.html" class="pagination-link" aria-label="Programming basics I">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Programming basics I</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
