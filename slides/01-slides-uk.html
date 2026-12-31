@@ -243,26 +243,9 @@ Lars Relund Nielsen, Lau Abild Holgersen and Benjamin Dybro Liengaard
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_f6443980" minutes="2" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:40px;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_2f2008b4" minutes="2" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:40px;"></countdown-timer>
 </div>
 </div>
-<aside class="notes">
-<ul>
-<li>Success is to get more orders next month. An objective could be to maximise the number of orders (absolute or relative), or to maximise the order rate (orders per email sent).</li>
-<li>Two useful questions are how many emails each campaign delivered and how many recipients placed an order. Together these give an order rate, which lets us compare campaigns that may have reached different numbers of people.</li>
-<li>If next month’s audience is a different size or mix, ask who will receive each campaign before predicting total orders.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="about-us" class="slide level2">
 <h2>About us</h2>
@@ -300,19 +283,6 @@ Lars Relund Nielsen, Lau Abild Holgersen and Benjamin Dybro Liengaard
 </figure>
 </div>
 </div></div>
-<aside class="notes">
-<p>The approved course description lists lectures and classroom instruction, with some tutorials replaced by study cafés. Use the current course schedule for specific dates and locations.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="course-notes" class="slide level2">
 <h2>Course notes</h2>
@@ -330,20 +300,6 @@ Lars Relund Nielsen, Lau Abild Holgersen and Benjamin Dybro Liengaard
 </figure>
 </div>
 </div></div>
-<aside class="notes">
-<p>Open the course book and demonstrate how students can find notes, slides and exercise templates. Show how to make a private annotation. The “Slides for Lecture L1” footer link opens this lecture’s page in the course book.</p>
-<p>The slides are adapted from Lars Relund Nielsen’s Tools for Analytics course. The book introduction contains the acknowledgements and content license.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="groups" class="slide level2">
 <h2>Groups</h2>
@@ -362,19 +318,6 @@ Lars Relund Nielsen, Lau Abild Holgersen and Benjamin Dybro Liengaard
 </figure>
 </div>
 </div></div>
-<aside class="notes">
-<p>Agree practical expectations for preparation and collaboration. Encourage students to discuss alternative solutions, rather than only sharing answers.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="exam" class="slide level2">
 <h2>Exam</h2>
@@ -463,37 +406,6 @@ Lars Relund Nielsen, Lau Abild Holgersen and Benjamin Dybro Liengaard
 <li>Can write <code>readr::read_csv()</code> without <code>readr::</code>?</li>
 </ul>
 </div>
-<aside class="notes">
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb3-2"><a href="" aria-label="2"></a>campaign_orders <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(</span>
-<span id="cb3-3"><a href="" aria-label="3"></a>  <span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"campaign_orders.csv"</span>, <span class="at">package =</span> <span class="st">"ds"</span>)</span>
-<span id="cb3-4"><a href="" aria-label="4"></a>)</span>
-<span id="cb3-5"><a href="" aria-label="5"></a><span class="fu">glimpse</span>(campaign_orders)</span>
-<span id="cb3-6"><a href="" aria-label="6"></a><span class="co">#&gt; Rows: 2,200</span></span>
-<span id="cb3-7"><a href="" aria-label="7"></a><span class="co">#&gt; Columns: 4</span></span>
-<span id="cb3-8"><a href="" aria-label="8"></a><span class="co">#&gt; $ email_id      &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 2…</span></span>
-<span id="cb3-9"><a href="" aria-label="9"></a><span class="co">#&gt; $ campaign      &lt;chr&gt; "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "…</span></span>
-<span id="cb3-10"><a href="" aria-label="10"></a><span class="co">#&gt; $ customer_type &lt;chr&gt; "New", "New", "New", "New", "New", "New", "New", "New", "New", "New", "New",…</span></span>
-<span id="cb3-11"><a href="" aria-label="11"></a><span class="co">#&gt; $ ordered       &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0…</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<ul>
-<li>Each row is one delivered email.</li>
-<li><code>campaign</code> identifies the message, and</li>
-<li><code>customer_type</code> records whether the recipient had ordered before.</li>
-<li><code>ordered</code> is 1 if the recipient placed an order and 0 otherwise. Its mean is the share of delivered emails that led to an order. Start by comparing that share by campaign.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="analytics-as-a-data-driven-process" class="slide level2">
 <h2>Analytics as a data driven process</h2>
@@ -516,17 +428,17 @@ Lars Relund Nielsen, Lau Abild Holgersen and Benjamin Dybro Liengaard
 <h2>Your turn - Which campaign wins overall?</h2>
 <p>Run the code to compare the share of emails that led to an order.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a>overall <span class="ot">&lt;-</span> campaign_orders <span class="sc">|&gt;</span></span>
-<span id="cb4-2"><a href="" aria-label="2"></a>  <span class="fu">group_by</span>(campaign) <span class="sc">|&gt;</span></span>
-<span id="cb4-3"><a href="" aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">emails =</span> <span class="fu">n</span>(), <span class="at">orders =</span> <span class="fu">sum</span>(ordered), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-4"><a href="" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">order_rate =</span> <span class="dv">100</span> <span class="sc">*</span> orders <span class="sc">/</span> emails)</span>
-<span id="cb4-5"><a href="" aria-label="5"></a>overall</span>
-<span id="cb4-6"><a href="" aria-label="6"></a></span>
-<span id="cb4-7"><a href="" aria-label="7"></a><span class="fu">ggplot</span>(overall, <span class="fu">aes</span>(campaign, order_rate, <span class="at">fill =</span> campaign)) <span class="sc">+</span></span>
-<span id="cb4-8"><a href="" aria-label="8"></a>  <span class="fu">geom_col</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb4-9"><a href="" aria-label="9"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="st">"#0072B2"</span>, <span class="at">B =</span> <span class="st">"#C34F00"</span>)) <span class="sc">+</span></span>
-<span id="cb4-10"><a href="" aria-label="10"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">35</span>)) <span class="sc">+</span></span>
-<span id="cb4-11"><a href="" aria-label="11"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Campaign"</span>, <span class="at">y =</span> <span class="st">"Emails leading to an order (%)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-label="1"></a>overall <span class="ot">&lt;-</span> campaign_orders <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="" aria-label="2"></a>  <span class="fu">group_by</span>(campaign) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="" aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">emails =</span> <span class="fu">n</span>(), <span class="at">orders =</span> <span class="fu">sum</span>(ordered), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">order_rate =</span> <span class="dv">100</span> <span class="sc">*</span> orders <span class="sc">/</span> emails)</span>
+<span id="cb3-5"><a href="" aria-label="5"></a>overall</span>
+<span id="cb3-6"><a href="" aria-label="6"></a></span>
+<span id="cb3-7"><a href="" aria-label="7"></a><span class="fu">ggplot</span>(overall, <span class="fu">aes</span>(campaign, order_rate, <span class="at">fill =</span> campaign)) <span class="sc">+</span></span>
+<span id="cb3-8"><a href="" aria-label="8"></a>  <span class="fu">geom_col</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb3-9"><a href="" aria-label="9"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="st">"#0072B2"</span>, <span class="at">B =</span> <span class="st">"#C34F00"</span>)) <span class="sc">+</span></span>
+<span id="cb3-10"><a href="" aria-label="10"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">35</span>)) <span class="sc">+</span></span>
+<span id="cb3-11"><a href="" aria-label="11"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Campaign"</span>, <span class="at">y =</span> <span class="st">"Emails leading to an order (%)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="question">
 <ul>
@@ -534,152 +446,33 @@ Lars Relund Nielsen, Lau Abild Holgersen and Benjamin Dybro Liengaard
 <li>Explain your choice using the plot.</li>
 </ul>
 </div>
-<aside class="notes">
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-label="1"></a>overall <span class="ot">&lt;-</span> campaign_orders <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a href="" aria-label="2"></a>  <span class="fu">group_by</span>(campaign) <span class="sc">|&gt;</span></span>
-<span id="cb5-3"><a href="" aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">emails =</span> <span class="fu">n</span>(), <span class="at">orders =</span> <span class="fu">sum</span>(ordered), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb5-4"><a href="" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">order_rate =</span> <span class="dv">100</span> <span class="sc">*</span> orders <span class="sc">/</span> emails)</span>
-<span id="cb5-5"><a href="" aria-label="5"></a>overall</span>
-<span id="cb5-6"><a href="" aria-label="6"></a><span class="co">#&gt; # A tibble: 2 × 4</span></span>
-<span id="cb5-7"><a href="" aria-label="7"></a><span class="co">#&gt;   campaign emails orders order_rate</span></span>
-<span id="cb5-8"><a href="" aria-label="8"></a><span class="co">#&gt;   &lt;chr&gt;     &lt;int&gt;  &lt;dbl&gt;      &lt;dbl&gt;</span></span>
-<span id="cb5-9"><a href="" aria-label="9"></a><span class="co">#&gt; 1 A          1100    110       10  </span></span>
-<span id="cb5-10"><a href="" aria-label="10"></a><span class="co">#&gt; 2 B          1100    287       26.1</span></span>
-<span id="cb5-11"><a href="" aria-label="11"></a></span>
-<span id="cb5-12"><a href="" aria-label="12"></a><span class="fu">ggplot</span>(overall, <span class="fu">aes</span>(campaign, order_rate, <span class="at">fill =</span> campaign)) <span class="sc">+</span></span>
-<span id="cb5-13"><a href="" aria-label="13"></a>  <span class="fu">geom_col</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb5-14"><a href="" aria-label="14"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="st">"#0072B2"</span>, <span class="at">B =</span> <span class="st">"#C34F00"</span>)) <span class="sc">+</span></span>
-<span id="cb5-15"><a href="" aria-label="15"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">35</span>)) <span class="sc">+</span></span>
-<span id="cb5-16"><a href="" aria-label="16"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Campaign"</span>, <span class="at">y =</span> <span class="st">"Emails leading to an order (%)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="01-slides-uk_files/figure-revealjs/unnamed-chunk-4-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Both campaigns sent 1,100 emails.</p>
-<ul>
-<li>Campaign A generated 110 orders (10.0%) and</li>
-<li>Campaign B generated 287 (26.1%).</li>
-<li>B leads in the overall comparison. <!--  Ask for votes before revealing the next slide. --></li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="your-turn---does-your-answer-change-if-consider-customer-type" class="slide level2">
 <h2>Your turn - Does your answer change if consider customer type?</h2>
 <p>Run the same comparison separately for new and returning customers.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-label="1"></a>by_customer <span class="ot">&lt;-</span> campaign_orders <span class="sc">|&gt;</span></span>
-<span id="cb6-2"><a href="" aria-label="2"></a>  <span class="fu">group_by</span>(customer_type, campaign) <span class="sc">|&gt;</span></span>
-<span id="cb6-3"><a href="" aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">emails =</span> <span class="fu">n</span>(), <span class="at">orders =</span> <span class="fu">sum</span>(ordered), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb6-4"><a href="" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">order_rate =</span> <span class="dv">100</span> <span class="sc">*</span> orders <span class="sc">/</span> emails)</span>
-<span id="cb6-5"><a href="" aria-label="5"></a>by_customer</span>
-<span id="cb6-6"><a href="" aria-label="6"></a></span>
-<span id="cb6-7"><a href="" aria-label="7"></a><span class="fu">ggplot</span>(by_customer, <span class="fu">aes</span>(campaign, order_rate, <span class="at">fill =</span> campaign)) <span class="sc">+</span></span>
-<span id="cb6-8"><a href="" aria-label="8"></a>  <span class="fu">geom_col</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb6-9"><a href="" aria-label="9"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> customer_type) <span class="sc">+</span></span>
-<span id="cb6-10"><a href="" aria-label="10"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="st">"#0072B2"</span>, <span class="at">B =</span> <span class="st">"#C34F00"</span>)) <span class="sc">+</span></span>
-<span id="cb6-11"><a href="" aria-label="11"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">35</span>)) <span class="sc">+</span></span>
-<span id="cb6-12"><a href="" aria-label="12"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Campaign"</span>, <span class="at">y =</span> <span class="st">"Emails leading to an order (%)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a>by_customer <span class="ot">&lt;-</span> campaign_orders <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="" aria-label="2"></a>  <span class="fu">group_by</span>(customer_type, campaign) <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="" aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">emails =</span> <span class="fu">n</span>(), <span class="at">orders =</span> <span class="fu">sum</span>(ordered), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">order_rate =</span> <span class="dv">100</span> <span class="sc">*</span> orders <span class="sc">/</span> emails)</span>
+<span id="cb4-5"><a href="" aria-label="5"></a>by_customer</span>
+<span id="cb4-6"><a href="" aria-label="6"></a></span>
+<span id="cb4-7"><a href="" aria-label="7"></a><span class="fu">ggplot</span>(by_customer, <span class="fu">aes</span>(campaign, order_rate, <span class="at">fill =</span> campaign)) <span class="sc">+</span></span>
+<span id="cb4-8"><a href="" aria-label="8"></a>  <span class="fu">geom_col</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb4-9"><a href="" aria-label="9"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> customer_type) <span class="sc">+</span></span>
+<span id="cb4-10"><a href="" aria-label="10"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="st">"#0072B2"</span>, <span class="at">B =</span> <span class="st">"#C34F00"</span>)) <span class="sc">+</span></span>
+<span id="cb4-11"><a href="" aria-label="11"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">35</span>)) <span class="sc">+</span></span>
+<span id="cb4-12"><a href="" aria-label="12"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Campaign"</span>, <span class="at">y =</span> <span class="st">"Emails leading to an order (%)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="question">
 <ul>
 <li>What changes in the plots? Use the email counts to explain why.</li>
 </ul>
 </div>
-<aside class="notes">
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-label="1"></a>by_customer <span class="ot">&lt;-</span> campaign_orders <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a href="" aria-label="2"></a>  <span class="fu">group_by</span>(customer_type, campaign) <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a href="" aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">emails =</span> <span class="fu">n</span>(), <span class="at">orders =</span> <span class="fu">sum</span>(ordered), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-4"><a href="" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">order_rate =</span> <span class="dv">100</span> <span class="sc">*</span> orders <span class="sc">/</span> emails)</span>
-<span id="cb7-5"><a href="" aria-label="5"></a>by_customer</span>
-<span id="cb7-6"><a href="" aria-label="6"></a><span class="co">#&gt; # A tibble: 4 × 5</span></span>
-<span id="cb7-7"><a href="" aria-label="7"></a><span class="co">#&gt;   customer_type campaign emails orders order_rate</span></span>
-<span id="cb7-8"><a href="" aria-label="8"></a><span class="co">#&gt;   &lt;chr&gt;         &lt;chr&gt;     &lt;int&gt;  &lt;dbl&gt;      &lt;dbl&gt;</span></span>
-<span id="cb7-9"><a href="" aria-label="9"></a><span class="co">#&gt; 1 New           A          1000     80          8</span></span>
-<span id="cb7-10"><a href="" aria-label="10"></a><span class="co">#&gt; 2 New           B           100      7          7</span></span>
-<span id="cb7-11"><a href="" aria-label="11"></a><span class="co">#&gt; 3 Returning     A           100     30         30</span></span>
-<span id="cb7-12"><a href="" aria-label="12"></a><span class="co">#&gt; 4 Returning     B          1000    280         28</span></span>
-<span id="cb7-13"><a href="" aria-label="13"></a></span>
-<span id="cb7-14"><a href="" aria-label="14"></a><span class="fu">ggplot</span>(by_customer, <span class="fu">aes</span>(campaign, order_rate, <span class="at">fill =</span> campaign)) <span class="sc">+</span></span>
-<span id="cb7-15"><a href="" aria-label="15"></a>  <span class="fu">geom_col</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb7-16"><a href="" aria-label="16"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> customer_type) <span class="sc">+</span></span>
-<span id="cb7-17"><a href="" aria-label="17"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="st">"#0072B2"</span>, <span class="at">B =</span> <span class="st">"#C34F00"</span>)) <span class="sc">+</span></span>
-<span id="cb7-18"><a href="" aria-label="18"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">35</span>)) <span class="sc">+</span></span>
-<span id="cb7-19"><a href="" aria-label="19"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Campaign"</span>, <span class="at">y =</span> <span class="st">"Emails leading to an order (%)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="01-slides-uk_files/figure-revealjs/unnamed-chunk-5-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Customer type</th>
-<th style="text-align: right;">A orders / emails</th>
-<th style="text-align: right;">B orders / emails</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">New</td>
-<td style="text-align: right;">80 / 1,000 (8%)</td>
-<td style="text-align: right;">7 / 100 (7%)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Returning</td>
-<td style="text-align: right;">30 / 100 (30%)</td>
-<td style="text-align: right;">280 / 1,000 (28%)</td>
-</tr>
-</tbody>
-</table>
-<p>A leads within both customer types. B went to 1,000 returning customers while A went to only 100. Returning customers ordered more often with either campaign, so their larger share lifts B’s overall rate. Let students explain the reversal using the counts before naming it Simpson’s paradox.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="your-turn---what-should-the-shop-do-next" class="slide level2">
 <h2>Your turn - What should the shop do next?</h2>
 <p>Write two sentences for the manager. What did you find, and what would you test before choosing next month’s campaign? Compare answers with a neighbour.</p>
-<aside class="notes">
-<p>Example response: Campaign B had the higher overall order rate, but A had the higher rate within each customer type. Before choosing a campaign, randomly assign A and B within each customer type and compare the order rates over the same period.</p>
-<p>The order rates describe what happened in this dataset. The overall difference mixes campaign and audience composition. Ask students why the group comparisons still need a fair test before they can claim that A causes more orders.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="should-i-use-ai-during-this-course" class="slide level2">
 <h2>Should I use AI during this course?</h2>
@@ -689,19 +482,6 @@ Lars Relund Nielsen, Lau Abild Holgersen and Benjamin Dybro Liengaard
 <li>Keep AI assistance and AI chat off in RStudio. Ordinary code completion is fine.</li>
 <li>The four-hour written exam allows neither AI nor internet access, including browser chat.</li>
 </ul>
-<aside class="notes">
-<p>Ask students how they would tell whether a suggested line of R works. Connect that skill to the practice they will need for the exam.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="turn-off-ai-assistance-in-rstudio" class="slide level2">
 <h2>Turn off AI assistance in RStudio</h2>
@@ -711,22 +491,6 @@ Lars Relund Nielsen, Lau Abild Holgersen and Benjamin Dybro Liengaard
 <li>Click <em>Apply</em>, then <em>OK</em>.</li>
 </ol>
 <p>If the separate <em>Posit Assistant</em> chat is installed, uninstall it. The Assistant setting controls code suggestions. RStudio’s ordinary completion of existing names can stay on.</p>
-<aside class="notes">
-<ul>
-<li>If students need help with the separate chat, point them to the instructions under “How to use AI during the course” in the lecture notes.</li>
-<li>Use the tutors.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="ask-ai-for-one-hint-at-a-time" class="slide level2">
 <h2>Ask AI for one hint at a time</h2>
@@ -751,17 +515,17 @@ Lars Relund Nielsen, Lau Abild Holgersen and Benjamin Dybro Liengaard
 <h2>Your turn - Render the Quarto lecture</h2>
 <!-- lecture-template: executable examples -->
 <p>Predict what will appear in the HTML report. Then open <code>lectures/01.qmd</code> and click <em>Render</em> to check.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a><span class="co">#| eval: false</span></span>
-<span id="cb8-2"><a href="" aria-label="2"></a>forecast_orders <span class="ot">&lt;-</span> <span class="dv">90</span></span>
-<span id="cb8-3"><a href="" aria-label="3"></a>forecast_orders</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="" aria-label="1"></a><span class="co">#| echo: false</span></span>
-<span id="cb9-2"><a href="" aria-label="2"></a><span class="co">#| eval: true</span></span>
-<span id="cb9-3"><a href="" aria-label="3"></a>actual_orders <span class="ot">&lt;-</span> <span class="dv">110</span></span>
-<span id="cb9-4"><a href="" aria-label="4"></a>actual_orders</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="" aria-label="1"></a><span class="co">#| include: false</span></span>
-<span id="cb10-2"><a href="" aria-label="2"></a><span class="co">#| eval: true</span></span>
-<span id="cb10-3"><a href="" aria-label="3"></a>target_orders <span class="ot">&lt;-</span> <span class="dv">100</span></span>
-<span id="cb10-4"><a href="" aria-label="4"></a>target_orders</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-label="1"></a><span class="co">#| eval: false</span></span>
+<span id="cb5-2"><a href="" aria-label="2"></a>forecast_orders <span class="ot">&lt;-</span> <span class="dv">90</span></span>
+<span id="cb5-3"><a href="" aria-label="3"></a>forecast_orders</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-label="1"></a><span class="co">#| echo: false</span></span>
+<span id="cb6-2"><a href="" aria-label="2"></a><span class="co">#| eval: true</span></span>
+<span id="cb6-3"><a href="" aria-label="3"></a>actual_orders <span class="ot">&lt;-</span> <span class="dv">110</span></span>
+<span id="cb6-4"><a href="" aria-label="4"></a>actual_orders</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-label="1"></a><span class="co">#| include: false</span></span>
+<span id="cb7-2"><a href="" aria-label="2"></a><span class="co">#| eval: true</span></span>
+<span id="cb7-3"><a href="" aria-label="3"></a>target_orders <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb7-4"><a href="" aria-label="4"></a>target_orders</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="question">
 <ul>
 <li>Which chunks show code? Which show a result?</li>
@@ -769,24 +533,6 @@ Lars Relund Nielsen, Lau Abild Holgersen and Benjamin Dybro Liengaard
 <li>Add a sentence: We received <code>`{r} actual_orders - target_orders`</code> more orders than our target. Render the file and check that it shows <strong>10</strong>.</li>
 </ul>
 </div>
-<aside class="notes">
-<ul>
-<li><code>eval: false</code> displays the code without running it. It produces no result and creates no <code>forecast_orders</code> object.</li>
-<li><code>echo: false</code> runs the code and displays <code>110</code>. The report hides the code.</li>
-<li><code>include: false</code> runs the code and creates <code>target_orders</code>. It hides both the code and the printed result.</li>
-<li>The final sentence shows <strong>10</strong>. Quarto evaluates the inline expression after the chunks have defined <code>actual_orders</code> and <code>target_orders</code>.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="happy-coding-during-the-course" class="title-slide slide level1 center" data-footer="false" style="text-align: center;">
 <h1>Happy coding during the course!</h1>

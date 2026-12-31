@@ -243,26 +243,9 @@ Lars Relund Nielsen, Lau Abild Holgersen og Benjamin Dybro Liengaard
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_4af9e2ec" minutes="2" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:40px;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_5789e682" minutes="2" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:40px;"></countdown-timer>
 </div>
 </div>
-<aside class="notes">
-<ul>
-<li>Målet er at få flere ordrer i næste måned. Man kan måle succesen på det samlede antal ordrer, den relative stigning eller ordreraten (antal ordrer pr. afsendt mail).</li>
-<li>Spørg, hvor mange mails der nåede frem i hver kampagne, og hvor mange modtagere der afgav en ordre. Med de to tal kan vi sammenligne ordreraterne, selv om kampagnerne nåede ud til et forskelligt antal modtagere.</li>
-<li>Hvis målgruppens størrelse eller sammensætning ændrer sig i næste måned, så spørg, hvem der skal modtage hver kampagne, før I forudsiger det samlede antal ordrer.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="om-os" class="slide level2">
 <h2>Om os</h2>
@@ -300,19 +283,6 @@ Lars Relund Nielsen, Lau Abild Holgersen og Benjamin Dybro Liengaard
 </figure>
 </div>
 </div></div>
-<aside class="notes">
-<p>Ifølge kursusbeskrivelsen består undervisningen af forelæsninger og holdundervisning. Studiecaféer erstatter nogle øvelsestimer. Se det aktuelle skema for tid og sted.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="kursusnoter" class="slide level2">
 <h2>Kursusnoter</h2>
@@ -330,20 +300,6 @@ Lars Relund Nielsen, Lau Abild Holgersen og Benjamin Dybro Liengaard
 </figure>
 </div>
 </div></div>
-<aside class="notes">
-<p>Åbn kursusnoterne, og vis, hvor de studerende finder noter, slides og opgaveskabeloner. Vis, hvordan man skriver en privat kommentar. Linket “Slides til forelæsning L1” i sidefoden åbner siden for denne forelæsning i kursusnoterne.</p>
-<p>Disse slides bygger på Lars Relund Nielsens kursus Tools for Analytics. Se taksigelser og licens i indledningen til kursusnoterne.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="læsegrupper" class="slide level2">
 <h2>Læsegrupper</h2>
@@ -362,19 +318,6 @@ Lars Relund Nielsen, Lau Abild Holgersen og Benjamin Dybro Liengaard
 </figure>
 </div>
 </div></div>
-<aside class="notes">
-<p>Afstem forventningerne til forberedelse og samarbejde. Opfordr de studerende til at diskutere forskellige løsningsmetoder, når de deler deres svar.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="eksamen" class="slide level2">
 <h2>Eksamen</h2>
@@ -463,37 +406,6 @@ Lars Relund Nielsen, Lau Abild Holgersen og Benjamin Dybro Liengaard
 <li>Kan du skrive <code>readr::read_csv()</code> uden <code>readr::</code>?</li>
 </ul>
 </div>
-<aside class="notes">
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb3-2"><a href="" aria-label="2"></a>campaign_orders <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(</span>
-<span id="cb3-3"><a href="" aria-label="3"></a>  <span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"campaign_orders.csv"</span>, <span class="at">package =</span> <span class="st">"ds"</span>)</span>
-<span id="cb3-4"><a href="" aria-label="4"></a>)</span>
-<span id="cb3-5"><a href="" aria-label="5"></a><span class="fu">glimpse</span>(campaign_orders)</span>
-<span id="cb3-6"><a href="" aria-label="6"></a><span class="co">#&gt; Rows: 2,200</span></span>
-<span id="cb3-7"><a href="" aria-label="7"></a><span class="co">#&gt; Columns: 4</span></span>
-<span id="cb3-8"><a href="" aria-label="8"></a><span class="co">#&gt; $ email_id      &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 2…</span></span>
-<span id="cb3-9"><a href="" aria-label="9"></a><span class="co">#&gt; $ campaign      &lt;chr&gt; "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "…</span></span>
-<span id="cb3-10"><a href="" aria-label="10"></a><span class="co">#&gt; $ customer_type &lt;chr&gt; "New", "New", "New", "New", "New", "New", "New", "New", "New", "New", "New",…</span></span>
-<span id="cb3-11"><a href="" aria-label="11"></a><span class="co">#&gt; $ ordered       &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0…</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<ul>
-<li>Hver række svarer til én mail, der er nået frem.</li>
-<li><code>campaign</code> angiver, hvilken kampagne mailen tilhører.</li>
-<li><code>customer_type</code> viser, om modtageren tidligere har afgivet en ordre.</li>
-<li><code>ordered</code> er 1, hvis modtageren afgav en ordre, og ellers 0. Gennemsnittet er andelen af leverede mails, der førte til en ordre. Sammenlign først denne andel på tværs af kampagnerne.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="analyse-som-en-datadrevet-proces" class="slide level2">
 <h2>Analyse som en datadrevet proces</h2>
@@ -516,17 +428,17 @@ Lars Relund Nielsen, Lau Abild Holgersen og Benjamin Dybro Liengaard
 <h2>Din tur - Hvilken kampagne klarer sig samlet set bedst?</h2>
 <p>Kør koden for at sammenligne andelen af mails, der førte til en ordre.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a>overall <span class="ot">&lt;-</span> campaign_orders <span class="sc">|&gt;</span></span>
-<span id="cb4-2"><a href="" aria-label="2"></a>  <span class="fu">group_by</span>(campaign) <span class="sc">|&gt;</span></span>
-<span id="cb4-3"><a href="" aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">emails =</span> <span class="fu">n</span>(), <span class="at">orders =</span> <span class="fu">sum</span>(ordered), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-4"><a href="" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">order_rate =</span> <span class="dv">100</span> <span class="sc">*</span> orders <span class="sc">/</span> emails)</span>
-<span id="cb4-5"><a href="" aria-label="5"></a>overall</span>
-<span id="cb4-6"><a href="" aria-label="6"></a></span>
-<span id="cb4-7"><a href="" aria-label="7"></a><span class="fu">ggplot</span>(overall, <span class="fu">aes</span>(campaign, order_rate, <span class="at">fill =</span> campaign)) <span class="sc">+</span></span>
-<span id="cb4-8"><a href="" aria-label="8"></a>  <span class="fu">geom_col</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb4-9"><a href="" aria-label="9"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="st">"#0072B2"</span>, <span class="at">B =</span> <span class="st">"#C34F00"</span>)) <span class="sc">+</span></span>
-<span id="cb4-10"><a href="" aria-label="10"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">35</span>)) <span class="sc">+</span></span>
-<span id="cb4-11"><a href="" aria-label="11"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Campaign"</span>, <span class="at">y =</span> <span class="st">"Emails leading to an order (%)"</span>)</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-label="1"></a>overall <span class="ot">&lt;-</span> campaign_orders <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="" aria-label="2"></a>  <span class="fu">group_by</span>(campaign) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="" aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">emails =</span> <span class="fu">n</span>(), <span class="at">orders =</span> <span class="fu">sum</span>(ordered), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">order_rate =</span> <span class="dv">100</span> <span class="sc">*</span> orders <span class="sc">/</span> emails)</span>
+<span id="cb3-5"><a href="" aria-label="5"></a>overall</span>
+<span id="cb3-6"><a href="" aria-label="6"></a></span>
+<span id="cb3-7"><a href="" aria-label="7"></a><span class="fu">ggplot</span>(overall, <span class="fu">aes</span>(campaign, order_rate, <span class="at">fill =</span> campaign)) <span class="sc">+</span></span>
+<span id="cb3-8"><a href="" aria-label="8"></a>  <span class="fu">geom_col</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb3-9"><a href="" aria-label="9"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="st">"#0072B2"</span>, <span class="at">B =</span> <span class="st">"#C34F00"</span>)) <span class="sc">+</span></span>
+<span id="cb3-10"><a href="" aria-label="10"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">35</span>)) <span class="sc">+</span></span>
+<span id="cb3-11"><a href="" aria-label="11"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Campaign"</span>, <span class="at">y =</span> <span class="st">"Emails leading to an order (%)"</span>)</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="question">
 <ul>
@@ -534,152 +446,33 @@ Lars Relund Nielsen, Lau Abild Holgersen og Benjamin Dybro Liengaard
 <li>Begrund dit valg ud fra figuren.</li>
 </ul>
 </div>
-<aside class="notes">
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-label="1"></a>overall <span class="ot">&lt;-</span> campaign_orders <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a href="" aria-label="2"></a>  <span class="fu">group_by</span>(campaign) <span class="sc">|&gt;</span></span>
-<span id="cb5-3"><a href="" aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">emails =</span> <span class="fu">n</span>(), <span class="at">orders =</span> <span class="fu">sum</span>(ordered), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb5-4"><a href="" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">order_rate =</span> <span class="dv">100</span> <span class="sc">*</span> orders <span class="sc">/</span> emails)</span>
-<span id="cb5-5"><a href="" aria-label="5"></a>overall</span>
-<span id="cb5-6"><a href="" aria-label="6"></a><span class="co">#&gt; # A tibble: 2 × 4</span></span>
-<span id="cb5-7"><a href="" aria-label="7"></a><span class="co">#&gt;   campaign emails orders order_rate</span></span>
-<span id="cb5-8"><a href="" aria-label="8"></a><span class="co">#&gt;   &lt;chr&gt;     &lt;int&gt;  &lt;dbl&gt;      &lt;dbl&gt;</span></span>
-<span id="cb5-9"><a href="" aria-label="9"></a><span class="co">#&gt; 1 A          1100    110       10  </span></span>
-<span id="cb5-10"><a href="" aria-label="10"></a><span class="co">#&gt; 2 B          1100    287       26.1</span></span>
-<span id="cb5-11"><a href="" aria-label="11"></a></span>
-<span id="cb5-12"><a href="" aria-label="12"></a><span class="fu">ggplot</span>(overall, <span class="fu">aes</span>(campaign, order_rate, <span class="at">fill =</span> campaign)) <span class="sc">+</span></span>
-<span id="cb5-13"><a href="" aria-label="13"></a>  <span class="fu">geom_col</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb5-14"><a href="" aria-label="14"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="st">"#0072B2"</span>, <span class="at">B =</span> <span class="st">"#C34F00"</span>)) <span class="sc">+</span></span>
-<span id="cb5-15"><a href="" aria-label="15"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">35</span>)) <span class="sc">+</span></span>
-<span id="cb5-16"><a href="" aria-label="16"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Campaign"</span>, <span class="at">y =</span> <span class="st">"Emails leading to an order (%)"</span>)</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="01-slides-dk_files/figure-revealjs/unnamed-chunk-4-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Begge kampagner omfattede 1.100 mails.</p>
-<ul>
-<li>Kampagne A gav 110 ordrer (10,0 %).</li>
-<li>Kampagne B gav 287 ordrer (26,1 %).</li>
-<li>Samlet set har B den højeste ordrerate. <!--  Ask for votes before revealing the next slide. --></li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="din-tur---ændrer-svaret-sig-hvis-vi-ser-på-kundetype" class="slide level2">
 <h2>Din tur - Ændrer svaret sig, hvis vi ser på kundetype?</h2>
 <p>Lav samme sammenligning for nye og tilbagevendende kunder hver for sig.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-label="1"></a>by_customer <span class="ot">&lt;-</span> campaign_orders <span class="sc">|&gt;</span></span>
-<span id="cb6-2"><a href="" aria-label="2"></a>  <span class="fu">group_by</span>(customer_type, campaign) <span class="sc">|&gt;</span></span>
-<span id="cb6-3"><a href="" aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">emails =</span> <span class="fu">n</span>(), <span class="at">orders =</span> <span class="fu">sum</span>(ordered), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb6-4"><a href="" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">order_rate =</span> <span class="dv">100</span> <span class="sc">*</span> orders <span class="sc">/</span> emails)</span>
-<span id="cb6-5"><a href="" aria-label="5"></a>by_customer</span>
-<span id="cb6-6"><a href="" aria-label="6"></a></span>
-<span id="cb6-7"><a href="" aria-label="7"></a><span class="fu">ggplot</span>(by_customer, <span class="fu">aes</span>(campaign, order_rate, <span class="at">fill =</span> campaign)) <span class="sc">+</span></span>
-<span id="cb6-8"><a href="" aria-label="8"></a>  <span class="fu">geom_col</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb6-9"><a href="" aria-label="9"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> customer_type) <span class="sc">+</span></span>
-<span id="cb6-10"><a href="" aria-label="10"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="st">"#0072B2"</span>, <span class="at">B =</span> <span class="st">"#C34F00"</span>)) <span class="sc">+</span></span>
-<span id="cb6-11"><a href="" aria-label="11"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">35</span>)) <span class="sc">+</span></span>
-<span id="cb6-12"><a href="" aria-label="12"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Campaign"</span>, <span class="at">y =</span> <span class="st">"Emails leading to an order (%)"</span>)</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a>by_customer <span class="ot">&lt;-</span> campaign_orders <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="" aria-label="2"></a>  <span class="fu">group_by</span>(customer_type, campaign) <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="" aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">emails =</span> <span class="fu">n</span>(), <span class="at">orders =</span> <span class="fu">sum</span>(ordered), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">order_rate =</span> <span class="dv">100</span> <span class="sc">*</span> orders <span class="sc">/</span> emails)</span>
+<span id="cb4-5"><a href="" aria-label="5"></a>by_customer</span>
+<span id="cb4-6"><a href="" aria-label="6"></a></span>
+<span id="cb4-7"><a href="" aria-label="7"></a><span class="fu">ggplot</span>(by_customer, <span class="fu">aes</span>(campaign, order_rate, <span class="at">fill =</span> campaign)) <span class="sc">+</span></span>
+<span id="cb4-8"><a href="" aria-label="8"></a>  <span class="fu">geom_col</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb4-9"><a href="" aria-label="9"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> customer_type) <span class="sc">+</span></span>
+<span id="cb4-10"><a href="" aria-label="10"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="st">"#0072B2"</span>, <span class="at">B =</span> <span class="st">"#C34F00"</span>)) <span class="sc">+</span></span>
+<span id="cb4-11"><a href="" aria-label="11"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">35</span>)) <span class="sc">+</span></span>
+<span id="cb4-12"><a href="" aria-label="12"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Campaign"</span>, <span class="at">y =</span> <span class="st">"Emails leading to an order (%)"</span>)</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="question">
 <ul>
 <li>Hvad ændrer sig i figurerne? Brug antallet af mails til at forklare hvorfor.</li>
 </ul>
 </div>
-<aside class="notes">
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-label="1"></a>by_customer <span class="ot">&lt;-</span> campaign_orders <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a href="" aria-label="2"></a>  <span class="fu">group_by</span>(customer_type, campaign) <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a href="" aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">emails =</span> <span class="fu">n</span>(), <span class="at">orders =</span> <span class="fu">sum</span>(ordered), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-4"><a href="" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">order_rate =</span> <span class="dv">100</span> <span class="sc">*</span> orders <span class="sc">/</span> emails)</span>
-<span id="cb7-5"><a href="" aria-label="5"></a>by_customer</span>
-<span id="cb7-6"><a href="" aria-label="6"></a><span class="co">#&gt; # A tibble: 4 × 5</span></span>
-<span id="cb7-7"><a href="" aria-label="7"></a><span class="co">#&gt;   customer_type campaign emails orders order_rate</span></span>
-<span id="cb7-8"><a href="" aria-label="8"></a><span class="co">#&gt;   &lt;chr&gt;         &lt;chr&gt;     &lt;int&gt;  &lt;dbl&gt;      &lt;dbl&gt;</span></span>
-<span id="cb7-9"><a href="" aria-label="9"></a><span class="co">#&gt; 1 New           A          1000     80          8</span></span>
-<span id="cb7-10"><a href="" aria-label="10"></a><span class="co">#&gt; 2 New           B           100      7          7</span></span>
-<span id="cb7-11"><a href="" aria-label="11"></a><span class="co">#&gt; 3 Returning     A           100     30         30</span></span>
-<span id="cb7-12"><a href="" aria-label="12"></a><span class="co">#&gt; 4 Returning     B          1000    280         28</span></span>
-<span id="cb7-13"><a href="" aria-label="13"></a></span>
-<span id="cb7-14"><a href="" aria-label="14"></a><span class="fu">ggplot</span>(by_customer, <span class="fu">aes</span>(campaign, order_rate, <span class="at">fill =</span> campaign)) <span class="sc">+</span></span>
-<span id="cb7-15"><a href="" aria-label="15"></a>  <span class="fu">geom_col</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb7-16"><a href="" aria-label="16"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> customer_type) <span class="sc">+</span></span>
-<span id="cb7-17"><a href="" aria-label="17"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="st">"#0072B2"</span>, <span class="at">B =</span> <span class="st">"#C34F00"</span>)) <span class="sc">+</span></span>
-<span id="cb7-18"><a href="" aria-label="18"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">35</span>)) <span class="sc">+</span></span>
-<span id="cb7-19"><a href="" aria-label="19"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Campaign"</span>, <span class="at">y =</span> <span class="st">"Emails leading to an order (%)"</span>)</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="01-slides-dk_files/figure-revealjs/unnamed-chunk-5-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Kundetype</th>
-<th style="text-align: right;">A, ordrer / mails</th>
-<th style="text-align: right;">B, ordrer / mails</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Nye kunder</td>
-<td style="text-align: right;">80 / 1.000 (8 %)</td>
-<td style="text-align: right;">7 / 100 (7 %)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Tilbagevendende kunder</td>
-<td style="text-align: right;">30 / 100 (30 %)</td>
-<td style="text-align: right;">280 / 1.000 (28 %)</td>
-</tr>
-</tbody>
-</table>
-<p>A har den højeste ordrerate i begge kundegrupper. B blev sendt til 1.000 tilbagevendende kunder, mens A kun blev sendt til 100. Tilbagevendende kunder bestilte oftere i begge kampagner. Deres større andel i B trækker derfor den samlede ordrerate for B op. Lad de studerende forklare skiftet ud fra tallene, før du introducerer Simpsons paradoks.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="din-tur---hvad-skal-webshoppen-gøre-nu" class="slide level2">
 <h2>Din tur - Hvad skal webshoppen gøre nu?</h2>
 <p>Skriv to sætninger til lederen. Hvad fandt du ud af, og hvad vil du teste, før du vælger næste måneds kampagne? Sammenlign svar med din sidemakker.</p>
-<aside class="notes">
-<p>Et muligt svar til lederen er, at B havde den højeste samlede ordrerate, mens A klarede sig bedst inden for hver kundegruppe. Før vi vælger en kampagne, bør vi inden for hver gruppe tilfældigt fordele kunderne mellem A og B og sammenligne ordreraterne over samme periode.</p>
-<p>Ordreraterne beskriver, hvad der skete i dette datasæt. Den samlede forskel afspejler både kampagnen og målgruppens sammensætning. Spørg de studerende, hvorfor vi stadig har brug for et kontrolleret forsøg, før vi kan konkludere, at A fører til flere ordrer.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="skal-jeg-bruge-ai-på-kurset" class="slide level2">
 <h2>Skal jeg bruge AI på kurset?</h2>
@@ -689,19 +482,6 @@ Lars Relund Nielsen, Lau Abild Holgersen og Benjamin Dybro Liengaard
 <li>Slå AI-assistance og AI-chat fra i RStudio. Almindelig kodefuldførelse er tilladt.</li>
 <li>Til den fire timer lange skriftlige eksamen må du hverken bruge AI eller internet. Det gælder også chat i browseren.</li>
 </ul>
-<aside class="notes">
-<p>Spørg de studerende, hvordan de vil undersøge, om en foreslået linje R-kode virker. Knyt det til de færdigheder, de skal træne inden eksamen.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="slå-ai-assistance-fra-i-rstudio" class="slide level2">
 <h2>Slå AI-assistance fra i RStudio</h2>
@@ -711,22 +491,6 @@ Lars Relund Nielsen, Lau Abild Holgersen og Benjamin Dybro Liengaard
 <li>Klik på <em>Apply</em> og derefter på <em>OK</em>.</li>
 </ol>
 <p>Afinstallér den separate chat <em>Posit Assistant</em>, hvis den er installeret. Indstillingen <em>Assistant</em> styrer kodeforslag. RStudios almindelige fuldførelse af eksisterende navne må gerne være slået til.</p>
-<aside class="notes">
-<ul>
-<li>Hvis de studerende har brug for hjælp til den separate chat, så henvis til afsnittet “How to use AI during the course” i kursusnoterne.</li>
-<li>Inddrag instruktorerne.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="bed-ai-om-ét-hint-ad-gangen" class="slide level2">
 <h2>Bed AI om ét hint ad gangen</h2>
@@ -750,17 +514,17 @@ Lars Relund Nielsen, Lau Abild Holgersen og Benjamin Dybro Liengaard
 <h2>Din tur - Render filen i Quarto</h2>
 <!-- lecture-template: executable examples -->
 <p>Forudsig rapportens indhold. Åbn <code>lectures/01.qmd</code>, og tjek med <em>Render</em>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a><span class="co">#| eval: false</span></span>
-<span id="cb8-2"><a href="" aria-label="2"></a>forecast_orders <span class="ot">&lt;-</span> <span class="dv">90</span></span>
-<span id="cb8-3"><a href="" aria-label="3"></a>forecast_orders</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="" aria-label="1"></a><span class="co">#| echo: false</span></span>
-<span id="cb9-2"><a href="" aria-label="2"></a><span class="co">#| eval: true</span></span>
-<span id="cb9-3"><a href="" aria-label="3"></a>actual_orders <span class="ot">&lt;-</span> <span class="dv">110</span></span>
-<span id="cb9-4"><a href="" aria-label="4"></a>actual_orders</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="" aria-label="1"></a><span class="co">#| include: false</span></span>
-<span id="cb10-2"><a href="" aria-label="2"></a><span class="co">#| eval: true</span></span>
-<span id="cb10-3"><a href="" aria-label="3"></a>target_orders <span class="ot">&lt;-</span> <span class="dv">100</span></span>
-<span id="cb10-4"><a href="" aria-label="4"></a>target_orders</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-label="1"></a><span class="co">#| eval: false</span></span>
+<span id="cb5-2"><a href="" aria-label="2"></a>forecast_orders <span class="ot">&lt;-</span> <span class="dv">90</span></span>
+<span id="cb5-3"><a href="" aria-label="3"></a>forecast_orders</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-label="1"></a><span class="co">#| echo: false</span></span>
+<span id="cb6-2"><a href="" aria-label="2"></a><span class="co">#| eval: true</span></span>
+<span id="cb6-3"><a href="" aria-label="3"></a>actual_orders <span class="ot">&lt;-</span> <span class="dv">110</span></span>
+<span id="cb6-4"><a href="" aria-label="4"></a>actual_orders</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-label="1"></a><span class="co">#| include: false</span></span>
+<span id="cb7-2"><a href="" aria-label="2"></a><span class="co">#| eval: true</span></span>
+<span id="cb7-3"><a href="" aria-label="3"></a>target_orders <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb7-4"><a href="" aria-label="4"></a>target_orders</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="question">
 <ul>
 <li>Hvilke kodeblokke viser kode? Hvilke viser et resultat?</li>
@@ -768,24 +532,6 @@ Lars Relund Nielsen, Lau Abild Holgersen og Benjamin Dybro Liengaard
 <li>Tilføj: Vi fik <code>`{r} actual_orders - target_orders`</code> flere ordrer end målet. Render filen, og tjek, at der står <strong>10</strong>.</li>
 </ul>
 </div>
-<aside class="notes">
-<ul>
-<li><code>eval: false</code> viser koden uden at køre den. Der kommer intet resultat, og objektet <code>forecast_orders</code> oprettes ikke.</li>
-<li><code>echo: false</code> kører koden og viser <code>110</code>. Selve koden er skjult.</li>
-<li><code>include: false</code> kører koden og opretter <code>target_orders</code>. Både koden og det udskrevne resultat er skjult.</li>
-<li>Den sidste sætning viser <strong>10</strong>. Quarto beregner udtrykket i teksten, efter at kodeblokkene har defineret <code>actual_orders</code> og <code>target_orders</code>.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="god-fornøjelse-med-at-kode-på-kurset" class="title-slide slide level1 center" data-footer="false" style="text-align: center;">
 <h1>God fornøjelse med at kode på kurset!</h1>
