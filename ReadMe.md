@@ -96,3 +96,8 @@ Lecture notes are placed in `book` and slides in `book/slides/`. To add a new le
    ```
 
   Run the build script again after changing the package.
+  
+## Using DataCamp
+
+Login to our free DataCamp Classroom and add the courses you need for the course. 
+If students have signed up using the classroom link, then can access the courses for free. 
