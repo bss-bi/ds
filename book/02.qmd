@@ -44,8 +44,6 @@ Before the lecture, you should do the following:
 
 - Complete the course [Introduction to R][datacamp-r-intro] before class! DataCamp runs all the courses in your browser. That is, R is run on a server and you do not use RStudio here. You may skip parts if you already know the material.
 
-- Read about pipes in @sec-basics1-pipes.
-
 - Complete Chapter 1 and 2 of the course [Intermediate R][datacamp-r-intermediate] before class!
 
 
