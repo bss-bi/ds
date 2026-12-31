@@ -1,20 +1,4 @@
----
-title: "Loops and conditionals"
-author: "Lars Relund Nielsen"
-lang: en-GB
-format: revealjs
-filters:
-  - ../book/slides/remove-private.lua
-execute:
-  message: false
----
 
-```{r}
-#| include: false
-here::i_am("old-slides/09-slides-uk.qmd")
-library(tidyverse)
-library(countdown)
-```
 
 ## Comparison/relational operators
 

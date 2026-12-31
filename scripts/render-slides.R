@@ -34,14 +34,16 @@ render_slides <- function() {
     if (!rmarkdown::pandoc_available()) stop("Install Pandoc or Quarto to render slides.")
   }
   root <- here::here()
-  # Archived decks in old-slides/ are not active course material. Only reuse
-  # their index template. Keep the staging area separate from the sources.
+  # Keep the staging area separate from the sources.
   source_dir <- file.path(root, "slides")
+  reveal_dir <- here::here("book", "slides")
   output_dir <- tempfile("slide-stage-", tmpdir = root)
   dir.create(output_dir)
   on.exit(unlink(output_dir, recursive = TRUE), add = TRUE)
-  index <- file.path(root, "old-slides", "index.Rmd")
-  if (!file.copy(index, output_dir)) stop("Cannot stage the slide index.")
+  index <- file.path(reveal_dir, "slide-index.Rmd")
+  if (!file.copy(index, file.path(output_dir, "index.Rmd"))) {
+    stop("Cannot stage the slide index.")
+  }
   if (dir.exists(source_dir)) {
     sources <- list.files(source_dir, pattern = "[.](Rmd|css)$", full.names = TRUE)
     if (!all(file.copy(sources, output_dir, overwrite = TRUE))) stop("Cannot stage slide sources.")
@@ -62,7 +64,6 @@ render_slides <- function() {
     # Render the independent project just as RStudio does. Its pre-render
     # hook stages the shared images, regenerates handouts and Quarto writes
     # the presentations and their assets to _output/.
-    reveal_dir <- file.path(root, "book", "slides")
     message("Rendering RevealJS project: ", reveal_dir)
     quarto::quarto_render(reveal_dir, output_format = "revealjs")
     reveal_output <- file.path(reveal_dir, "_output")
@@ -83,13 +84,15 @@ render_slides <- function() {
   if (length(list.files(notes, "^[0-9]{2}-slides-notes.*[.]qmd$"))) {
     quarto::quarto_render(notes, output_format = "html")
   }
-  # Legacy decks use xaringan rather than Quarto; the index remains R Markdown.
-  # Render each in its own evaluation environment to isolate deck variables.
-  for (deck in c(basename(decks[endsWith(decks, ".Rmd")]), "index.Rmd")) {
+  # Render each legacy deck in its own environment to isolate deck variables.
+  for (deck in basename(decks[endsWith(decks, ".Rmd")])) {
     message("Rendering slides: ", deck)
     rmarkdown::render(file.path(output_dir, deck),
                       envir = new.env(parent = globalenv()), quiet = TRUE)
   }
+  # Use the same ordered list of decks for the index and the published files.
+  index_env <- list2env(list(decks = decks), parent = globalenv())
+  rmarkdown::render(file.path(output_dir, "index.Rmd"), envir = index_env, quiet = TRUE)
   # The book and slides share the existing GitHub Pages publishing target.
   book_output <- file.path(root, "book/_book")
   dir.create(book_output, recursive = TRUE, showWarnings = FALSE)
