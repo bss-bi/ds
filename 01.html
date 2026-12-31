@@ -103,7 +103,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a3b3f995e7441fee889c9f946b3bdcb5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -286,9 +286,8 @@ window.Quarto = {
   <li><a href="#sec-intro-ds-ba" id="toc-sec-intro-ds-ba" class="nav-link" data-scroll-target="#sec-intro-ds-ba"><span class="header-section-number">1.3</span> What is data science and business analytics?</a></li>
   <li><a href="#sec-intro-ai" id="toc-sec-intro-ai" class="nav-link" data-scroll-target="#sec-intro-ai"><span class="header-section-number">1.4</span> How to use AI during the course and how not to use AI</a></li>
   <li><a href="#sec-intro-console" id="toc-sec-intro-console" class="nav-link" data-scroll-target="#sec-intro-console"><span class="header-section-number">1.5</span> Working with R in RStudio</a></li>
-  <li><a href="#sec-basics1-pipes" id="toc-sec-basics1-pipes" class="nav-link" data-scroll-target="#sec-basics1-pipes"><span class="header-section-number">1.6</span> Pipes</a></li>
-  <li><a href="#sec-intro-reproducible" id="toc-sec-intro-reproducible" class="nav-link" data-scroll-target="#sec-intro-reproducible"><span class="header-section-number">1.7</span> Reproducible research and reproducible code</a></li>
-  <li><a href="#sec-intro-ex" id="toc-sec-intro-ex" class="nav-link" data-scroll-target="#sec-intro-ex"><span class="header-section-number">1.8</span> Exercises</a></li>
+  <li><a href="#sec-intro-reproducible" id="toc-sec-intro-reproducible" class="nav-link" data-scroll-target="#sec-intro-reproducible"><span class="header-section-number">1.6</span> Reproducible research and reproducible code</a></li>
+  <li><a href="#sec-intro-ex" id="toc-sec-intro-ex" class="nav-link" data-scroll-target="#sec-intro-ex"><span class="header-section-number">1.7</span> Exercises</a></li>
   </ul>
 </nav>
     </div>
@@ -340,7 +339,7 @@ window.Quarto = {
 <li><p>Identify how to use generative AI (and how not to use it) in this course. Read <a href="#sec-intro-ai" class="quarto-xref"><span>Section 1.4</span></a>.</p></li>
 <li><p>Setup R, RStudio and Quarto on your laptop and install the necessary packages. Follow the instructions in module <a href="99-r-install.html" class="quarto-xref"><span>Appendix A</span></a>.</p></li>
 <li><p>Read the info about R in <a href="#sec-intro-console" class="quarto-xref"><span>Section 1.5</span></a> OR read <a href="https://r4ds.hadley.nz/workflow-basics.html">Chapter 2</a> in <span class="citation" data-cites="r4ds">Wickham (<a href="references.html#ref-r4ds" role="doc-biblioref">2017</a>)</span>.</p></li>
-<li><p>Understand what reproducible research and reproducible code is. Read <a href="#sec-intro-reproducible" class="quarto-xref"><span>Section 1.7</span></a>.</p></li>
+<li><p>Understand what reproducible research and reproducible code is. Read <a href="#sec-intro-reproducible" class="quarto-xref"><span>Section 1.6</span></a>.</p></li>
 </ul>
 <p><strong>Files needed for the lecture</strong></p>
 <p>First, open RStudio and create an R project <code>ds</code> for the course where you can store your work.</p>
@@ -601,9 +600,8 @@ Figure&nbsp;1.3: Analogy of difference between R and RStudio.
 <li><p>Source the entire document by entering <code>source('testing.R')</code> in the Console or use keyboard shortcut (Shift+Ctrl+S) or mouse (click “Source” in the upper right corner of editor pane or select from the mini-menu accessible from the associated down triangle).</p></li>
 <li><p>Source with echo from the Source mini-menu.</p></li>
 </ul>
-</section>
-<section id="sec-basics1-pipes" class="level2" data-number="1.6">
-<h2 data-number="1.6" class="anchored" data-anchor-id="sec-basics1-pipes"><span class="header-section-number">1.6</span> Pipes</h2>
+<section id="sec-basics1-pipes" class="level3" data-number="1.5.1">
+<h3 data-number="1.5.1" class="anchored" data-anchor-id="sec-basics1-pipes"><span class="header-section-number">1.5.1</span> Pipes</h3>
 <p>Most functions support the pipe operator which is a powerful tool for clearly expressing a sequence of multiple operations. The native pipe operator is <code>|&gt;</code>, but you may also use the pipe operator <code>%&gt;%</code>, that comes from the magrittr package and is loaded automatically when you load tidyverse.</p>
 <p>To insert the pipe operator, you may use the RStudio keyboard shortcut Ctrl+Shift+M. This by default uses the <code>%&gt;%</code> pipe operator. If you want to use the native open <em>Tools &gt; Global Options… &gt; Code</em> and check mark <em>Use native pipe operator …</em> (recommended).</p>
 <p>Consider the following code:</p>
@@ -655,16 +653,17 @@ Figure&nbsp;1.3: Analogy of difference between R and RStudio.
 </div>
 <p>selects the columns related to cylinders, gears, horse power and miles, and then rows with cars having four cylinders and gears. For a more detailed introduction to pipes see <a href="https://r4ds.had.co.nz/pipes.html">Chapter 18</a> in <span class="citation" data-cites="r4ds">Wickham (<a href="references.html#ref-r4ds" role="doc-biblioref">2017</a>)</span>.</p>
 </section>
-<section id="sec-intro-reproducible" class="level2" data-number="1.7">
-<h2 data-number="1.7" class="anchored" data-anchor-id="sec-intro-reproducible"><span class="header-section-number">1.7</span> Reproducible research and reproducible code</h2>
+</section>
+<section id="sec-intro-reproducible" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="sec-intro-reproducible"><span class="header-section-number">1.6</span> Reproducible research and reproducible code</h2>
 <p>The concept of <a href="https://en.wikipedia.org/wiki/Literate_programming">literate programming</a> was originally introduced by Donald Knuth in 1984. In a nutshell, Knuth envisioned a new programming paradigm where computer scientists focus on weaving code together with text as documentation.</p>
 <p>That is, when we do a project, we are interested in writing reports containing both R code for importing data, wrangling and analysis. Moreover, at the same time, the document should contain our comments about the code, plots, analysis, results, etc. The document is then rendered to an output format such as html, pdf or Word which is presented to the decision maker. Note the document can be seen as the “the source code” for the report communicated to the decision maker.</p>
 <p>Some developers have created tools to enable others to write better literate programs. They use a markup language made for authoring. We are going to focus on Quarto. In Quarto documents you can weave R code together with text (written in Markdown) to produce elegantly formatted output.</p>
 <p>Quarto documents are reproducible. Anybody who works with data has at some point heard a colleague say ‘Well, it works on my computer’, expressing dismay at the fact that you cannot reproduce their results. Ultimately, reproducible means that the results can be reproduced given access to the original data, software, and code. In practice it may be hard to make your project totally reproducible. For instance, people may be using a different operating system, other versions of the software, etc. That is, there are different levels of reproducibility. Your are going to solve the exercises and the exam with Quarto.</p>
 <p>An introduction to Quarto is given in Chapter <a href="https://r4ds.hadley.nz/quarto.html">28</a> in the data science book. Read Sections 28.1 to 28.5 before the lecture. See also the <a href="./99_quarto.html">Quarto appendix</a>.</p>
 </section>
-<section id="sec-intro-ex" class="level2" data-number="1.8">
-<h2 data-number="1.8" class="anchored" data-anchor-id="sec-intro-ex"><span class="header-section-number">1.8</span> Exercises</h2>
+<section id="sec-intro-ex" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="sec-intro-ex"><span class="header-section-number">1.7</span> Exercises</h2>
 <p>Exercises to be done after the lecture.</p>
 <ul>
 <li><p>Try to solve the exercises yourself before meeting with your study group in tutorial class.</p></li>
@@ -674,8 +673,8 @@ Figure&nbsp;1.3: Analogy of difference between R and RStudio.
 <p>Alternatively, download the file <a href="downloads/exercise.qmd" download="exercise.qmd">here</a> and save it in your <code>exercises</code> folder. Open the file in RStudio, replace author and add the exercise questions and your answers.</p></li>
 <li><p>Practice using the shortcuts. See <em>Tools &gt; Keyboard Shortcuts Help</em>.</p></li>
 </ul>
-<section id="sec-intro-ex-annotate" class="level3" data-number="1.8.1">
-<h3 data-number="1.8.1" class="anchored" data-anchor-id="sec-intro-ex-annotate"><span class="header-section-number">1.8.1</span> Exercise - How to annotate</h3>
+<section id="sec-intro-ex-annotate" class="level3" data-number="1.7.1">
+<h3 data-number="1.7.1" class="anchored" data-anchor-id="sec-intro-ex-annotate"><span class="header-section-number">1.7.1</span> Exercise - How to annotate</h3>
 <p>The online course notes can be annotated using <a href="https://web.hypothes.is/">hypothes.is</a>. You can create both private and public annotations. Collaborative annotation helps people connect to each other and what they’re reading, even when they’re keeping their distance. You may also use public notes to help indicate spell errors, unclear content etc. in the notes.</p>
 <!-- <img src="img/annotate.png" align="right" alt="Hypothes.is icons" title="Hypothes.is icons" style = "float: right; margin: 0 0 0 15px;"> -->
 <ol type="1">
@@ -685,8 +684,8 @@ Figure&nbsp;1.3: Analogy of difference between R and RStudio.
 <li>Go to the slides for this lecture using the links above and try to annotate the page with a private comment.</li>
 </ol>
 </section>
-<section id="sec-intro-ex-groups" class="level3" data-number="1.8.2">
-<h3 data-number="1.8.2" class="anchored" data-anchor-id="sec-intro-ex-groups"><span class="header-section-number">1.8.2</span> Exercise - Working in groups</h3>
+<section id="sec-intro-ex-groups" class="level3" data-number="1.7.2">
+<h3 data-number="1.7.2" class="anchored" data-anchor-id="sec-intro-ex-groups"><span class="header-section-number">1.7.2</span> Exercise - Working in groups</h3>
 <p>After working with the exercises on your own (in your own <code>ds</code> project folder), you should discuss your solutions with your study group. Here it is a good idea to agree on a set of group rules. Discuss the following in your group:</p>
 <ol type="1">
 <li>Agree on a <a href="99_coding-convention.html">coding convention</a>.</li>
@@ -694,8 +693,8 @@ Figure&nbsp;1.3: Analogy of difference between R and RStudio.
 <li>Agree on a common place to share code. Here we suggest to use a cloud storage services such as Dropbox, OneDrive or Google Drive where you can copy your code files from your own project folder.</li>
 </ol>
 </section>
-<section id="exercise-piping" class="level3" data-number="1.8.3">
-<h3 data-number="1.8.3" class="anchored" data-anchor-id="exercise-piping"><span class="header-section-number">1.8.3</span> Exercise (piping)</h3>
+<section id="exercise-piping" class="level3" data-number="1.7.3">
+<h3 data-number="1.7.3" class="anchored" data-anchor-id="exercise-piping"><span class="header-section-number">1.7.3</span> Exercise (piping)</h3>
 <p><em>Solve this exercise using a script file (e.g.&nbsp;<code>exercises/2-5-1_pipe.R</code>), i.e don’t use the exercise template. Remember that you can run a line in the file using Ctrl+Enter.</em></p>
 <p>The pipe <code>|&gt;</code> can be used to perform operations sequentially without having to define intermediate objects (Ctrl+Shift+M). Have a look at the dataset <code>mtcars</code>:</p>
 <div class="cell" data-layout-align="center">
@@ -996,8 +995,8 @@ Figure&nbsp;1.3: Analogy of difference between R and RStudio.
 </div></li>
 </ol>
 </section>
-<section id="exercise-working-dir" class="level3" data-number="1.8.4">
-<h3 data-number="1.8.4" class="anchored" data-anchor-id="exercise-working-dir"><span class="header-section-number">1.8.4</span> Exercise (working dir)</h3>
+<section id="exercise-working-dir" class="level3" data-number="1.7.4">
+<h3 data-number="1.7.4" class="anchored" data-anchor-id="exercise-working-dir"><span class="header-section-number">1.7.4</span> Exercise (working dir)</h3>
 <p><em>Do this exercise from the Console in RStudio.</em></p>
 <p>When reading and writing to local files, your working directory becomes important. You can get and set the working directory using functions <code>getwd</code> and <code>setwd</code>.</p>
 <p>Set the working directory to the project directory using the menu: <strong>Session &gt; Set Working Directory &gt; To Project Directory</strong>. Now let us create some files:</p>

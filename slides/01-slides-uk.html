@@ -243,7 +243,7 @@ Lars Relund Nielsen, Lau Abild Holgersen and Benjamin Dybro Liengaard
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_2f2008b4" minutes="2" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:40px;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_8c82e82f" minutes="2" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:40px;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -499,6 +499,142 @@ Lars Relund Nielsen, Lau Abild Holgersen and Benjamin Dybro Liengaard
 <p><strong>Avoid:</strong> “Write the finished R code and tell me what to submit.”</p>
 <p>Test the hint in R. Then close the chat and try a similar problem on your own.</p>
 </section>
+<section id="working-with-r-in-rstudio" class="slide level2">
+<h2>Working with R in RStudio</h2>
+<p>Basic use of R:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-label="1"></a><span class="dv">8738787213</span> <span class="sc">/</span> <span class="dv">1653</span>   <span class="co"># as a calculator</span></span>
+<span id="cb5-2"><a href="" aria-label="2"></a><span class="co">#&gt; [1] 5286623</span></span>
+<span id="cb5-3"><a href="" aria-label="3"></a><span class="st">"Lars"</span>  <span class="co"># a character/string</span></span>
+<span id="cb5-4"><a href="" aria-label="4"></a><span class="co">#&gt; [1] "Lars"</span></span>
+<span id="cb5-5"><a href="" aria-label="5"></a><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">4</span>)  <span class="co"># a vector</span></span>
+<span id="cb5-6"><a href="" aria-label="6"></a><span class="co">#&gt; [1] 1 4</span></span>
+<span id="cb5-7"><a href="" aria-label="7"></a><span class="dv">1</span><span class="sc">:</span><span class="dv">4</span> <span class="co"># a vector (sequence)</span></span>
+<span id="cb5-8"><a href="" aria-label="8"></a><span class="co">#&gt; [1] 1 2 3 4</span></span>
+<span id="cb5-9"><a href="" aria-label="9"></a></span>
+<span id="cb5-10"><a href="" aria-label="10"></a>age <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">56</span>, <span class="dv">34</span>)  <span class="co"># assignment to object</span></span>
+<span id="cb5-11"><a href="" aria-label="11"></a>name <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Hans"</span>, <span class="st">"Sille"</span>, <span class="st">"Bo"</span>)  <span class="co"># character vector</span></span>
+<span id="cb5-12"><a href="" aria-label="12"></a>people <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Name =</span> name, <span class="at">Age =</span> age)  <span class="co"># data frame</span></span>
+<span id="cb5-13"><a href="" aria-label="13"></a>people  <span class="co"># print object</span></span>
+<span id="cb5-14"><a href="" aria-label="14"></a><span class="co">#&gt;    Name Age</span></span>
+<span id="cb5-15"><a href="" aria-label="15"></a><span class="co">#&gt; 1  Hans  12</span></span>
+<span id="cb5-16"><a href="" aria-label="16"></a><span class="co">#&gt; 2 Sille  56</span></span>
+<span id="cb5-17"><a href="" aria-label="17"></a><span class="co">#&gt; 3    Bo  34</span></span>
+<span id="cb5-18"><a href="" aria-label="18"></a>people[<span class="dv">1</span>,]  <span class="co"># subsetting 1. row</span></span>
+<span id="cb5-19"><a href="" aria-label="19"></a><span class="co">#&gt;   Name Age</span></span>
+<span id="cb5-20"><a href="" aria-label="20"></a><span class="co">#&gt; 1 Hans  12</span></span>
+<span id="cb5-21"><a href="" aria-label="21"></a>people<span class="sc">$</span>Name  <span class="co"># column Name</span></span>
+<span id="cb5-22"><a href="" aria-label="22"></a><span class="co">#&gt; [1] "Hans"  "Sille" "Bo"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="using-a-list-to-store-different-datatypes" class="slide level2">
+<h2>Using a list to store different datatypes</h2>
+<p>The most commonly used way to store data is using a data frame, where each row represents an observation, and each column a variable.</p>
+<p>However, you may use a list to store different datatypes, for example a data frame, a number and a string. A list is the most abstract object in R.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-label="1"></a>lst <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">p =</span> people, <span class="at">status =</span> <span class="dv">0</span>, <span class="at">log =</span> <span class="st">"Okay"</span>)  <span class="co"># a list (most abstract object)</span></span>
+<span id="cb6-2"><a href="" aria-label="2"></a>lst</span>
+<span id="cb6-3"><a href="" aria-label="3"></a><span class="co">#&gt; $p</span></span>
+<span id="cb6-4"><a href="" aria-label="4"></a><span class="co">#&gt;    Name Age</span></span>
+<span id="cb6-5"><a href="" aria-label="5"></a><span class="co">#&gt; 1  Hans  12</span></span>
+<span id="cb6-6"><a href="" aria-label="6"></a><span class="co">#&gt; 2 Sille  56</span></span>
+<span id="cb6-7"><a href="" aria-label="7"></a><span class="co">#&gt; 3    Bo  34</span></span>
+<span id="cb6-8"><a href="" aria-label="8"></a><span class="co">#&gt; </span></span>
+<span id="cb6-9"><a href="" aria-label="9"></a><span class="co">#&gt; $status</span></span>
+<span id="cb6-10"><a href="" aria-label="10"></a><span class="co">#&gt; [1] 0</span></span>
+<span id="cb6-11"><a href="" aria-label="11"></a><span class="co">#&gt; </span></span>
+<span id="cb6-12"><a href="" aria-label="12"></a><span class="co">#&gt; $log</span></span>
+<span id="cb6-13"><a href="" aria-label="13"></a><span class="co">#&gt; [1] "Okay"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="your-turn---basic-r-operations" class="slide level2">
+<h2>Your turn - Basic R operations</h2>
+<div class="question">
+<p>Use R to</p>
+<ul>
+<li>Extract column <code>Age</code> from <code>people</code>.</li>
+<li>Extract the age of Hans from <code>people</code>.</li>
+<li>Use <code>class</code> to find the data type of <code>p</code> in <code>lst</code>.</li>
+<li>Why does this code not work?</li>
+</ul>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-label="1"></a>x <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb7-2"><a href="" aria-label="2"></a>Y <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb7-3"><a href="" aria-label="3"></a>x <span class="sc">+</span> y</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Define a list with a vector, a number, a string and a boolean.</li>
+</ul>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<countdown-timer class="countdown" id="timer_93d9c810" minutes="5" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:0;"></countdown-timer>
+</div>
+</div>
+</section>
+<section id="functions" class="slide level2">
+<h2>Functions</h2>
+<ul>
+<li>A function have inputs and outputs.</li>
+<li>Functions are often used to encapsulate a sequence of expressions that need to be executed numerous times, perhaps under slightly different conditions.</li>
+<li>In programming, functional programming is a programming paradigm, a style how code is written. Rather than repeating code, functions and control structures allow one to build code in blocks.</li>
+<li>Functions are (often) verbs, followed by what they will be applied to in parentheses.</li>
+</ul>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a><span class="fu">do_this</span>(to_this)</span>
+<span id="cb8-2"><a href="" aria-label="2"></a><span class="fu">do_that</span>(to_this, to_that, with_those)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="your-turn---functions" class="slide level2">
+<h2>Your turn - Functions</h2>
+<ul>
+<li>Create a vector <code>v</code> with numbers 2, 4, 6, 8 [see the help for function <code>seq</code> by writing <code>?seq</code> in the console and having a look at the examples].</li>
+<li>What is the sum of <code>v</code>?</li>
+<li>What is the sum of the numbers in <code>x &lt;- c(1:4, NA)</code> [see <code>?sum</code>]?</li>
+<li>Does <code>x</code> contain a missing value (<code>NA</code>) [see <code>?is.na</code>]</li>
+<li>Convert <code>s &lt;- "1.2"</code> to a number [see <code>?as.numeric</code>].</li>
+<li>What is the return value of <code>class(x)</code>?</li>
+<li>Set <code>y &lt;- NULL</code> and check if <code>y</code> is null [see <code>?NULL</code>].</li>
+<li>Set <code>lst &lt;- list(x = 3, y = "foo")</code> and check if <code>lst</code> contains an object <code>z</code> [use <code>is.null</code>].</li>
+</ul>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<countdown-timer class="countdown" id="timer_a09ccffe" minutes="10" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:40px;"></countdown-timer>
+</div>
+</div>
+</section>
+<section id="pipes" class="slide level2">
+<h2>Pipes</h2>
+<p>Use the pipe <code>|&gt;</code> operator (or <code>%&gt;%</code>) for expressing a sequence of multiple operations (Ctrl+Shift+M, Shift+Cmd+M). Value <code>log2(sqrt(16))</code> using pipes:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="" aria-label="1"></a><span class="co"># library(tidyverse)   # must be loaded if use the %&gt;% pipe operator</span></span>
+<span id="cb9-2"><a href="" aria-label="2"></a>x <span class="ot">&lt;-</span> <span class="dv">16</span></span>
+<span id="cb9-3"><a href="" aria-label="3"></a>x <span class="sc">|&gt;</span> <span class="fu">sqrt</span>() <span class="sc">|&gt;</span> <span class="fu">log2</span>()</span>
+<span id="cb9-4"><a href="" aria-label="4"></a><span class="co">#&gt; [1] 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The pipe <em>sends</em> the result of the left side of the pipe to be the first argument of the function on the right side of the pipe.</p>
+<p><span class="math display">\[ \mbox{original data (x)}
+\rightarrow \mbox{ sqrt }
+\rightarrow \mbox{ log2 } \]</span></p>
+<p>That is, we take what is left of the arrow (the object <code>x</code>) and put it into the function on the right of the arrow.</p>
+</section>
+<section id="your-turn" class="slide level2">
+<h2>Your turn</h2>
+<p>Use pipes to calculate</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="" aria-label="1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="cn">NA</span>, <span class="dv">34</span>)</span>
+<span id="cb10-2"><a href="" aria-label="2"></a>x <span class="ot">&lt;-</span> x<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb10-3"><a href="" aria-label="3"></a>x <span class="ot">&lt;-</span> <span class="fu">sum</span>(x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-4"><a href="" aria-label="4"></a>x <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(x)</span>
+<span id="cb10-5"><a href="" aria-label="5"></a>x</span>
+<span id="cb10-6"><a href="" aria-label="6"></a><span class="co">#&gt; [1] 34.4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<countdown-timer class="countdown" id="timer_90c1a135" minutes="5" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:40px;"></countdown-timer>
+</div>
+</div>
+</section>
 <section id="writing-reproducible-reports" class="slide level2 smaller">
 <h2>Writing reproducible reports</h2>
 <ul>
@@ -515,24 +651,22 @@ Lars Relund Nielsen, Lau Abild Holgersen and Benjamin Dybro Liengaard
 <h2>Your turn - Render the Quarto lecture</h2>
 <!-- lecture-template: executable examples -->
 <p>Predict what will appear in the HTML report. Then open <code>lectures/01.qmd</code> and click <em>Render</em> to check.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-label="1"></a><span class="co">#| eval: false</span></span>
-<span id="cb5-2"><a href="" aria-label="2"></a>forecast_orders <span class="ot">&lt;-</span> <span class="dv">90</span></span>
-<span id="cb5-3"><a href="" aria-label="3"></a>forecast_orders</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-label="1"></a><span class="co">#| echo: false</span></span>
-<span id="cb6-2"><a href="" aria-label="2"></a><span class="co">#| eval: true</span></span>
-<span id="cb6-3"><a href="" aria-label="3"></a>actual_orders <span class="ot">&lt;-</span> <span class="dv">110</span></span>
-<span id="cb6-4"><a href="" aria-label="4"></a>actual_orders</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-label="1"></a><span class="co">#| include: false</span></span>
-<span id="cb7-2"><a href="" aria-label="2"></a><span class="co">#| eval: true</span></span>
-<span id="cb7-3"><a href="" aria-label="3"></a>target_orders <span class="ot">&lt;-</span> <span class="dv">100</span></span>
-<span id="cb7-4"><a href="" aria-label="4"></a>target_orders</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="question">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-label="1"></a><span class="co">#| eval: false</span></span>
+<span id="cb11-2"><a href="" aria-label="2"></a>forecast_orders <span class="ot">&lt;-</span> <span class="dv">90</span></span>
+<span id="cb11-3"><a href="" aria-label="3"></a>forecast_orders</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="" aria-label="1"></a><span class="co">#| echo: false</span></span>
+<span id="cb12-2"><a href="" aria-label="2"></a><span class="co">#| eval: true</span></span>
+<span id="cb12-3"><a href="" aria-label="3"></a>actual_orders <span class="ot">&lt;-</span> <span class="dv">110</span></span>
+<span id="cb12-4"><a href="" aria-label="4"></a>actual_orders</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-label="1"></a><span class="co">#| include: false</span></span>
+<span id="cb13-2"><a href="" aria-label="2"></a><span class="co">#| eval: true</span></span>
+<span id="cb13-3"><a href="" aria-label="3"></a>target_orders <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb13-4"><a href="" aria-label="4"></a>target_orders</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Which chunks show code? Which show a result?</li>
 <li>What number appears in the sentence? Why can R use <code>target_orders</code> there?</li>
 <li>Add a sentence: We received <code>`{r} actual_orders - target_orders`</code> more orders than our target. Render the file and check that it shows <strong>10</strong>.</li>
 </ul>
-</div>
 </section>
 <section id="happy-coding-during-the-course" class="title-slide slide level1 center" data-footer="false" style="text-align: center;">
 <h1>Happy coding during the course!</h1>
