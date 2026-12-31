@@ -333,9 +333,7 @@ unlink(c("avg_x.txt", "toy_line_plot.pdf"))
 ```
 
 
-
-
-## Pipes {#sec-basics1-pipes}
+### Pipes {#sec-basics1-pipes}
 
 Most functions support the pipe operator which is a powerful tool for clearly expressing a sequence of multiple operations. The native pipe operator is `|>`, but you may also use the pipe operator `%>%`, that comes from the magrittr package and is loaded automatically when you load tidyverse.
 

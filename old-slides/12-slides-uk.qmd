@@ -1,0 +1,22 @@
+---
+title: "Importing and exporting data"
+author: "Lars Relund Nielsen"
+lang: en-GB
+format: revealjs
+---
+
+## Input and output
+
+- For doing data driven analytics you first must import some data. That is, take data from a database, file, web API etc. and transform it into a data frame/table.
+- Two main types of data files. Information is either binary encoded or stored as text files.
+- Text files can be read by humans and any programming language.
+- Binary file formats cannot be read by humans but allows space-efficient data compression. Moreover they can be used to save non tabular data.
+- CSV files contain delimiter separated values (e.g. `,`, `;` or `_`) in plain text and are often named using the file suffix `.csv`.
+- The [readxl](https://readxl.tidyverse.org) package can be used to read Excel files. Write to an Excel file  using the [openxlsx](https://ycphs.github.io/openxlsx/index.html) package.
+- Json is an open standard text file format, and data interchange format. It can be used to store non tabular data in text format.
+
+## Examples and code
+
+In the R Console, call `ds::get_exercise(number = "1.2.3")` with the number of your exercise. Open the file in RStudio and click *Render*.
+
+Use the examples in the [importing and exporting data notes](../book/_12_r-io.qmd).

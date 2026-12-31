@@ -468,6 +468,180 @@ explain my reasoning before continuing. Do not provide the complete solution.”
 
 Test the hint in R. Then close the chat and try a similar problem on your own.
 
+
+## Working with R in RStudio
+
+Basic use of R:
+
+```{r}
+8738787213 / 1653   # as a calculator
+"Lars"  # a character/string
+c(1,4)  # a vector
+1:4 # a vector (sequence)
+
+age <- c(12, 56, 34)  # assignment to object
+name <- c("Hans", "Sille", "Bo")  # character vector
+people <- data.frame(Name = name, Age = age)  # data frame
+people  # print object
+people[1,]  # subsetting 1. row
+people$Name  # column Name
+```
+
+
+## Using a list to store different datatypes
+
+The most commonly used way to store data is using a data frame, where each row represents an observation, and each column a variable.
+
+However, you may use a list to store different datatypes, for example a data frame, a number and a string. A list is the most abstract object in R.
+
+```{r}
+lst <- list(p = people, status = 0, log = "Okay")  # a list (most abstract object)
+lst
+```
+
+
+
+## Your turn - Basic R operations
+
+::: {.question}
+Use R to
+
+- Extract column `Age` from `people`.
+- Extract the age of Hans from `people`.
+- Use `class` to find the data type of `p` in `lst`.
+- Why does this code not work?
+
+```{r}
+#| eval: false
+x <- 2
+Y <- 4
+x + y
+```
+
+- Define a list with a vector, a number, a string and a boolean. 
+:::
+
+```{r}
+#| echo: false
+countdown(minutes = 5, bottom = "0")
+```
+
+::: {.private}
+```{r}
+#| include: false
+#| eval: true
+# Presenter notes omit the preceding slides that define these objects.
+people <- data.frame(Name = c("Hans", "Sille", "Bo"), Age = c(12, 56, 34))
+lst <- list(p = people, status = 0, log = "Okay")
+```
+
+```{r}
+#| eval: true
+people$Age
+people[1, 2] # or
+people[people$Name == "Hans", "Age"]
+class(lst$p)
+# R is case sensitive
+list(v = c(1,2), n = 3, s = "foo", l = TRUE)
+```
+:::
+
+
+## Functions
+
+- A function have inputs and outputs.
+- Functions are often used to encapsulate a sequence of expressions that need to be executed numerous times, perhaps under slightly different conditions.
+- In programming, functional programming is a programming paradigm, a style how code is written. Rather than repeating code, functions and control structures allow one to build code in blocks.
+- Functions are (often) verbs, followed by what they will be applied to in parentheses.
+
+```{r}
+#| eval: false
+do_this(to_this)
+do_that(to_this, to_that, with_those)
+```
+
+## Your turn - Functions
+
+- Create a vector `v` with numbers 2, 4, 6, 8 [see the help for function `seq` by writing `?seq` in the console and having a look at the examples].
+- What is the sum of `v`?
+- What is the sum of the numbers in `x <- c(1:4, NA)` [see `?sum`]?
+- Does `x` contain a missing value (`NA`) [see `?is.na`]
+- Convert `s <- "1.2"` to a number [see `?as.numeric`].
+- What is the return value of `class(x)`?
+- Set `y <- NULL` and check if `y` is null [see `?NULL`].
+- Set `lst <- list(x = 3, y = "foo")` and check if `lst` contains an object `z` [use `is.null`].
+
+```{r}
+#| echo: false
+countdown(minutes = 10, bottom = "40px")
+```
+
+::: {.private}
+```{r}
+#| eval: true
+v <- seq(2, 8, by = 2)
+v
+sum(v)
+x <- c(1:4, NA)
+sum(x)
+sum(x, na.rm = TRUE)
+s <- "1.2"
+as.numeric(s)
+class(x)
+class(class(x))
+y <- NULL
+is.null(y)
+lst <- list(x = 3, y = "foo")
+is.null(lst$z)
+```
+:::
+
+
+## Pipes
+
+Use the pipe `|>` operator (or `%>%`) for expressing a sequence of multiple operations (Ctrl+Shift+M, Shift+Cmd+M). Value `log2(sqrt(16))` using pipes:
+
+```{r}
+# library(tidyverse)   # must be loaded if use the %>% pipe operator
+x <- 16
+x |> sqrt() |> log2()
+```
+
+The pipe _sends_ the result of the left side of the pipe to be the first argument of the function on the right side of the pipe.
+
+$$ \mbox{original data (x)}
+\rightarrow \mbox{ sqrt }
+\rightarrow \mbox{ log2 } $$
+
+That is, we take what is left of the arrow (the object `x`) and put it into the function on the right of the arrow.
+
+## Your turn
+
+Use pipes to calculate
+
+```{r}
+x <- c(1:4, NA, 34)
+x <- x^2
+x <- sum(x, na.rm = TRUE)
+x <- sqrt(x)
+x
+```
+
+```{r}
+#| echo: false
+countdown(minutes = 5, bottom = "40px")
+```
+
+::: {.private}
+```{r}
+#| eval: true
+x <- c(1:4, NA, 34)^2 |> sum(na.rm = TRUE) |> sqrt() # or
+x <- c(1:4, NA, 34) %>% { .^2 } %>% sum(na.rm = TRUE) %>% sqrt()
+x
+```
+:::
+
+
 ## Writing reproducible reports {.smaller}
 
   - Reproducible means that the results can be reproduced given access to the original data, software, and code.
@@ -505,11 +679,9 @@ target_orders <- 100
 target_orders
 ```
 
-::: {.question}
 - Which chunks show code? Which show a result?
 - What number appears in the sentence? Why can R use `target_orders` there?
 - Add a sentence: We received <code>&#96;{r} actual_orders - target_orders&#96;</code> more orders than our target. Render the file and check that it shows **10**.
-:::
 
 ::: {.private}
 - `eval: false` displays the code without running it. It produces no result and creates no `forecast_orders` object.

@@ -1,0 +1,342 @@
+---
+title: "Transform data"
+author: "Lars Relund Nielsen"
+lang: en-GB
+format: revealjs
+execute:
+  message: false
+---
+
+```{r}
+#| include: false
+here::i_am("old-slides/13-slides-uk.qmd")
+library(tidyverse)
+```
+
+## Tidy data
+
+>Happy families are all alike; every unhappy family is unhappy in its own way.
+>
+>Leo Tolstoy
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+**Characteristics of tidy data:**
+
+- Each variable forms a column.
+- Each observation forms a row.
+- Each type of observational unit forms a table.
+
+:::
+
+::: {.column width="50%"}
+
+**Characteristics of untidy data:**
+
+!@#$%^&*()
+
+:::
+
+::::
+
+---
+
+::: {.question}
+
+What makes this data not tidy?
+
+:::
+
+![Estimated HIV prevalence among 15-49 year olds](img/hiv-est-prevalence-15-49.png){width="95%"}
+
+Source: [Gapminder, Estimated HIV prevalence among 15-49 year olds](https://www.gapminder.org/data)
+
+## Summary tables
+
+::: {.question}
+
+Is each of the following a dataset or a summary table?
+
+:::
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{r}
+#| echo: false
+starwars %>%
+  select(name, height, mass)
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{r}
+#| echo: false
+starwars %>%
+  group_by(gender) %>%
+  summarize(
+    avg_height = mean(height, na.rm = TRUE) %>% round(2)
+  )
+```
+
+:::
+
+::::
+
+## A grammar of data wrangling...
+
+... based on the concepts of functions as verbs that manipulate data frames
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+![dplyr is part of the tidyverse](img/dplyr-part-of-tidyverse.png){width="80%"}
+
+:::
+
+::: {.column width="50%"}
+
+- `select`: pick columns by name
+- `arrange`: reorder rows
+- `slice`: pick rows using index(es)
+- `filter`: pick rows matching criteria
+- `distinct`: filter for unique rows
+- `mutate`: add new variables
+- `summarise`: reduce variables to values
+- `group_by`: for grouped operations
+- ... (many more)
+
+:::
+
+::::
+
+## Rules of **dplyr** functions
+
+- First argument is *always* a data frame
+- Subsequent arguments say what to do with that data frame
+- Always return a data frame
+
+## Data: Hotel bookings
+
+- Data from two hotels: one resort and one city hotel
+- Observations: Each row represents a hotel booking
+<!-- - Goal for original data collection: Development of prediction models to classify a hotel booking's likelihood to be cancelled ([Antonia et al., 2019](https://www.sciencedirect.com/science/article/pii/S2352340918315191#bib5)) -->
+
+```{r}
+#| echo: false
+library(tidyverse)
+library(skimr)
+hotels <- readr::read_csv(
+  system.file("extdata", "hotels.csv", package = "ds")
+)
+hotels
+```
+
+## Examples and code
+
+Use the examples in the [course notes](../book/_13_r-transform.qmd).
+
+# Mutating joins
+
+## Mutating joins
+
+Mutating joins allow you to combine variables from multiple tables. There are different types of joins. We will consider:
+
+- `inner_join()`: all rows from x where there are matching values in y, return
+all combinations of multiple matches in the case of multiple matches
+- `left_join()`: all rows from x
+- `right_join()`: all rows from y
+- `full_join()`: all rows from both x and y
+
+While mutating joins are primarily used to add new variables, they can also generate new observations. If a match is not unique, a join will add all possible combinations (the Cartesian product) of the matching observations.
+
+## Setup
+
+For the next few slides...
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{r}
+band_members
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{r}
+band_instruments
+```
+
+:::
+
+::::
+
+## `inner_join()`
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{r}
+band_members %>%
+  inner_join(band_instruments)
+```
+
+:::
+
+::: {.column width="50%"}
+
+![inner join](img/inner-join.gif)
+
+:::
+
+::::
+
+## `left_join()`
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{r}
+band_members %>%
+  left_join(band_instruments)
+```
+
+:::
+
+::: {.column width="50%"}
+
+![left join](img/left-join.gif)
+
+:::
+
+::::
+
+## `right_join()`
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{r}
+band_members %>%
+  right_join(band_instruments)
+```
+
+:::
+
+::: {.column width="50%"}
+
+![right join](img/right-join.gif)
+
+:::
+
+::::
+
+## `full_join()`
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{r}
+band_members %>%
+  full_join(band_instruments)
+```
+
+:::
+
+::: {.column width="50%"}
+
+![full join](img/full-join.gif)
+
+:::
+
+::::
+
+## Filtering joins
+
+Filtering joins match observations in the same way as mutating joins, but affect the observations, not the variables. There are two types:
+
+- `semi_join()`: all rows from x where there are matching values in y, keeping just columns from x.
+- `anti_join()`: return all rows from x where there are not matching values in y, never duplicate rows of x
+
+These are most useful for diagnosing join mismatches. If you're worried about what observations your joins will match, start with a `semi_join()` or `anti_join()`. `semi_join()` and `anti_join()` never duplicate; they only remove observations.
+
+## `semi_join()`
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{r}
+band_members %>%
+  semi_join(band_instruments)
+```
+
+:::
+
+::: {.column width="50%"}
+
+![semi join](img/semi-join.gif)
+
+:::
+
+::::
+
+## `anti_join()`
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{r}
+band_members %>%
+  anti_join(band_instruments)
+```
+
+:::
+
+::: {.column width="50%"}
+
+![anti join](img/anti-join.gif)
+
+:::
+
+::::
+
+## What if column names are not the same?
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{r}
+band_members
+band_instruments2
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{r}
+band_members %>%
+  full_join(
+    band_instruments2,
+    by = c("name" = "artist"))
+```
+
+:::
+
+::::

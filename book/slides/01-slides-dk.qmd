@@ -6,6 +6,11 @@ author: "Lars Relund Nielsen, Lau Abild Holgersen og Benjamin Dybro Liengaard"
 format:
   revealjs:
     footer: "[Slides til forelæsning L1](https://bss-bi.github.io/ds/01.html)"
+    include-in-header:
+      text: |
+        <style>
+          .reveal .slides countdown-timer { bottom: 50px !important; }
+        </style>
 editor_options:
   chunk_output_type: console
 ---
@@ -446,7 +451,174 @@ Prøv selv først. Hvis du går i stå, så forklar, hvad du forventede, og hvad
 Afprøv hintet i R. Luk derefter chatten, og prøv selv at løse en lignende opgave.
 
 
-## Reproducerbare rapporter
+## Arbejd med R i RStudio {.smaller}
+
+Grundlæggende brug af R
+
+```{r}
+8738787213 / 1653   # as a calculator
+"Lars"  # a character/string
+c(1,4)  # a vector
+1:4 # a vector (sequence)
+
+age <- c(12, 56, 34)  # assignment to object
+name <- c("Hans", "Sille", "Bo")  # character vector
+people <- data.frame(Name = name, Age = age)  # data frame
+people  # print object
+people[1,]  # subsetting 1. row
+people$Name  # column Name
+```
+
+## Gem forskellige datatyper i en liste {.smaller}
+
+Vi gemmer oftest data i en data frame. Hver række er en observation, og hver kolonne er en variabel.
+
+I en liste kan du samle forskellige datatyper, for eksempel en data frame, et tal og en tekststreng. En liste er den mest abstrakte objekttype i R.
+
+```{r}
+lst <- list(p = people, status = 0, log = "Okay")  # a list (most abstract object)
+lst
+```
+
+## Din tur - Grundlæggende operationer i R {.smaller}
+
+::: {.question}
+Brug R til at løse følgende opgaver.
+
+- Hent kolonnen `Age` fra `people`.
+- Find Hans’ alder i `people`.
+- Brug `class` til at finde datatypen for `p` i `lst`.
+- Hvorfor virker denne kode ikke?
+
+```{r}
+#| eval: false
+x <- 2
+Y <- 4
+x + y
+```
+
+- Opret en liste med en vektor, et tal, en tekststreng og en logisk værdi.
+:::
+
+```{r}
+#| echo: false
+countdown(minutes = 5, bottom = "0")
+```
+
+::: {.private}
+```{r}
+#| include: false
+#| eval: true
+# Presenter notes omit the preceding slides that define these objects.
+people <- data.frame(Name = c("Hans", "Sille", "Bo"), Age = c(12, 56, 34))
+lst <- list(p = people, status = 0, log = "Okay")
+```
+
+```{r}
+#| eval: true
+people$Age
+people[1, 2] # or
+people[people$Name == "Hans", "Age"]
+class(lst$p)
+# R is case sensitive
+list(v = c(1,2), n = 3, s = "foo", l = TRUE)
+```
+:::
+
+## Funktioner
+
+- En funktion har input og output.
+- En funktion kan samle en række udtryk, som du skal køre flere gange, måske med lidt forskellige input.
+- Funktionel programmering er en måde at strukturere kode på. Med funktioner og kontrolstrukturer kan du bygge koden op i blokke og undgå gentagelser.
+- Funktionsnavne er ofte udsagnsord. I parentesen efter navnet angiver du, hvad funktionen skal arbejde med.
+
+```{r}
+#| eval: false
+do_this(to_this)
+do_that(to_this, to_that, with_those)
+```
+
+## Din tur - Funktioner {.smaller}
+
+- Opret en vektor `v` med tallene 2, 4, 6 og 8. Skriv `?seq` i konsollen, og se eksemplerne i hjælpen.
+- Hvad er summen af tallene i `v`?
+- Hvad er summen af tallene i `x <- c(1:4, NA)`? Se `?sum`.
+- Indeholder `x` en manglende værdi (`NA`)? Se `?is.na`.
+- Konvertér `s <- "1.2"` til et tal. Se `?as.numeric`.
+- Hvad returnerer `class(x)`?
+- Sæt `y <- NULL`, og undersøg, om `y` er `NULL`. Se `?NULL`.
+- Opret `lst <- list(x = 3, y = "foo")`, og brug `is.null` til at undersøge, om listen indeholder et objekt med navnet `z`.
+
+```{r}
+#| echo: false
+countdown(minutes = 10, bottom = "40px")
+```
+
+::: {.private}
+```{r}
+#| eval: true
+v <- seq(2, 8, by = 2)
+v
+sum(v)
+x <- c(1:4, NA)
+sum(x)
+sum(x, na.rm = TRUE)
+s <- "1.2"
+as.numeric(s)
+class(x)
+class(class(x))
+y <- NULL
+is.null(y)
+lst <- list(x = 3, y = "foo")
+is.null(lst$z)
+```
+:::
+
+## Pipes i R
+
+Med en pipe (`|>` eller `%>%`) kan du udføre flere operationer i rækkefølge (Ctrl+Shift+M eller Shift+Cmd+M). Sådan beregner du `log2(sqrt(16))` med pipes.
+
+```{r}
+# library(tidyverse)   # must be loaded if use the %>% pipe operator
+x <- 16
+x |> sqrt() |> log2()
+```
+
+En pipe sender resultatet fra venstre side videre som det første argument til funktionen på højre side.
+
+$$ \mbox{oprindelige data (x)}
+\rightarrow \mbox{ sqrt }
+\rightarrow \mbox{ log2 } $$
+
+Objektet `x` til venstre for den første pil bliver altså argumentet til funktionen `sqrt()` på højre side.
+
+## Din tur
+
+Brug pipes til at udføre denne beregning.
+
+```{r}
+x <- c(1:4, NA, 34)
+x <- x^2
+x <- sum(x, na.rm = TRUE)
+x <- sqrt(x)
+x
+```
+
+```{r}
+#| echo: false
+countdown(minutes = 5, bottom = "40px")
+```
+
+::: {.private}
+```{r}
+#| eval: true
+x <- c(1:4, NA, 34)^2 |> sum(na.rm = TRUE) |> sqrt() # or
+x <- c(1:4, NA, 34) %>% { .^2 } %>% sum(na.rm = TRUE) %>% sqrt()
+x
+```
+:::
+
+## Reproducerbare rapporter {.smaller}
 
 - En analyse er reproducerbar, når andre kan genskabe resultaterne med de oprindelige data, den samme software og koden.
 - Der er forskellige grader af reproducerbarhed. I praksis kan det være svært at genskabe et projekt fuldstændigt.
@@ -481,11 +653,9 @@ target_orders <- 100
 target_orders
 ```
 
-::: {.question}
 - Hvilke kodeblokke viser kode? Hvilke viser et resultat?
 - Hvilket tal vises i sætningen? Hvorfor kan R bruge `target_orders` her?
-- Tilføj: Vi fik <code>&#96;{r} actual_orders - target_orders&#96;</code> flere ordrer end målet. Render filen, og tjek, at der står **10**.
-:::
+- Tilføj sætningen “Vi fik <code>&#96;{r} actual_orders - target_orders&#96;</code> flere ordrer end målet.” Render filen, og tjek, at der står **10**.
 
 ::: {.private}
 - `eval: false` viser koden uden at køre den. Der kommer intet resultat, og objektet `forecast_orders` oprettes ikke.

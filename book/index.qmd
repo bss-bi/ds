@@ -17,7 +17,7 @@ The curriculum is organized in lectures and exercises. Below you will find a lis
 
 <div style="overflow: hidden;">
   <iframe
-    height="450"
+    height="500"
     style="border: 0; width: calc(100% + 10px); margin-left: -10px;"
     src="https://docs.google.com/spreadsheets/d/e/2PACX-1vS0dTPZkzQ0nzH5vD_Tut8Mez9km2jKBJOnI-H7h1La7ZHCCTw-LGAcg09jEqyHVKfJoZCo5pGl14Oo/pubhtml?gid=65583529&amp;single=true&amp;widget=false&amp;headers=false&amp;chrome=false">
   </iframe>
@@ -32,7 +32,7 @@ Some of the materials in these notes are taken from various places
 * The bookdown skeleton and some notes are based on the [TFA][tfa] course.
 * @sec-basics2-debug is a revision of [Chapter 12](https://rstats.wtf/debugging-r) in @wtf.
 * Some parts in Module @sec-mod-intro are inspired by [Chapter 1](https://r4ds.had.co.nz/introduction.html) in @r4ds. 
-* @sec-basics1-console is using some text and images from [Chapter 1](https://moderndive.netlify.app/1-getting-started.html) in @moderndrive and [Chapter 2](https://stat545.com/block002_hello-r-workspace-wd-project.html) in @stat545.
+* @sec-intro-console is using some text and images from [Chapter 1](https://moderndive.netlify.app/1-getting-started.html) in @moderndrive and [Chapter 2](https://stat545.com/block002_hello-r-workspace-wd-project.html) in @stat545.
 
 <!-- * Exercise @sec-ex-gapminder1 is a revision of Chapters 6-7 in @stat545. -->
 <!-- * Exercise @sec-ex-babynames1 is a revision of [Session 3](https://github.com/rstudio-education/welcome-to-the-tidyverse/blob/master/03-Transform/03-Transform-Exercises.Rmd) in the [Welcome to the tidyverse][course-welcome-to-the-tidyverse] course. -->
