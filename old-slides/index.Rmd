@@ -8,8 +8,7 @@ output:
 
 [Course book](../index.html)
 
-Lecture slides for the introduction and R modules of the Data Science course. Use the arrow keys
-to move between slides. Press **S** for speaker view in RevealJS, or **P** for presenter mode in legacy xaringan slides.
+Use the arrow keys to move between slides.
 
 ```{r, results='asis', echo=FALSE, message=FALSE}
 here::i_am("scripts/render-slides.R")
@@ -26,6 +25,5 @@ for (i in seq_along(files)) {
 }
 ```
 
-The slides are adapted from Lars Relund Nielsen's Tools for Analytics course.
 Source acknowledgements and the course content license are in the
 [book introduction](../index.html#sec-ack).

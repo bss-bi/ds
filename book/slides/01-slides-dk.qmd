@@ -55,7 +55,7 @@ Skriv jeres svar i filen til forelæsningen.
 countdown(minutes = 2, bottom = "40px")
 ```
 
-::: {.notes}
+::: {.private}
 - Målet er at få flere ordrer i næste måned. Man kan måle succesen på det samlede antal ordrer, den relative stigning eller ordreraten (antal ordrer pr. afsendt mail).
 - Spørg, hvor mange mails der nåede frem i hver kampagne, og hvor mange modtagere der afgav en ordre. Med de to tal kan vi sammenligne ordreraterne, selv om kampagnerne nåede ud til et forskelligt antal modtagere.
 - Hvis målgruppens størrelse eller sammensætning ændrer sig i næste måned, så spørg, hvem der skal modtage hver kampagne, før I forudsiger det samlede antal ordrer.
@@ -123,7 +123,7 @@ Kontor: 1816-446<br/>
 
 ::::
 
-::: {.notes}
+::: {.private}
 Ifølge kursusbeskrivelsen består undervisningen af forelæsninger og holdundervisning. Studiecaféer erstatter nogle øvelsestimer. Se det aktuelle skema for tid og sted.
 :::
 
@@ -143,7 +143,7 @@ Ifølge kursusbeskrivelsen består undervisningen af forelæsninger og holdunder
 
 ::::
 
-::: {.notes}
+::: {.private}
 Åbn kursusnoterne, og vis, hvor de studerende finder noter, slides og opgaveskabeloner. Vis, hvordan man skriver en privat kommentar. Linket “Slides til forelæsning L1” i sidefoden åbner siden for denne forelæsning i kursusnoterne.
 
 Disse slides bygger på Lars Relund Nielsens kursus Tools for Analytics. Se taksigelser og licens i indledningen til kursusnoterne.
@@ -166,7 +166,7 @@ Disse slides bygger på Lars Relund Nielsens kursus Tools for Analytics. Se taks
 
 ::::
 
-::: {.notes}
+::: {.private}
 Afstem forventningerne til forberedelse og samarbejde. Opfordr de studerende til at diskutere forskellige løsningsmetoder, når de deler deres svar.
 :::
 
@@ -257,7 +257,7 @@ Tal med din sidemakker:
 - Kan du skrive `readr::read_csv()` uden `readr::`?
 :::
 
-::: {.notes}
+::: {.private}
 ```{r}
 #| eval: true
 library(tidyverse)
@@ -320,7 +320,7 @@ ggplot(overall, aes(campaign, order_rate, fill = campaign)) +
 - Begrund dit valg ud fra figuren.
 :::
 
-::: {.notes}
+::: {.private}
 ```{r}
 #| eval: true
 overall <- campaign_orders |>
@@ -372,7 +372,7 @@ ggplot(by_customer, aes(campaign, order_rate, fill = campaign)) +
 
 
 
-::: {.notes}
+::: {.private}
 ```{r}
 #| eval: true
 by_customer <- campaign_orders |>
@@ -402,7 +402,7 @@ A har den højeste ordrerate i begge kundegrupper. B blev sendt til 1.000 tilbag
 Skriv to sætninger til lederen. Hvad fandt du ud af, og hvad vil du
 teste, før du vælger næste måneds kampagne? Sammenlign svar med din sidemakker.
 
-::: {.notes}
+::: {.private}
 Et muligt svar til lederen er, at B havde den højeste samlede ordrerate, mens A klarede sig bedst inden for hver kundegruppe. Før vi vælger en kampagne, bør vi inden for hver gruppe tilfældigt fordele kunderne mellem A og B og sammenligne ordreraterne over samme periode.
 
 Ordreraterne beskriver, hvad der skete i dette datasæt. Den samlede forskel afspejler både kampagnen og målgruppens sammensætning. Spørg de studerende, hvorfor vi stadig har brug for et kontrolleret forsøg, før vi kan konkludere, at A fører til flere ordrer.
@@ -415,7 +415,7 @@ Ordreraterne beskriver, hvad der skete i dette datasæt. Den samlede forskel afs
 - Slå AI-assistance og AI-chat fra i RStudio. Almindelig kodefuldførelse er tilladt.
 - Til den fire timer lange skriftlige eksamen må du hverken bruge AI eller internet. Det gælder også chat i browseren.
 
-::: {.notes}
+::: {.private}
 Spørg de studerende, hvordan de vil undersøge, om en foreslået linje R-kode virker. Knyt det til de færdigheder, de skal træne inden eksamen.
 :::
 
@@ -427,7 +427,7 @@ Spørg de studerende, hvordan de vil undersøge, om en foreslået linje R-kode v
 
 Afinstallér den separate chat *Posit Assistant*, hvis den er installeret. Indstillingen *Assistant* styrer kodeforslag. RStudios almindelige fuldførelse af eksisterende navne må gerne være slået til.
 
-::: {.notes}
+::: {.private}
 - Hvis de studerende har brug for hjælp til den separate chat, så henvis til afsnittet “How to use AI during the course” i kursusnoterne.
 - Inddrag instruktorerne.
 :::
@@ -487,7 +487,7 @@ target_orders
 - Tilføj: Vi fik <code>&#96;{r} actual_orders - target_orders&#96;</code> flere ordrer end målet. Render filen, og tjek, at der står **10**.
 :::
 
-::: {.notes}
+::: {.private}
 - `eval: false` viser koden uden at køre den. Der kommer intet resultat, og objektet `forecast_orders` oprettes ikke.
 - `echo: false` kører koden og viser `110`. Selve koden er skjult.
 - `include: false` kører koden og opretter `target_orders`. Både koden og det udskrevne resultat er skjult.

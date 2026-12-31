@@ -114,7 +114,7 @@ Run commands from the repository root unless stated otherwise.
   generated templates. To regenerate without rendering, run
   `Rscript scripts/generate-lecture-templates.R`. Students copy
   the result to `lectures/01.qmd` with `ds::get_lecture(1)` or download it from the book.
-  Put guiding solutions and presenter notes in `::: {.notes}` blocks on
+  Put guiding solutions and presenter notes in `::: {.private}` blocks on
   RevealJS slides (after `???` on legacy xaringan slides).
   The generator includes every slide with non-empty presenter notes in
   `book/slides-notes/NN-slides-notes-{uk,dk}.qmd`, retaining the slide content and adding its
@@ -126,8 +126,8 @@ Run commands from the repository root unless stated otherwise.
   notes can be rendered in RStudio. Track the stylesheet only; keep all
   generated files in `book/slides-notes/` ignored by Git and exclude the
   entire directory from website publication.
-  The website downloads and the package contain the student templates. The rendered slides
-  still include the presenter notes. Add a timer to the slides using `countdown(...)`
+  The website downloads and the package contain the student templates. The slide
+  project removes private blocks after knitr runs. Add a timer using `countdown(...)`
 
 ### Translating slides to Danish
 

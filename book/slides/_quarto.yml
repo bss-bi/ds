@@ -10,8 +10,14 @@ project:
     - Rscript ../../scripts/prepare-slide-assets.R
     - Rscript ../../scripts/generate-lecture-templates.R
 
+  post-render:
+    - Rscript ../../scripts/clean-slide-figures.R
+
   resources:
     - img/**
+
+filters:
+  - remove-private.lua
 
 format:
   revealjs:

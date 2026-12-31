@@ -97,7 +97,7 @@ split_lecture_slides <- function(lines, split_incremental = FALSE) {
   slides
 }
 
-#' Split a flat RevealJS deck into slides and its native notes divs.
+#' Split a flat RevealJS deck into slides and its private notes divs.
 #'
 #' Slide headings use the configured slide level. Explicit horizontal rules
 #' also start a slide; nested divs, literal code and hidden setup before the
@@ -155,8 +155,8 @@ split_reveal_slides <- function(lines, project_options = list()) {
         fence <- NULL
       }
     } else if (is.null(fence) && grepl("^:{3,}[[:space:]]+", trimmed)) {
-      # Use a stack to distinguish speaker notes from nested layout divs.
-      notes_div <- grepl("^:{3,}[[:space:]]+\\{?\\.notes([[:space:]}]|$)", trimmed)
+      # Use a stack to distinguish private notes from nested layout divs.
+      notes_div <- grepl("^:{3,}[[:space:]]+\\{?\\.private([[:space:]}]|$)", trimmed)
       divs <- c(divs, if (notes_div) "notes" else "body")
       if (notes_div) next
     } else if (is.null(fence) && length(divs) && grepl("^:{3,}$", trimmed)) {

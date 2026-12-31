@@ -200,8 +200,8 @@ local({
             readLines(notes) == "Private notes")
 })
 
-# RevealJS uses headings rather than remark's separators and native notes divs.
-# Test the native notes parser and coexistence with a legacy xaringan deck.
+# RevealJS uses headings rather than remark's separators and private notes divs.
+# Test the private notes parser and coexistence with a legacy xaringan deck.
 local({
   root <- tempfile("reveal-template-test-")
   dir.create(file.path(root, "book", "img"), recursive = TRUE)
@@ -222,13 +222,13 @@ local({
     "---", "title: A RevealJS deck", "---",
     "```{r}", "#| include: false", "x <- 1", "```",
     "## Ordinary slide", ":::: {.columns}", "::: {.column width=\"50%\"}",
-    "![Logo](img/logo.png)", ":::", "::::", "::: {.notes}", "Teaching reminder.", ":::",
+    "![Logo](img/logo.png)", ":::", "::::", "::: {.private}", "Teaching reminder.", ":::",
     "## Your turn - Quarto example", "<!-- lecture-template: executable examples -->",
     "```r", "#| eval: true", "x <- 1", "```",
     "Value: <code>&#96;{r} x&#96;</code>.",
     "::: {.question}", "Explain the output.", ":::",
-    "::: {.notes}", "SECRET SOLUTION", "```text", "## Not a slide", ":::", "```", ":::",
-    "---", "## Your turn - Another question", "::: {.notes}", " ", ":::"
+    ":::: {.private}", "::: {.question}", "SECRET SOLUTION", ":::", "```text", "## Not a slide", ":::", "```", "::::",
+    "---", "## Your turn - Another question", "```text", "::: {.private}", "```", "::: {.private}", " ", ":::"
   ), reveal)
   writeLines(c("## Your turn - Legacy", "???", "Legacy notes"),
              file.path(root, "slides", "02-slides.Rmd"))
@@ -256,7 +256,8 @@ local({
     identical(student[grepl("^## Your turn", student)],
               c("## Your turn - Quarto example", "## Your turn - Another question")),
     all(c("Value: `{r} x`.", "Explain the output.", "#| eval: true") %in% student),
-    !any(grepl("SECRET SOLUTION|Teaching reminder|\\.question|\\.notes|\\.slide-preview", student)),
+    !any(grepl("SECRET SOLUTION|Teaching reminder|\\.question|\\.slide-preview", student)),
+    sum(student == "::: {.private}") == 1L,
     all(c("## Ordinary slide (Slide 2)", "## Your turn - Quarto example (Slide 3)",
           "![Logo](../img/logo.png)", "SECRET SOLUTION", "Teaching reminder.") %in% notes),
     !any(grepl("Another question", notes)),

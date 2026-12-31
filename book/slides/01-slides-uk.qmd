@@ -7,7 +7,7 @@ format:
   revealjs:
     footer: "[Slides for Lecture L1](https://bss-bi.github.io/ds/01.html)"
 editor_options:
-  chunk_output_type: console 
+  chunk_output_type: console
 ---
 
 ```{r}
@@ -55,7 +55,7 @@ Add you answers to your lecture file.
 countdown(minutes = 2, bottom = "40px")
 ```
 
-::: {.notes}
+::: {.private}
 - Success is to get more orders next month. An objective could be to maximise the number of orders (absolute or relative), or to maximise the order rate (orders per email sent).
 - Two useful questions are how many emails each campaign delivered and how many recipients placed an order. Together
 these give an order rate, which lets us compare campaigns that may have reached
@@ -126,7 +126,7 @@ Practise each week. Learning to program requires writing and running code. You o
 
 ::::
 
-::: {.notes}
+::: {.private}
 The approved course description lists lectures and classroom instruction, with
 some tutorials replaced by study cafés. Use the current course schedule for
 specific dates and locations.
@@ -148,7 +148,7 @@ specific dates and locations.
 
 ::::
 
-::: {.notes}
+::: {.private}
 Open the course book and demonstrate how students can find notes, slides and
 exercise templates. Show how to make a private annotation. The “Slides for
 Lecture L1” footer link opens this lecture's page in the course book.
@@ -174,7 +174,7 @@ The book introduction contains the acknowledgements and content license.
 
 ::::
 
-::: {.notes}
+::: {.private}
 Agree practical expectations for preparation and collaboration. Encourage
 students to discuss alternative solutions, rather than only sharing answers.
 :::
@@ -268,7 +268,7 @@ With a neighbour:
 - Can write `readr::read_csv()` without `readr::`?
 :::
 
-::: {.notes}
+::: {.private}
 ```{r}
 #| eval: true
 library(tidyverse)
@@ -331,7 +331,7 @@ ggplot(overall, aes(campaign, order_rate, fill = campaign)) +
 - Explain your choice using the plot.
 :::
 
-::: {.notes}
+::: {.private}
 ```{r}
 #| eval: true
 overall <- campaign_orders |>
@@ -383,7 +383,7 @@ ggplot(by_customer, aes(campaign, order_rate, fill = campaign)) +
 
 
 
-::: {.notes}
+::: {.private}
 ```{r}
 #| eval: true
 by_customer <- campaign_orders |>
@@ -416,7 +416,7 @@ the reversal using the counts before naming it Simpson's paradox.
 Write two sentences for the manager. What did you find, and what would you
 test before choosing next month's campaign? Compare answers with a neighbour.
 
-::: {.notes}
+::: {.private}
 Example response: Campaign B had the higher overall order rate, but A had the
 higher rate within each customer type. Before choosing a campaign, randomly
 assign A and B within each customer type and compare the order rates over the
@@ -434,7 +434,7 @@ still need a fair test before they can claim that A causes more orders.
 - Keep AI assistance and AI chat off in RStudio. Ordinary code completion is fine.
 - The four-hour written exam allows neither AI nor internet access, including browser chat.
 
-::: {.notes}
+::: {.private}
 Ask students how they would tell whether a suggested line of R works. Connect
 that skill to the practice they will need for the exam.
 :::
@@ -449,7 +449,7 @@ If the separate *Posit Assistant* chat is installed, uninstall it. The
 Assistant setting controls code suggestions. RStudio's ordinary completion
 of existing names can stay on.
 
-::: {.notes}
+::: {.private}
 - If students need help with the separate chat, point them to the instructions
 under “How to use AI during the course” in the lecture notes.
 - Use the tutors.
@@ -511,7 +511,7 @@ target_orders
 - Add a sentence: We received <code>&#96;{r} actual_orders - target_orders&#96;</code> more orders than our target. Render the file and check that it shows **10**.
 :::
 
-::: {.notes}
+::: {.private}
 - `eval: false` displays the code without running it. It produces no result and creates no `forecast_orders` object.
 - `echo: false` runs the code and displays `110`. The report hides the code.
 - `include: false` runs the code and creates `target_orders`. It hides both the code and the printed result.

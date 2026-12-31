@@ -69,9 +69,11 @@ render_slides <- function() {
     expected <- file.path(reveal_output, sub("\\.qmd$", ".html", basename(reveal_decks)))
     if (!all(file.exists(expected))) stop("Missing rendered RevealJS deck(s).")
     # Merge Quarto output into the common staging directory used for publication.
-    # Do not publish old HTML from deleted translations or pre-migration decks.
+    # Exclude old decks and their supporting files, including obsolete plots.
     assets <- list.files(reveal_output, full.names = TRUE)
-    assets <- assets[!endsWith(assets, ".html") | assets %in% expected]
+    expected_files <- paste0(tools::file_path_sans_ext(expected), "_files")
+    deck_assets <- grepl("(\\.html|_files)$", assets)
+    assets <- assets[!deck_assets | assets %in% c(expected, expected_files)]
     if (!all(file.copy(assets, output_dir, recursive = TRUE, overwrite = TRUE))) {
       stop("Cannot stage rendered RevealJS decks and assets.")
     }

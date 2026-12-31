@@ -75,7 +75,9 @@ Lecture notes are placed in `book` and slides in `book/slides/`. To add a new le
   and the student template.
   The English deck supplies the shared interactions when both languages exist.
 - Put images in `book/img/`.
-- Put guiding solutions and presenter notes in `::: {.notes}` blocks.
+- Put guiding solutions and presenter notes in `::: {.private}` blocks. The slide
+  project removes these blocks after running the R chunks. The generator reads
+  them from the source decks to create the presenter notes.
 - Start a slide interaction heading with `Your turn` to include it in the student
   lecture template. The build generates `ds-package/inst/lectures/NN-template.qmd`
   for every lecture listed in `book/_quarto.yml`, even before slides are available.
